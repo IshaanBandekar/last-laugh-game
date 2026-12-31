@@ -3,121 +3,482 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Last Laugh</title>
 <meta name="description" content="A fill-in-the-blank party card game you play from your phones.">
-<meta name="theme-color" content="#ff5f8a"><meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5f8a'/%3E%3Crect x='5' y='6' width='14' height='20' rx='3' transform='rotate(-10 12 16)' fill='%231a0c13'/%3E%3Crect x='13' y='7' width='14' height='20' rx='3' transform='rotate(10 20 17)' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7'/%3E%3Cpath d='M11 11v2M21 11v2M10 21h12' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap">
 <style>
-:root{color-scheme:light;--pink:#ff5f8a;--deep:#e63e6d;--ink:#1a0c13;--paper:#fff;--lemon:#ffe23d;--mint:#7fe3d4}
+:root{color-scheme:dark;--k:#000;--w:#fff;--g:#1f1f1f;--m:#a6a6a6}
 *{box-sizing:border-box;min-width:0}
-html{height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100dvh;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E%3Cpath stroke='%23ff7da0' d='M30 40l18 10M140 24l-6 20M220 70l20-4M60 130l6 20M180 140l18 12M110 200l20-6M22 220l14-14M226 214l4 20'/%3E%3C/g%3E%3Cg fill='%23f04a78'%3E%3Ccircle cx='92' cy='70' r='6'/%3E%3Ccircle cx='196' cy='28' r='5'/%3E%3Ccircle cx='28' cy='166' r='6'/%3E%3Ccircle cx='160' cy='236' r='6'/%3E%3Ccircle cx='146' cy='104' r='5'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:500 17px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+html{height:100%;-webkit-text-size-adjust:100%;background:var(--k)}
+body{margin:0;min-height:100dvh;background:var(--k);color:var(--w);font:500 17px/1.4 "Helvetica Neue",Helvetica,Inter,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
-#app{min-height:100dvh;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
-.logo{font:400 22px/1 Shrikhand,"Arial Black",sans-serif;letter-spacing:.2px}
-h1{font:400 clamp(46px,14vw,92px)/.95 Shrikhand,"Arial Black",sans-serif}
-h2{font-size:27px;line-height:1.12;font-weight:800;letter-spacing:-.4px;text-wrap:balance}
-h3{font-size:17px;font-weight:800}
-.btn{min-height:52px;padding:12px 22px;border:0;border-radius:15px;background:var(--lemon);font-weight:800;font-size:18px;line-height:1.2}
-.btn:active{transform:translateY(1px)}
-.btn.alt{background:var(--ink);color:#fff}.btn.soft{background:#fff}
-.btn[disabled]{background:#ffb3c8;color:#1a0c13c0;cursor:default}
-.btn.sm{min-height:44px;padding:8px 15px;font-size:16px;border-radius:12px}
-.link{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.btn{flex:1 1 auto}
-.top{display:flex;align-items:center;gap:12px;min-height:46px;margin-bottom:10px;font-weight:700}
-.top .grow{flex:1}.top small{font-size:16px;font-weight:700;white-space:nowrap}.top .logo{white-space:nowrap}.top small.name{overflow:hidden;text-overflow:ellipsis}
-/* cards */
-.q{background:var(--ink);color:#fff;border-radius:20px;padding:24px 22px;font-weight:800;font-size:clamp(25px,7vw,46px);line-height:1.18;letter-spacing:-.4px;text-wrap:pretty;overflow-wrap:break-word;box-shadow:0 10px 26px #7a103352}
-.q.small{font-size:21px;padding:16px 18px;border-radius:16px;box-shadow:none}
-.blank{display:inline-block;width:3.4em;max-width:60%;border-bottom:.12em solid var(--lemon);height:.85em}
-.q.small .blank{width:2.6em}
-.a{background:#fff;color:var(--ink);border-radius:18px;padding:20px;font-weight:800;font-size:clamp(23px,6.4vw,38px);line-height:1.2;overflow-wrap:break-word;box-shadow:0 10px 26px #7a103340}
-/* landing */
-.land{flex:1;display:grid;align-content:center;gap:20px;padding:10px 0 20px}
-.fan{position:relative;height:326px;max-width:400px;width:100%}
-.fan>*{position:absolute;width:168px;height:196px;border-radius:16px;padding:16px;font-size:19px;line-height:1.2;font-weight:800;box-shadow:0 10px 26px #7a103352}
-.fan .q{left:1%;top:8px;transform:rotate(-6deg);z-index:1}.fan .a:nth-child(2){left:42%;top:52px;transform:rotate(5deg);z-index:2}.fan .a:nth-child(3){left:20%;top:124px;transform:rotate(-2deg);background:var(--lemon);z-index:3}
-.lead{font-size:18px;max-width:32em;font-weight:600}
+:focus-visible{outline:3px solid var(--w);outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}[hidden]{display:none!important}
+#app{min-height:100dvh;display:flex;flex-direction:column;width:100%;max-width:1160px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+h1{font-size:clamp(64px,22vw,150px);line-height:.84;font-weight:800;letter-spacing:-.055em;margin-left:-.05em}
+h2{font-size:28px;line-height:1.08;font-weight:800;letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.01em;max-width:30em}.dim{color:var(--m)}
+.btn{min-height:54px;padding:12px 20px;border:0;border-radius:10px;background:var(--w);color:var(--k);font-weight:800;font-size:18px;line-height:1.15;letter-spacing:-.01em}
+.btn:active{transform:translateY(1px)}.btn.soft{background:#2b2b2b;color:var(--w)}
+.btn.sm{min-height:46px;padding:8px 14px;font-size:16px}.btn[disabled]{background:#1a1a1a;color:#8f8f8f;cursor:default}
+.link{background:none;border:0;padding:10px 2px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row>.btn{flex:1 1 auto}.tight{flex-wrap:nowrap}.tight>.btn{padding:8px 6px;font-size:15px}
+.top{display:flex;align-items:center;gap:14px;min-height:46px;margin-bottom:12px;font-weight:700;font-size:16px}.top>*{white-space:nowrap}.top .grow{flex:1}.top .name{overflow:hidden;text-overflow:ellipsis}
+.mark{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:-.01em;line-height:1}.mark svg{width:15px;height:18px;flex:none}
+.top .mark{font-size:17px;gap:8px}.top .mark svg{width:20px;height:24px}
+/* the black card: on a black screen, the words are the card */
+.q{font-weight:800;font-size:clamp(33px,9.6vw,68px);line-height:1.1;letter-spacing:-.035em;text-wrap:pretty;overflow-wrap:break-word}
+.q.small{font-size:clamp(23px,6.3vw,32px);line-height:1.14;letter-spacing:-.025em}
+.blank{display:inline-block;width:3.2em;max-width:70%;border-bottom:.09em solid;height:.9em}.q.small .blank{width:2.4em}
+.nb{white-space:nowrap}
+.fill{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.14em}
+.pk{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;letter-spacing:0}.pk b{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--w);color:var(--k);font-size:16px}
+/* white cards */
+.c{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;text-align:left;background:var(--w);color:var(--k);border:0;border-radius:13px;padding:14px;font-weight:800;font-size:18px;line-height:1.16;letter-spacing:-.02em;overflow-wrap:break-word;min-height:196px}
+.c .mark{opacity:.95}.c>span:first-child{display:block}
+.big .c{width:min(64vw,310px);aspect-ratio:5/7;min-height:0;padding:20px;border-radius:17px;font-size:clamp(25px,6.8vw,34px);line-height:1.1;letter-spacing:-.03em}
+.big{display:flex;gap:12px;perspective:1200px;flex-wrap:nowrap}.big.n2 .c,.big.n3 .c{width:min(48%,290px);font-size:clamp(19px,5.3vw,31px);padding:15px}.big.n3{flex-direction:column;gap:9px}.big.n3 .c{width:100%;aspect-ratio:auto;font-size:22px;padding:15px;gap:10px}
+.flip .c{animation:flip .55s cubic-bezier(.3,.7,.3,1) both}.flip .c:nth-child(2){animation-delay:.18s}.flip .c:nth-child(3){animation-delay:.36s}
+@keyframes flip{from{transform:rotateY(-105deg) translateX(-30px);opacity:0}30%{opacity:1}}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+button.c{transition:opacity .12s,transform .12s}.hand.has button.c[aria-pressed=false],.list.has button.c[aria-pressed=false]{opacity:.5}
+button.c[aria-pressed=true]{outline:4px solid var(--w);outline-offset:4px;transform:scale(.965)}
+.no{position:absolute;right:11px;bottom:10px;min-width:30px;height:30px;border-radius:50%;background:var(--k);color:var(--w);display:grid;place-items:center;font-size:17px}
+.c.own{background:var(--k);color:var(--w);box-shadow:inset 0 0 0 2.5px var(--w)}.c.own[aria-pressed=true]{background:var(--w);color:var(--k)}
+.list{display:grid;gap:9px}.list .c{min-height:0;width:100%;font-size:21px;padding:17px 16px;gap:9px}.list .c hr{width:100%;border:0;border-top:2px solid #0002;margin:0}.list .c small{font-size:15px;font-weight:700;letter-spacing:0;color:#555}.list .c[disabled]{background:#7d7d7d;cursor:default}.list .c[disabled] small{color:#111}
+.paper{background:var(--w);color:var(--k);border-radius:13px;padding:14px;display:grid;gap:8px;min-height:210px}.paper textarea{width:100%;border:0;outline:0;resize:none;background:none;font-weight:800;font-size:25px;line-height:1.15;letter-spacing:-.03em;min-height:140px;padding:0}.paper textarea::placeholder{color:#8a8a8a}
+/* start screen */
+.land{flex:1;display:grid;align-content:center;gap:24px;padding:8px 0 16px}
+.fan{position:relative;height:236px;width:100%;max-width:390px}
+.fan .c{position:absolute;width:150px;height:208px;min-height:0;font-size:17px}
+.fan .c:nth-child(1){left:2px;top:14px;background:var(--k);color:var(--w);box-shadow:0 0 0 1.5px #5a5a5a;transform:rotate(-5deg)}
+.fan .c:nth-child(2){left:31%;top:4px;transform:rotate(2deg);box-shadow:0 0 0 1px #0003,-6px 4px 20px #000a}.fan .c:nth-child(3){left:59%;top:17px;transform:rotate(8deg);box-shadow:0 0 0 1px #0003,-6px 4px 20px #000a}
+.fan .c:nth-child(-n+2)>span:first-child{width:92px}
 /* forms */
-.panel{background:#fff;border-radius:20px;padding:20px 18px;display:grid;gap:22px}
-fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:block}
-.hint{font-size:15px;color:#5e4751;font-weight:500}
-.field{width:100%;min-height:52px;padding:12px 14px;border:2px solid #1a0c1340;border-radius:13px;background:#fff;font-size:18px;font-weight:600}
-.field:focus{border-color:var(--ink);outline:0}
-textarea.field{min-height:104px;resize:vertical;font-size:16px}
-.opts{display:flex;gap:8px;flex-wrap:wrap}
-.opts label{flex:1 1 auto;position:relative;text-align:center}
+.setup{display:grid;gap:28px;max-width:620px;width:100%;margin:auto}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0;margin-bottom:9px;display:block}
+.hint{font-size:15px;color:var(--m);margin-top:8px}
+.field{width:100%;min-height:54px;padding:12px 14px;border:2px solid #6b6b6b;border-radius:10px;background:var(--k);font-size:18px;font-weight:700}.field:focus{border-color:var(--w);outline:0}.field::placeholder{color:#8f8f8f}
+textarea.field{min-height:108px;resize:vertical;font-size:16px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}.opts label{flex:1 1 auto;position:relative;text-align:center}
 .opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{display:block;padding:11px 12px;border-radius:12px;background:#ffe3eb;font-weight:700;min-height:46px}
-.opts input:checked+span{background:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
-.step{display:flex;align-items:center;gap:14px}.step b{font-size:38px;line-height:1;font-weight:800;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
-.step button{width:52px;height:52px;border-radius:50%;border:0;background:var(--lemon);font-size:28px;font-weight:700;line-height:1}
-.sw{display:flex;gap:14px;align-items:center;font-weight:800;min-height:44px;cursor:pointer}.sw span{flex:1}
-.sw input{appearance:none;width:56px;height:34px;border-radius:20px;background:#d9c8cf;position:relative;margin:0;flex:none;cursor:pointer;transition:background .15s}
-.sw input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s}
-.sw input:checked{background:var(--ink)}.sw input:checked::after{left:26px;background:var(--lemon)}
-details summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}details summary::before{content:"+";font-size:24px;width:18px}details[open] summary::before{content:"–"}
+.opts span{display:grid;place-items:center;padding:10px 13px;border-radius:9px;background:#262626;font-weight:700;min-height:48px;line-height:1.15}
+.opts input:checked+span{background:var(--w);color:var(--k)}.opts input:focus-visible+span{outline:3px solid var(--w);outline-offset:3px}
+.step{display:flex;align-items:center;gap:16px}.step b{font-size:58px;line-height:1;font-weight:800;letter-spacing:-.05em;min-width:1.25em;text-align:center;font-variant-numeric:tabular-nums}
+.step button{width:54px;height:54px;border-radius:10px;border:0;background:#2b2b2b;font-size:28px;font-weight:700;line-height:1}
+.sw{display:flex;gap:16px;align-items:center;font-weight:800;font-size:19px;letter-spacing:-.02em;min-height:46px;cursor:pointer}.sw span{flex:1}.sw small{display:block;font-size:15px;font-weight:500;letter-spacing:0;color:var(--m);line-height:1.35;margin-top:3px}
+.sw input{appearance:none;width:58px;height:34px;border-radius:20px;background:#3a3a3a;position:relative;margin:0;flex:none;cursor:pointer}.sw input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#bbb;top:4px;left:4px;transition:left .15s}
+.sw input:checked{background:var(--w)}.sw input:checked::after{left:28px;background:var(--k)}
+details summary{font-weight:800;font-size:19px;letter-spacing:-.02em;cursor:pointer;min-height:46px;display:flex;align-items:center;gap:10px}details summary::before{content:"+";font-size:26px;width:18px}details[open] summary::before{content:"–"}
 /* lobby */
 .lobby{display:grid;gap:18px;flex:1;align-content:start}
-.qr{background:#fff;border-radius:22px;padding:12px;width:min(100%,37dvh,430px);margin:auto}.qr svg{display:block;width:100%;height:auto}
-.code{font-size:42px;font-weight:800;letter-spacing:7px;line-height:1.1;text-align:center;padding-left:7px}
-.people{align-content:start;display:flex;flex-wrap:wrap;gap:8px}
-.who{display:inline-flex;align-items:center;gap:7px;background:var(--c,#fff);border-radius:30px;padding:7px 14px;font-weight:700;min-height:40px;font-size:16px}
-.who.wait{background:#ffffff59}.who.off{opacity:.55;text-decoration:line-through}
-.who svg{width:16px;height:16px;flex:none}
-.note{background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note span{flex:1 1 180px}
+.door{background:var(--w);color:var(--k);border-radius:17px;padding:16px;width:min(100%,41dvh,420px);margin:auto;display:grid;gap:8px}.door>div svg{display:block;width:100%;height:auto}.door .code{display:flex;justify-content:space-between;align-items:center}
+.code b{font-size:34px;font-weight:800;letter-spacing:.03em;line-height:1}
+.people{display:flex;flex-wrap:wrap;gap:7px;align-content:start}
+.who{display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:7px 12px;font-weight:700;min-height:38px;font-size:16px;background:var(--w);color:var(--k)}
+.who.wait{background:none;color:var(--w);box-shadow:inset 0 0 0 2px #6b6b6b}.who.off{opacity:.5;text-decoration:line-through}.who svg{width:15px;height:15px;flex:none}
+.note{background:#2b2b2b;border-radius:10px;padding:13px 15px;font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note span{flex:1 1 180px}.banner{position:sticky;top:8px;z-index:6;margin-bottom:10px}
 /* play */
-.stage{flex:1;display:flex;flex-direction:column;gap:16px}
-.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:6px 0}
-.bar{position:sticky;bottom:0;padding:10px 0 max(4px,env(safe-area-inset-bottom));display:grid;gap:8px;z-index:4;margin:0 -18px;padding-inline:18px;background:linear-gradient(#ff5f8a00,var(--pink) 12px)}
-.tight{flex-wrap:nowrap;gap:7px}.tight>.btn{padding:8px 6px;font-size:15px}
-.big{font-size:24px;font-weight:800;line-height:1.2}
-.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-[data-timer]{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
-[data-timer].low{color:#fff}
-.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
-.pick{display:block;text-align:left;background:#fff;border:0;border-radius:15px;padding:14px;font-weight:700;font-size:17px;line-height:1.25;min-height:84px;overflow-wrap:break-word;vertical-align:top;transition:transform .12s}
-.hand .pick{display:flex;align-items:flex-start}
-.pick[aria-pressed=true]{background:var(--lemon);box-shadow:0 0 0 4px var(--ink);transform:scale(1.02)}
-.pick[disabled]{background:#ffffff80;cursor:default}.pick.own{background:#ffd3df}
-.list{display:grid;gap:9px}.list .pick{min-height:56px;width:100%;font-size:18px}
-.list .pick small,.res small{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:3px}
-.centre{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px;padding:20px 0}
-.centre .people{justify-content:center}
-.score{display:grid;gap:7px}.score li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--c,#fff);border-radius:13px;padding:10px 14px;font-weight:700}
-.score b{font-size:22px;font-variant-numeric:tabular-nums}.score .me{box-shadow:0 0 0 3px var(--ink)}
-.score .link{padding:0;min-height:32px;font-size:15px}
-.won{background:var(--lemon)}
-.banner{position:sticky;top:8px;z-index:6;margin-bottom:10px}
-dialog{border:0;border-radius:22px;padding:20px 18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--pink);color:var(--ink);overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:#1a0c13b0}dialog .q.small{margin-bottom:14px}dialog .inner{display:grid;gap:16px}
-#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:13px;padding:11px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}#toast.on{opacity:1}
-.bits{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
-.bits i{position:absolute;top:-24px;width:10px;height:18px;border-radius:2px;animation:fall 3.2s cubic-bezier(.3,.3,.6,1) forwards}
-@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
-.enter .q,.enter .a,.enter .hand,.enter .list,.enter .score,.enter .centre{animation:deal .32s cubic-bezier(.2,.8,.3,1) both}
-@keyframes deal{from{opacity:0;transform:translateY(22px) rotate(-1.4deg)}}
-.flip{animation:flip .38s cubic-bezier(.2,.8,.3,1.2) both}@keyframes flip{from{opacity:0;transform:translateY(40px) rotate(4deg)}}
-@media(max-width:819px){.land .fan{zoom:.82}}
+.stage{flex:1;display:flex;flex-direction:column;gap:18px}.mid{flex:1;display:flex;flex-direction:column;gap:20px}
+.bar{position:sticky;bottom:0;margin:0 -18px;padding:16px 18px max(6px,env(safe-area-inset-bottom));display:grid;gap:8px;z-index:4;background:linear-gradient(#0000,var(--k) 16px)}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.count p{font-size:22px;font-weight:800;letter-spacing:-.02em}
+[data-timer]{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.top [data-timer]{font-size:20px}[data-timer].low{background:var(--w);color:var(--k);border-radius:6px;padding:0 7px}
+.centre{flex:1;display:grid;align-content:center;gap:16px;padding:16px 0}.centre h2{font-size:clamp(38px,11vw,60px);line-height:1;letter-spacing:-.045em}
+.score li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:2px solid #333;font-weight:800;font-size:20px;letter-spacing:-.02em}.score b{font-size:26px;font-variant-numeric:tabular-nums}.score .me span::after{content:" (you)";color:var(--m)}.score .link{padding:0 0 0 8px;min-height:30px;font-size:15px;letter-spacing:0}
+dialog{border:0;border-radius:0;padding:max(14px,env(safe-area-inset-top)) 18px 0;width:100%;max-width:680px;height:100dvh;max-height:none;background:var(--k);color:var(--w);overflow:auto;overscroll-behavior:contain}dialog::backdrop{background:#000d}
+dialog .inner{display:grid;gap:18px;align-content:start;min-height:100%}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--w);color:var(--k);border-radius:9px;padding:11px 16px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;width:max-content;max-width:88vw;text-align:center;box-shadow:0 0 0 3px var(--k)}#toast.on{opacity:1}
+.enter .hand .c,.enter .list .c{animation:deal .3s cubic-bezier(.2,.8,.3,1) both}.enter .hand .c:nth-child(even){animation-delay:.05s}@keyframes deal{from{opacity:0;transform:translateY(26px)}}
+@media(max-height:700px) and (max-width:819px){h1{font-size:19vw}}
 @media(min-width:820px){
- .land{grid-template-columns:1.1fr 1fr;align-items:center;column-gap:40px}.land .fan{grid-column:2;grid-row:1/4;transform:scale(1.25)}
- .lobby{grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:36px;align-content:center}.lobby .qr{width:min(100%,62dvh)}
- .setup{max-width:640px;width:100%;margin:auto}.phone{max-width:640px!important}
- .list.two{grid-template-columns:1fr 1fr}
+ .land{grid-template-columns:1.15fr 1fr;column-gap:50px;align-items:center}.land .fan{grid-column:2;grid-row:1/4;transform:scale(1.35);transform-origin:40% 50%}
+ .lobby{grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:48px;align-content:center}.door{width:min(100%,58dvh)}
+ .hand{grid-template-columns:repeat(5,minmax(0,1fr))}.list.two{grid-template-columns:repeat(3,minmax(0,1fr))}.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}.duo .big{justify-content:center}.big.n3{flex-direction:row}.big.n3 .c{width:32%;aspect-ratio:5/7;font-size:21px}dialog .hand{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="app"></main><dialog id="dlg" aria-label="Game panel"></dialog><div id="toast" role="status"></div>
 <noscript>Last Laugh needs JavaScript to run.</noscript>
 <script>
 /* ------------------------------------------------------------------ CARDS
-   Edit freely. "____" (four underscores) is the blank. Answers start in
-   lower case unless they are names, so they read well inside a sentence. */
-const Q_PARTY = `
+   Edit freely, one card per line. "____" (four underscores) is a blank; a
+   question with two blanks is a Pick 2. Answers start in lower case unless
+   they are names, so they read well inside a sentence. The game adds the
+   capital letter and the full stop. */
+const FINAL = 'And so, in conclusion: ____. ____. ____.';
+
+const Q_DARK = `
+My New Year's resolution lasted eleven minutes, thanks to ____.
+At midnight, instead of a kiss, I got ____.
+On the second day of January, I was fired for ____.
+2026 took everything from me except ____.
+Happy New Year from all of us at the emergency room! Please stop coming in because of ____.
+The ball dropped. Then the mood dropped. Then somebody mentioned ____.
+In 2027, we as a society will finally have to talk about ____.
+What am I pretending is still on track for next year?
+This year's family newsletter skips right over ____.
+It's not a party until somebody's aunt starts in on ____.
+New Year's Eve: a ninety-dollar cover charge, two drink tickets, and ____.
+What will the archaeologists find in this apartment?
+Nobody is born evil. It takes years of ____.
+The funeral was tasteful until the slideshow got to ____.
+HR would like to remind everyone that ____ is not a personality.
+My parents stayed together for ____.
+The good news is, it's not contagious. The bad news is, it's ____.
+What did the jury find most upsetting?
+Economists agree the middle class was destroyed by ____.
+The cult was actually pretty great until they introduced ____.
+With his last breath, Grandpa pulled me close and whispered, "____."
+Your call is important to us. Please stay on the line for ____.
+What finally broke the substitute teacher?
+My wedding vows were mostly about ____.
+I'm not like other moms. I let my kids have ____.
+In lieu of flowers, the family has requested ____.
+The company can't offer raises this year, but please enjoy ____.
+What's the leading cause of divorce among magicians?
+This meeting could have been ____.
+Local hero saves orphanage using only ____.
+On the eighth day, God looked upon ____ and said, "My bad."
+The dog didn't go to live on a farm. The dog left because of ____.
+What keeps my landlord warm at night?
+My five-year plan is just ____, underlined twice.
+Evolution gave the eagle wings, the cheetah speed, and me ____.
+What did the FBI agent assigned to my laptop have to see a counselor about?
+As the ship went down, the band played one last song about ____.
+My ex got the house. I got ____.
+Side effects may include drowsiness, dry mouth, and ____.
+The kids' menu now comes with crayons and ____.
+What do billionaires have that we don't?
+The escape room was just an unlocked office with ____.
+The doctor took off his glasses, sighed, and said, "I'm afraid it's ____."
+Welcome to adulthood. Here's your back pain and ____.
+The suspect is five foot nine, armed, and obsessed with ____.
+What's the real reason Santa skipped my house?
+The wellness retreat cost four hundred dollars a night and consisted entirely of ____.
+The hostage negotiator made one rookie mistake: he brought up ____.
+What is LinkedIn mostly about now?
+The support group for survivors of ____ meets Tuesdays in the church basement.
+My toxic trait is ____.
+What was cut from the children's version of the story?
+Nothing brings a small town together like ____.
+What got me uninvited from Thanksgiving?
+Folks, this is your captain speaking. We've lost both engines due to ____.
+We regret to inform you that your application was rejected because of ____.
+What did the mortician laugh about all through lunch?
+I would sell my own family for ____.
+One in three adults is currently hiding ____.
+The lost eleventh commandment tried to warn us about ____.
+The neighborhood watch has stopped watching for crime and started watching ____.
+What does the nursing home not put in the brochure?
+Sir, this is a Wendy's. You can't just walk in here with ____.
+The prison book club broke up over ____.
+What's the last thing I'll see before I die?
+My kid's first word was "mama." His second was ____.
+`.trim().split('\n');
+
+const Q_DARK2 = `
+Money can't buy love, but I did trade ____ for ____.
+My therapist drew a line from ____ straight to ____.
+First came ____. Then came ____. Then came the lawsuit.
+I went in for ____ and came out with ____.
+The will was clear: my brother gets the house, and I get ____ and ____.
+If you can't handle me at ____, you don't deserve me at ____.
+Roses are red, violets are blue, ____ ruined my life, and ____ did too.
+It's called balance: ____ in the morning, ____ at night.
+Scientists crossed ____ with ____, and now nobody can sleep.
+The first rule of parenting is ____. The second rule is ____.
+2026 began with ____ and ended with ____.
+One man's ____ is another man's ____.
+The marriage survived ____, but it could not survive ____.
+Tonight at eleven: is ____ hiding in your home? Plus, ____.
+The pharaoh was buried with his two greatest treasures: ____ and ____.
+I ordered ____. What arrived was ____.
+My father had two moods: ____ and ____.
+The hospital mixed up the charts, so a man who needed ____ got ____.
+In the divorce, she kept ____ and he kept ____.
+Every family has a secret. Ours starts with ____ and ends with ____.
+`.trim().split('\n');
+
+const A_DARK = `
+crying in the Costco parking lot
+the slow realization that I'm the problem
+a gender reveal that took out half the county
+my father's approval, arriving in 6 to 8 weeks
+a midlife crisis at 26
+an open casket and a closed bar
+a pyramid scheme run by my own mother
+the sweet release of a cancelled meeting
+a man who peaked at a regional spelling bee
+an orphan with excellent credit
+being gently lowered into the ground
+a clown who is also your lawyer
+the last affordable house in America
+a child's drawing of the divorce
+telling the kids there's no money, on a boat
+a ventriloquist with something to confess
+the thing in the attic that pays half the rent
+a eulogy that turned into a sales pitch
+the crushing weight of a group text
+forty years of loyal service and a pen
+a haunted doll with better boundaries than me
+the wrong body in the right casket
+an unpaid internship at the end of the world
+somebody's third wife
+a LinkedIn post about a dead parent
+a baby who has seen how it all ends
+the quiet dignity of eating cake over the trash
+a cruise ship full of people from high school
+dying doing what I hated
+a loan shark with a heart of gold
+the ghost of a man who just wants to talk about crypto
+gaslighting a toddler
+the family curse, but make it fun
+a tasteful amount of arson
+three generations of men who can't say sorry
+a support animal that needs its own support animal
+an urn with a "World's Best Boss" sticker
+an apology written entirely by a legal team
+getting older and somehow no wiser
+a nice young man from the FBI
+the void, but with free parking
+twelve angry men and one very tired waitress
+quitting my job via interpretive dance
+a birthday party where only the magician showed up
+a silent auction for my belongings
+my mother's voice coming out of my mouth
+a perfectly legal way to ruin Christmas
+a taxidermied family pet, posed mid-regret
+a timeshare presentation in hell
+faking my own death to leave a brunch
+lying on a resume, then lying on the floor
+a hostage situation at a Build-A-Bear
+my one good knee
+a beige man with beige opinions
+running into my therapist at the liquor store
+a promising young arsonist
+an extremely online grandfather
+the reason we don't talk to Uncle Rick
+a will that just says "good luck"
+falling in love with a hostage negotiator
+a small, tasteful coup
+weaponized incompetence
+an eleven-dollar smoothie that tastes like lawn
+unlimited data and nobody to call
+a lifetime ban from Sea World
+a scented candle called "Generational Trauma"
+the last thing the lobster saw
+the look my wife gave me
+a dead houseplant I keep watering out of guilt
+emotional support gin
+an escape tunnel from the baby shower
+my landlord's fourth boat
+a middle-aged man discovering brisket
+a true crime podcast about my family
+the unmarked van that has been so patient
+an oil baron with a sweet tooth
+a robot that does my job, but happier
+the one weird trick doctors died trying to hide
+aging like milk in a hot car
+laughing at the wrong part of a funeral
+the collapse of civilization, but on a Friday
+a kid named Brayden with access to the group chat
+marrying for the dental plan
+a strongly worded Yelp review of my childhood
+a widow who's doing a little too well
+a two-star funeral home
+a performance review from God
+my evil plan, stuck in committee
+an army of disappointed aunts
+a knife set I bought from an infomercial at my lowest point
+being buried with my student loans
+accidentally joining a militia
+a lonely billionaire and his very big rocket
+the ashes of someone else's grandmother
+an ankle monitor with a cute charm on it
+adopting a highway and then abandoning it
+a surprise party for a man in witness protection
+a minivan with a past
+the deafening silence after "I love you too, sort of"
+standing over the sink like an animal
+rock bottom, which has a gift shop now
+a hot tub full of divorced dads
+a motivational speaker living in his car
+a suspicious number of ex-husbands
+an unlicensed surgeon with great bedside manner
+some light treason
+a children's choir singing about debt
+losing custody of the dog
+a pop-up shop for the apocalypse
+the free bread at a very sad restaurant
+stealing from the church bake sale
+a gift basket from the people suing me
+watching the light leave a coworker's eyes
+the intern, who has seen too much
+my permanent record
+a cash-only dentist
+an heirloom nobody wanted, including the dead
+one last job
+a loaded baked potato and an unloaded emotional history
+a mattress store that never closes and never sells a mattress
+a grown man's train set
+the raccoon that raised me
+the sound of my own chewing at 3 a.m.
+a mime trapped in an actual box
+the HOA
+an influencer crying in a rented Lamborghini
+six feet of dirt and a little peace and quiet
+a suitcase that's a bit too heavy
+a doctor saying "huh"
+the worst person you know making a great point
+an engagement ring from a claw machine
+paying rent to a man named Chad
+the sinking feeling that this is it
+a vow of silence that everyone appreciates
+selling my organs for concert tickets
+the emotional range of a parking meter
+unfinished business and a sheet with eye holes
+twelve cats and a mysterious inheritance
+a disgraced weatherman
+the shed we don't talk about
+a gluten-free communion
+a tiny coffin for my ambitions
+a bouncy castle at a wake
+the family lawyer, who is crying
+raising a child on vibes
+a haunted Roomba that only cleans the murder room
+running a marathon to avoid my family
+an unskippable ad during my last moments
+a man in a van selling steaks
+crowdfunding a basic medical procedure
+a commemorative plate of a disaster
+stress-eating the evidence
+an old photo of my dad looking happy
+a bargain-bin exorcist
+a grief counselor who works on commission
+being the only one who came in costume
+insider trading, but for Girl Scout cookies
+a butler with nothing left to lose
+a third-place trophy in a two-person race
+an heir and a spare tire
+a sensible cardigan full of secrets
+a nap that crossed state lines
+an avocado that cost me a house
+the guy from the insurance company, who believes me less every day
+a full moon and an empty bank account
+my browser history at the reading of the will
+twenty minutes of small talk with the executioner
+a priest, a rabbi, and a restraining order
+the good china, thrown one plate at a time
+replacing Dad with a slightly newer Dad
+a sudden interest in life insurance
+a self-help book written by a missing person
+a lukewarm bath and a hard look at my choices
+the unspeakable thing in the office fridge
+getting ghosted by an actual ghost
+an ice sculpture of my first husband
+a pamphlet called "So You've Been Cursed"
+the last fax machine, begging for death
+a goldfish funeral with an open bar
+being tried as an adult
+a Victorian child with a cough
+the friends I buried along the way
+a doomsday bunker with an open floor plan
+a hitman with a loyalty card
+a town with one stoplight and nine murders
+the tooth fairy's basement
+the tears of a middle manager
+a ransom note in Comic Sans
+a trust fund and no friends
+smiling through a root canal and a breakup
+my emergency contact, who is also my enemy
+taking a bullet for a sandwich
+a bake sale for a war
+a slideshow of my failures, set to Coldplay
+a horse that knows it's going to the glue factory
+an autopsy with a fun fact
+wearing white to somebody else's wedding
+a church potluck that needed two ambulances
+whatever Grandma did during the war
+a nursing home fight club
+the one lifeboat, and who deserves it
+the hollow laughter of a flight attendant
+a guy who says "females"
+a pigeon eating another pigeon
+putting my parents in a home, then buying the home
+a moral compass that spins
+a wine mom with diplomatic immunity
+the crime scene, freshly vacuumed
+a spouse of convenience
+the ancient burial ground under the Applebee's
+a face only a mother could sue
+a cry for help, in cursive
+being replaced by a cardboard cutout and nobody noticing
+a toddler with a law degree and a grudge
+an unregistered submarine
+the bones we found while putting in the pool
+a tax write-off named Emily
+three hours of my nephew's magic
+a love triangle at the retirement home
+a man who calls himself an "ideas guy"
+a deathbed confession about the lasagna recipe
+a perfectly good kidney
+my last nerve
+a vengeful librarian
+the long, slow death of the shopping mall
+a dolphin who wants revenge
+the plot of land I'm slowly becoming part of
+a hearse in the drive-through
+an affair with the substitute organist
+teaching a parrot to testify
+an awkward hug from a dying relative
+moving back in with my parents, again, at 41
+a petty thief and his even pettier wife
+the kind of silence that follows karaoke
+a cursed amulet from Etsy
+the group project, in which everyone died
+a mall Santa with a manifesto
+a very small knife fight
+bringing a date to the exhumation
+an unmarked grave with a great view
+a horse-drawn carriage and a court date
+a "Live, Laugh, Love" sign in the interrogation room
+capitalism
+a wife who used to be a nun
+the ghost of Christmas past due
+the wolves who should have raised me
+a bitter old wizard on a fixed income
+the kids from my first marriage
+a landline that only rings when someone dies
+my father, a cloud of cigar smoke and a hat
+hush money
+a surprisingly upbeat obituary
+burying the lede, and also Gary
+a boat accident that wasn't
+the final boss of the PTA
+an inheritance of exactly one spoon
+a casual relationship with the truth
+raising the dead and immediately regretting it
+the witness, who is a parrot
+an emotional hostage situation called Thanksgiving
+nine dollars and a dream
+a sinkhole with impeccable timing
+letting the baby drive
+a heartfelt letter from a collection agency
+the devil, who wants to be paid in exposure
+an off-brand Jesus
+hiding behind the ficus until they leave
+seventeen missed calls from the school
+a sad little pizza for one
+a mob boss who's really into pottery
+the terrible secret of the all-you-can-eat shrimp
+a cardboard box labeled "Mom's Feelings"
+an ominous fortune from a gas station scale
+the part of the evening when everyone cries
+`.trim().split('\n');
+
+const Q_SILLY = `
 My New Year's resolution is to finally give up ____.
 At the stroke of midnight, we all held hands and thought about ____.
 This year the ball drop has been replaced with ____.
@@ -143,9 +504,6 @@ Nothing says "Happy New Year" like ____.
 What should we have put in the time capsule?
 This year I'm replacing all my bad habits with ____.
 What's the real secret to staying awake until midnight?
-`.trim().split('\n');
-
-const Q_ANY = `
 The secret ingredient in Grandma's famous recipe is ____.
 Breaking news: local man defeated by ____.
 My therapist says I need to stop blaming everything on ____.
@@ -202,9 +560,9 @@ The Olympics just added a new event: ____.
 What's really powering the Wi-Fi?
 `.trim().split('\n');
 
-const A_ALL = `
+const A_SILLY = `
 a goose with a grudge
-aggressive jazz hands
+a jazz recital in a dentist waiting room
 forty-seven unread emails from my mother
 a lasagna the size of a mattress
 clapping when the plane lands
@@ -219,7 +577,7 @@ glitter, everywhere, forever
 a deeply emotional support cactus
 pretending to understand wine
 a llama in formalwear
-my browser history, read aloud by Morgan Freeman
+my browser history, performed as a musical
 one single wet sock
 a group hug that went on too long
 crying at a car commercial
@@ -373,7 +731,7 @@ one heroic avocado
 a pinata that fought back
 a rubber chicken in a tuxedo
 eye contact with the dentist
-a passive-aggressive sticky note
+a very pointed thank-you card
 my extremely online aunt
 an oddly specific curse
 cold fries and warm memories
@@ -443,7 +801,7 @@ a haircut I gave myself
 the auto-correct that ended a friendship
 someone else's fries
 a full-body cringe from 2011
-a hedgehog in a tiny raincoat
+a hedgehog with a briefcase
 a ukulele and way too much free time
 a stampede of toddlers
 an official certificate of participation
@@ -2234,10 +2592,12 @@ class Net {
 
 /* ------------------------------------------------------------- GAME RULES
    Everything here runs on the host's phone, which is the only referee. */
-const HAND = 7, AWAY = 40000, COLORS = ['#ffe23d', '#7fe3d4', '#ffffff', '#ffb08a', '#b7c8ff', '#c8f08f', '#ffc2e2', '#e8d3b0'];
+const HAND = 10, AWAY = 40000;
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const card = s => cap(s) + (/[.?!]["”]?$/.test(s) ? '' : '.');          // as printed on a white card
+const picks = q => Math.max(1, (q.match(/____/g) || []).length);
 const LOWER = /^(A|An|The|My|Your|Our|His|Her|Their|Some|Someone|Somebody|Being|Two|Three|One|That|This|When|Not) /;
 const tidy = (s, n = 90) => { s = String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n).replace(/[.]+$/, ''); return LOWER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
 const store = {
@@ -2248,38 +2608,45 @@ const store = {
 let S = null, net = null, links = 0;      // S is the whole game, saved on the host's phone
 let sendTimer = 0, readRun = 0, reading = false, knock = null;
 
-const online = p => p.pid === 'host' || Date.now() - p.seen < AWAY;
+const online = p => p.pid === 'host' || p.bot || Date.now() - p.seen < AWAY;
 const seatOf = s => S.players.find(p => p.seat === s);
 const nameOf = s => seatOf(s)?.name ?? 'Someone who left';
-const answering = () => S.players.filter(p => online(p) && p.seat !== S.judge);
-const voters = () => (S.judge != null ? S.players.filter(p => p.seat === S.judge) : S.players.filter(online));
+const people = () => S.players.filter(p => !p.bot);
+const subsOf = s => S.subs.filter(x => x.s === s);
+const answering = () => people().filter(p => online(p) && p.seat !== S.judge);
+const voters = () => (S.judge != null ? people().filter(p => p.seat === S.judge) : people().filter(online));
+const topScore = () => Math.max(0, ...S.players.map(p => p.score));
+const over = () => S.final || (!S.lastNext && S.cfg.goal > 0 && topScore() >= S.cfg.goal);
 
 function newGame(cfg) {
   const own = s => s.split('\n').map(x => x.trim()).filter(Boolean);
   const myQ = own(cfg.myQ).map(q => q.slice(0, 140).replace(/_{2,}/g, '____')), myA = own(cfg.myA).map(a => tidy(a));
-  const party = shuffle(Q_PARTY), any = shuffle(Q_ANY), mixed = [];
-  while (party.length || any.length) { if (party.length) mixed.push(party.pop()); if (any.length) mixed.push(any.pop()); }
   const front = (mine, rest, n) => [...shuffle([...mine, ...rest.slice(0, Math.max(0, n - mine.length))]), ...rest.slice(Math.max(0, n - mine.length))];
   S = {
     code: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'BCDFGHJKMNPQRTVWXZ2346789'[b % 25]).join(''),
-    v: 1, made: Date.now(), cfg, phase: 'lobby', round: 0, players: [], gone: [], nextSeat: 1,
-    qs: myQ.length ? front(myQ, mixed, cfg.rounds) : mixed,
-    as: front(myA, shuffle(A_ALL), cfg.seats * HAND), used: [],
-    q: '', subs: {}, order: [], cur: -1, votes: {}, judge: null, lastJudge: 0, win: [], deadline: 0, paused: false,
+    v: 1, made: Date.now(), cfg, phase: 'lobby', round: 0, turn: 0, players: [], gone: [], nextSeat: 1,
+    qs: front(myQ, questions(cfg.deck), 12), as: front(myA, answers(cfg.deck), cfg.seats * HAND), used: [],
+    q: '', subs: [], order: [], cur: -1, votes: {}, judge: null, lastJudge: 0, win: [], pot: 0, deadline: 0, final: false,
   };
   if (cfg.hostPlays) seat('host', cfg.hostName);
+  if (cfg.nobody) seat('nobody', 'Nobody').bot = true;
+}
+const answers = d => shuffle([...(d !== 'silly' ? A_DARK : []), ...(d !== 'dark' ? A_SILLY : [])]);
+function questions(d) {          // a Pick 2 turns up about every fourth round, never first
+  const one = shuffle([...(d !== 'silly' ? Q_DARK : []), ...(d !== 'dark' ? Q_SILLY : [])]), two = d !== 'silly' ? shuffle(Q_DARK2) : [], out = [];
+  while (one.length) { out.push(...one.splice(0, 2 + Math.floor(Math.random() * 3))); if (two.length) out.push(two.pop()); }
+  return out;
 }
 
 function seat(pid, name) {
   const taken = new Set(S.players.map(p => p.name.toLowerCase()));
   let n = name, i = 2; while (taken.has(n.toLowerCase())) n = name.slice(0, 12) + ' ' + i++;
   const p = { pid, seat: S.nextSeat++, name: n, score: 0, seen: Date.now(), hand: [], wild: S.cfg.wild, pv: 1 };
-  p.color = COLORS[(p.seat - 1) % COLORS.length];
   S.players.push(p); if (S.phase !== 'lobby') deal(p);
   return p;
 }
-function deal(p) {
-  while (p.hand.length < HAND) {
+function deal(p, size = HAND) {
+  while (p.hand.length < size) {
     if (!S.as.length) { S.as = shuffle(S.used); S.used = []; }
     if (!S.as.length) break;
     p.hand.push(S.as.shift());
@@ -2288,23 +2655,23 @@ function deal(p) {
 
 /* ---- what the phones are told */
 function publicState() {
-  const done = S.phase === 'answer' ? S.subs : S.phase === 'vote' ? S.votes : {};
+  const done = p => (S.phase === 'answer' ? subsOf(p.seat).length > 0 : S.phase === 'vote' && p.seat in S.votes);
   const shown = S.phase === 'read' ? S.order.slice(0, S.cur + 1) : ['vote', 'result'].includes(S.phase) ? S.order : [];
   return {
-    v: S.v, phase: S.phase, round: S.round, rounds: S.cfg.rounds, q: S.q, judge: S.judge, mode: S.cfg.mode, seats: S.cfg.seats,
-    players: S.players.map(p => ({ s: p.seat, n: p.name, c: p.color, p: p.score, on: online(p), d: p.seat in done })),
-    ans: shown.map(s => S.subs[s].t), cur: S.cur, win: S.phase === 'result' ? S.win : [], last: S.round >= S.cfg.rounds,
+    v: S.v, phase: S.phase, round: S.round, turn: S.turn, goal: S.cfg.goal, q: S.q, judge: S.judge, mode: S.cfg.mode, seats: S.cfg.seats, final: S.final, pot: S.pot,
+    players: S.players.map(p => ({ s: p.seat, n: p.name, p: p.score, on: online(p), d: done(p), b: !!p.bot })),
+    ans: shown.map(i => S.subs[i].t), cur: S.cur, of: S.order.length, win: S.phase === 'result' ? S.win : [], over: over(),
     left: S.deadline ? Math.max(1, S.deadline - Date.now()) : 0,
   };
 }
 function privateState(p) {
-  const at = S.order.indexOf(p.seat);
-  return { r: S.round, seat: p.seat, name: p.name, score: p.score, hand: p.hand, wild: p.wild,
-    mine: S.subs[p.seat]?.t ?? null, auto: !!S.subs[p.seat]?.auto, at: at < 0 ? null : at, voted: S.votes[p.seat] ?? null };
+  const mine = subsOf(p.seat);
+  return { r: S.turn, seat: p.seat, name: p.name, score: p.score, hand: p.hand, wild: p.wild, mine: mine.map(x => x.t), auto: mine.some(x => x.auto),
+    at: S.order.flatMap((i, n) => (S.subs[i].s === p.seat ? [n] : [])), voted: S.votes[p.seat] ?? null, rules: S.cfg.rules };
 }
 function broadcast() { sendTimer = 0; net?.send('s', publicState()); }
 function tellPlayers(force) {
-  for (const p of S.players) {
+  for (const p of people()) {
     if (p.pid === 'host') continue;
     const now = JSON.stringify(privateState(p));
     if (now !== p.told) { p.told = now; p.pv++; } else if (p !== force) continue;
@@ -2312,21 +2679,21 @@ function tellPlayers(force) {
   }
 }
 function changed() {
-  S.v++; tellPlayers(); store.set('ll-host', S); hostRender();
+  S.v++; tellPlayers(); store.set('ll2-host', S); hostRender();
   if (!sendTimer) sendTimer = setTimeout(broadcast, 60);
 }
 
 /* ---- what the phones ask for */
 function fromPlayer(m) {
-  if (!S || !m || typeof m.pid !== 'string') return;
+  if (!S || !m || typeof m.pid !== 'string' || m.pid === 'host' || m.pid === 'nobody') return;
   let p = S.players.find(x => x.pid === m.pid);
   if (m.t === 'join') {
     if (p) { p.seen = Date.now(); return changed(), tellPlayers(p); }
     const name = tidy(m.name, 14) || 'Mystery guest';
     if (S.gone.includes(m.pid)) return net.send('p/' + m.pid, { err: 'removed' });
-    const old = S.players.find(x => x.pid !== 'host' && !online(x) && x.name.toLowerCase() === name.toLowerCase());
+    const old = people().find(x => x.pid !== 'host' && !online(x) && x.name.toLowerCase() === name.toLowerCase());
     if (old) { old.pid = m.pid; old.seen = Date.now(); old.told = ''; return changed(); }
-    if (S.players.length >= S.cfg.seats) {
+    if (people().length >= S.cfg.seats) {
       if (knock !== name) { knock = name; hostRender(); }
       return net.send('p/' + m.pid, { err: 'full' });
     }
@@ -2337,18 +2704,29 @@ function fromPlayer(m) {
   const was = online(p);
   if (m.t === 'bye') { p.seen = 0; return changed(); }
   p.seen = Date.now();
-  if (m.t === 'play') play(p, m); else if (m.t === 'vote') vote(p, m);
+  if (m.t === 'play') play(p, m); else if (m.t === 'vote') vote(p, m); else if (m.t === 'swap') swap(p, m);
   else if (m.pv !== p.pv) tellPlayers(p);
   if (!was) changed(); else if (m.v !== S.v && !sendTimer) sendTimer = setTimeout(broadcast, 250);
 }
-function play(p, m) {
-  if (S.phase !== 'answer' || m.r !== S.round || p.seat in S.subs || p.seat === S.judge) return;
-  if (m.own != null) { const t = tidy(m.own); if (!t || p.wild < 1) return; p.wild--; S.subs[p.seat] = { t }; }
-  else { const i = p.hand.indexOf(m.card); if (i < 0) return; p.hand.splice(i, 1); S.used.push(m.card); S.subs[p.seat] = { t: m.card, auto: m.auto }; }
+function play(p, m) {            // m.cards: one { c: card } or { own: text } for each blank, in order
+  const had = subsOf(p.seat).length, bet = had === 1 && !!m.bet;
+  if (S.phase !== 'answer' || m.r !== S.turn || p.seat === S.judge || (had && !bet) || (bet && !(S.cfg.rules && p.score > 0))) return;
+  if (!Array.isArray(m.cards) || m.cards.length !== picks(S.q)) return;
+  const hand = [...p.hand], t = []; let wild = p.wild;
+  for (const x of m.cards) {
+    if (x?.own != null) { const own = tidy(x.own); if (!own || wild-- < 1) return; t.push(own); }
+    else { const i = hand.indexOf(x?.c); if (i < 0) return; t.push(hand.splice(i, 1)[0]); }
+  }
+  p.hand = hand; p.wild = wild; if (bet) { p.score--; S.pot++; }
+  S.subs.push({ s: p.seat, t, bet, auto: m.auto, back: m.cards.filter(x => x.c != null).map(x => x.c) });
   changed(); moveOn();
 }
+function swap(p, m) {            // a point buys a whole new hand
+  if (S.phase !== 'answer' || m.r !== S.turn || !S.cfg.rules || p.score < 1 || subsOf(p.seat).length || p.seat === S.judge) return;
+  p.score--; S.used.push(...p.hand); p.hand = []; deal(p, HAND + (picks(S.q) > 2 ? 2 : 0)); changed();
+}
 function vote(p, m) {
-  if (S.phase !== 'vote' || m.r !== S.round || p.seat in S.votes || !(m.i in S.order) || S.order[m.i] === p.seat) return;
+  if (S.phase !== 'vote' || m.r !== S.turn || p.seat in S.votes || !(m.i in S.order) || S.subs[S.order[m.i]].s === p.seat) return;
   if (S.judge != null && S.judge !== p.seat) return;
   S.votes[p.seat] = m.i; changed(); moveOn();
 }
@@ -2357,50 +2735,59 @@ function vote(p, m) {
 function moveOn() {              // go ahead as soon as nobody is being waited for
   if (S.phase === 'answer') {
     const need = answering();
-    if (need.length && need.every(p => p.seat in S.subs) && Object.keys(S.subs).length > 1) toRead();
+    if (need.length && need.every(p => subsOf(p.seat).length) && S.subs.length > 1) toRead();
   } else if (S.phase === 'vote') {
     if (S.judge != null && !(seatOf(S.judge) && online(seatOf(S.judge)))) { S.judge = null; return changed(); }
     const need = voters(); if (need.length && need.every(p => p.seat in S.votes)) toResult();
   }
 }
+function random(p) { return shuffle(p.hand).slice(0, picks(S.q)).map(c => ({ c })); }
 function nextRound(redo) {
-  stopReading();
-  if (!redo) S.round++;
-  if (!S.qs.length) S.qs = shuffle([...Q_PARTY, ...Q_ANY]);
-  Object.assign(S, { phase: 'answer', q: S.qs.shift(), subs: {}, order: [], cur: -1, votes: {}, win: [], judge: null, paused: false });
-  if (S.cfg.mode === 'judge') {
-    const up = S.players.filter(online), next = up.find(p => p.seat > S.lastJudge) ?? up[0];
-    if (next && up.length > 2) S.judge = S.lastJudge = next.seat;
+  stopReading(); S.turn++;
+  if (redo) {                    // new question: everyone takes their cards back
+    for (const x of S.subs) { const p = seatOf(x.s); if (!p) continue; p.hand.push(...x.back); p.wild += x.t.length - x.back.length; if (x.bet) p.score++; }
+  } else { if (S.lastNext) { S.final = true; S.lastNext = false; } S.round++; S.used.push(...S.subs.flatMap(x => x.back)); }
+  if (!S.qs.length) S.qs = questions(S.cfg.deck);
+  Object.assign(S, { phase: 'answer', q: S.final ? FINAL : S.qs.shift(), subs: [], order: [], cur: -1, votes: {}, win: [], pot: 0 });
+  if (!redo) {
+    S.judge = null;
+    if (S.cfg.mode === 'judge') {
+      const up = people().filter(online), next = up.find(p => p.seat > S.lastJudge) ?? up[0];
+      if (next && up.length > 2) S.judge = S.lastJudge = next.seat;
+    }
   }
-  S.players.forEach(deal);
-  S.deadline = S.cfg.timer ? Date.now() + S.cfg.timer * 1000 : 0;
+  S.players.forEach(p => deal(p, HAND + (picks(S.q) > 2 ? 2 : 0)));
+  S.deadline = S.cfg.timer ? Date.now() + S.cfg.timer * 1000 * (picks(S.q) > 1 ? 1.4 : 1) : 0;
+  const bot = S.players.find(p => p.bot);
+  if (bot) { const c = random(bot); bot.hand = bot.hand.filter(x => !c.some(y => y.c === x)); S.subs.push({ s: bot.seat, t: c.map(x => x.c), back: c.map(x => x.c) }); }
   changed();
-  say((redo ? '' : S.round >= S.cfg.rounds ? 'Last round! ' : `Round ${S.round}. `) + (S.judge != null ? `${nameOf(S.judge)} is the judge. ` : '') + spoken(S.q));
+  say((redo ? '' : S.final ? 'Last question. Make it count. ' : S.judge != null ? `${nameOf(S.judge)} is the Card Czar. ` : `Round ${S.round}. `) + spoken(S.q));
 }
 function timeUp() {
   if (S.phase === 'answer') {
-    for (const p of answering()) if (!(p.seat in S.subs) && p.hand.length) { const c = pick(p.hand); p.hand.splice(p.hand.indexOf(c), 1); S.used.push(c); S.subs[p.seat] = { t: c, auto: true }; }
+    S.phase = 'late';            // hold the round open while the stragglers' cards are played for them
+    for (const p of answering()) if (!subsOf(p.seat).length && p.hand.length >= picks(S.q)) { const c = random(p); p.hand = p.hand.filter(x => !c.some(y => y.c === x)); S.subs.push({ s: p.seat, t: c.map(x => x.c), auto: true, back: c.map(x => x.c) }); }
     toRead();
   } else if (S.phase === 'vote') toResult();
 }
 function toRead() {
   S.deadline = 0;
-  if (!Object.keys(S.subs).length) return nextRound(true);
-  Object.assign(S, { phase: 'read', order: shuffle(Object.keys(S.subs).map(Number)), cur: -1, paused: false });
-  changed(); readFrom(0);
+  if (!S.subs.length) return nextRound(true);
+  Object.assign(S, { phase: 'read', order: shuffle(S.subs.map((x, i) => i)), cur: -1 });
+  changed(); readFrom(0, true);
 }
-async function readFrom(i) {     // read the question, then every answer, one by one
-  const run = ++readRun; reading = true; S.paused = false;
-  if (i === 0) {
-    if (S.cfg.voice) await say(S.q.includes('____') ? pick(['All the cards are in. Here we go.', 'Okay, let us hear them.', 'Drum roll, please.']) : `The question was: ${S.q}`);
+async function readFrom(i, intro) {     // read the question, then every answer, one by one
+  const run = ++readRun; reading = true;
+  if (intro) {
+    if (S.cfg.voice) await say(S.q.includes('____') ? pick(['All right. Let us see what is wrong with you people.', 'The cards are in. I am sorry in advance.', 'Here is what you all thought was funny.', 'Let us get this over with.']) : S.q);
     if (run !== readRun) return;
   }
   for (; i < S.order.length; i++) {
     S.cur = i; changed();
     if (!S.cfg.voice) return void (reading = false);
-    await nap(450); if (run !== readRun) return;
+    await nap(650); if (run !== readRun) return;
     await say(completed(S.q, S.subs[S.order[i]].t)); if (run !== readRun) return;
-    await nap(1500); if (run !== readRun) return;
+    await nap(1600); if (run !== readRun) return;
   }
   reading = false; toVote();
 }
@@ -2408,34 +2795,38 @@ function stopReading() { readRun++; reading = false; hush(); }
 function toVote() {
   stopReading();
   if (S.order.length < 2) { S.phase = 'vote'; S.votes = { 0: 0 }; return toResult(); }
-  Object.assign(S, { phase: 'vote', cur: S.order.length - 1, votes: {}, paused: false, deadline: S.cfg.timer && S.judge == null ? Date.now() + 60000 : 0 });
+  Object.assign(S, { phase: 'vote', cur: S.order.length - 1, votes: {}, deadline: S.cfg.timer && S.judge == null ? Date.now() + 60000 : 0 });
   changed();
-  say(S.judge != null ? `${nameOf(S.judge)}, pick your favorite.` : 'Vote for your favorite on your phone.');
+  say(S.judge != null ? `${nameOf(S.judge)}, pick a winner.` : 'Vote on your phones.');
 }
 function toResult() {
   const n = {}; Object.values(S.votes).forEach(i => n[i] = (n[i] || 0) + 1);
   const best = Math.max(0, ...Object.values(n));
-  S.win = best ? Object.keys(n).filter(i => n[i] === best).map(i => ({ i: +i, s: S.order[i], n: nameOf(S.order[i]), votes: best })) : [];
-  S.win.forEach(w => { const p = seatOf(w.s); if (p) p.score++; });
+  S.win = best ? Object.keys(n).filter(i => n[i] === best).map(i => { const s = S.subs[S.order[i]].s; return { i: +i, s, n: nameOf(s), votes: best, bot: !!seatOf(s)?.bot }; }) : [];
+  if (S.win.length === 1) { const p = seatOf(S.win[0].s); if (p) p.score += 1 + S.pot; }      // the winner also takes every point that was bet
+  else { S.win.forEach(w => { const p = seatOf(w.s); if (p) p.score++; }); S.subs.forEach(x => { const p = x.bet && seatOf(x.s); if (p) p.score++; }); }
   S.phase = 'result'; S.deadline = 0; changed();
-  say(!S.win.length ? 'Nobody voted, so nobody scores.' : S.win.length > 1 ? `It's a tie! A point each for ${S.win.map(w => w.n).join(' and ')}.`
-    : `The winner is ${S.win[0].n}, with: ${S.subs[S.win[0].s].t}.`);
+  const w = S.win[0];
+  say(!w ? 'No votes. Nobody deserved it anyway.' : S.win.length > 1 ? `A tie. ${S.win.map(x => x.n).join(' and ')} get a point each.`
+    : w.bot ? 'Nobody wins. A random card beat every single one of you. Think about that.' : `${w.n} wins with: ${S.subs[S.order[w.i]].t.join('. And: ')}.`);
 }
 function toEnd() {
   stopReading(); S.phase = 'end'; S.deadline = 0; changed();
-  const top = Math.max(...S.players.map(p => p.score), 0), w = S.players.filter(p => p.score === top).map(p => p.name);
-  say(top ? `That's the game! ${w.join(' and ')} ${w.length > 1 ? 'get' : 'gets'} the last laugh, with ${top} ${top > 1 ? 'points' : 'point'}. Happy New Year!` : `That's the game! Happy New Year!`);
+  const t = topScore(), w = S.players.filter(p => p.score === t);
+  say(!t ? 'It is over. Nobody scored. A perfect end to the year.' : w.length === 1 && w[0].bot ? 'It is over. Nobody won. I have never been more disappointed.'
+    : `It is over. ${w.map(p => p.name).join(' and ')} ${w.length > 1 ? 'win' : 'wins'}, which says a lot about ${w.length > 1 ? 'them' : 'the rest of you'}.`);
 }
 function again() {
+  S.used.push(...S.subs.flatMap(x => x.back));
   S.players.forEach(p => { p.score = 0; p.wild = S.cfg.wild; });
-  Object.assign(S, { phase: 'lobby', round: 0, subs: {}, order: [], votes: {}, win: [], judge: null, lastJudge: 0, cur: -1 }); changed();
+  Object.assign(S, { phase: 'lobby', round: 0, subs: [], order: [], votes: {}, win: [], pot: 0, judge: null, cur: -1, final: false, lastNext: false }); changed();
 }
 function removePlayer(s) {
   const p = seatOf(s); if (!p || p.pid === 'host') return;
-  S.players = S.players.filter(x => x !== p); S.gone.push(p.pid); S.used.push(...p.hand);
-  net?.send('p/' + p.pid, { err: 'removed' });
+  S.players = S.players.filter(x => x !== p); S.used.push(...p.hand);
+  if (p.bot) S.cfg.nobody = false; else { S.gone.push(p.pid); net?.send('p/' + p.pid, { err: 'removed' }); }
   if (S.judge === s) S.judge = null;
-  if (S.phase === 'answer') delete S.subs[s]; else if (S.phase === 'vote') delete S.votes[s];
+  if (S.phase === 'answer') { S.used.push(...subsOf(s).flatMap(x => x.back)); S.subs = S.subs.filter(x => x.s !== s); } else if (S.phase === 'vote') delete S.votes[s];
   changed(); moveOn();
 }
 let wasOn = '';
@@ -2450,10 +2841,10 @@ function hostTick() {
 const nap = ms => new Promise(r => setTimeout(r, ms));
 const synth = window.speechSynthesis;
 let endSay = null;
-const spoken = q => q.replace(/_{2,}/g, 'blank');
-function completed(q, a) {
-  if (!q.includes('____')) return cap(a) + '.';
-  return q.replace('____', () => (q.startsWith('____') ? cap(a) : a));
+const spoken = q => q.replace(/_{2,}/g, 'blank') + (picks(q) > 1 ? ` Pick ${picks(q)}.` : '');
+function completed(q, a) {       // the question with the answers read into the blanks
+  if (!q.includes('____')) return a.map(card).join(' ');
+  let i = 0; return q.replace(/____(\.?)/g, (m, dot, at) => { const t = a[i++] ?? ''; return (/(^|[.:?!"] |")$/.test(q.slice(0, at)) ? cap(t) : t) + (dot && /[.?!]$/.test(t) ? '' : dot); });
 }
 const voices = () => (synth?.getVoices() ?? []).filter(v => /^en/i.test(v.lang));
 function bestVoice() {
@@ -2468,7 +2859,7 @@ function say(text) {             // always resolves, even if a phone's voice eng
     const u = new SpeechSynthesisUtterance(text), v = bestVoice(); let t;
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
     const end = () => { clearTimeout(t); if (endSay === end) endSay = null; done(); };
-    endSay = end; u.rate = 0.95; u.onend = u.onerror = end; window._u = u;
+    endSay = end; u.rate = 0.92; u.onend = u.onerror = end; window._u = u;
     t = setTimeout(end, 3500 + text.length * 95);
     const go = () => { if (endSay !== end) return; try { synth.resume(); synth.speak(u); } catch { end(); } };
     busy ? setTimeout(go, 90) : go();
@@ -2481,9 +2872,18 @@ document.addEventListener('visibilitychange', () => { if (lock) stayAwake(); });
 /* ---------------------------------------------------------------- SCREENS */
 const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const qText = q => esc(q).replace('____', '<span class="blank" role="img" aria-label="blank"></span>');
-const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const FACE = '<svg viewBox="0 0 20 24" aria-hidden="true"><rect width="20" height="24" rx="4" fill="currentColor"/><g fill="none" stroke-width="2.4" stroke-linecap="round" style="stroke:var(--face)"><path d="M6.6 8.6v.8M13.4 8.6v.8M6 15.5h8"/></g></svg>';
+const mark = (onWhite = true) => `<span class="mark" style="--face:${onWhite ? '#fff' : '#000'}">${FACE}Last Laugh</span>`;
+const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function qText(q, fills = []) {           // the question, with chosen answers shown in its blanks
+  let i = 0; const out = esc(q).replace(/____(\.?)/g, (m, dot) => { const f = fills[i++]; return f == null ? `<span class="nb"><span class="blank" role="img" aria-label="blank"></span>${dot}</span>` : `<span class="fill">${esc(f)}</span>${dot}`; });
+  return out;
+}
+const pickN = q => (picks(q) > 1 ? `<p class="pk">PICK <b>${picks(q)}</b></p>` : '');
+const white = (t, extra = '') => `<div class="c"><span>${esc(card(t))}</span>${extra || mark()}</div>`;
+const spread = (ts, flip) => `<div class="big n${ts.length} ${flip ? 'flip' : ''}">${ts.map(t => white(t)).join('')}</div>`;
+const lines = ts => ts.map(t => `<span>${esc(card(t))}</span>`).join('<hr>');
 function show(root, html, key) {          // redraw only when something changed; animate only a new screen
   if (root._h === html) return false;
   const fresh = root._k !== key; root._h = html; root._k = key; root.innerHTML = html;
@@ -2491,13 +2891,7 @@ function show(root, html, key) {          // redraw only when something changed;
   if (fresh) (root === app ? window : root).scrollTo(0, 0);
   tickTimers(); return true;
 }
-let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
-function confetti() {
-  document.querySelector('.bits')?.remove();
-  const b = document.createElement('div'); b.className = 'bits'; b.setAttribute('aria-hidden', 'true');
-  b.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${pick(['#ffe23d', '#fff', '#1a0c13', '#7fe3d4'])};animation-delay:${Math.random() * .7}s;--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 1400 - 700}deg"></i>`).join('');
-  document.body.append(b); setTimeout(() => b.remove(), 4300);
-}
+let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2800); }
 let role = null, due = 0;                 // role: null | 'host' | 'player'
 function tickTimers() {
   const end = role === 'host' ? S?.deadline : due;
@@ -2512,39 +2906,42 @@ setInterval(tickTimers, 250);
 
 /* ---- start screen */
 function landing(msg = '') {
-  role = null; const old = store.get('ll-host'), live = old && Date.now() - old.made < 432e5 && old.phase !== 'end';
+  role = null; const old = store.get('ll2-host'), live = old && Date.now() - old.made < 432e5 && old.phase !== 'end';
   show(app, `<div class="land"><h1>Last Laugh</h1>
-    <div class="fan" aria-hidden="true"><div class="q">New year, new me, same old <span class="blank"></span></div><div class="a">A goose with a grudge</div><div class="a">Aggressive jazz hands</div></div>
-    <p class="lead">The host’s phone deals the questions and reads every answer out loud. Everyone else plays from their own phone.</p>
+    <div class="fan" aria-hidden="true"><div class="c"><span>My parents stayed together for <span class="nb"><span class="blank" style="width:62px;max-width:none"></span>.</span></span>${mark(false)}</div>${white('the HOA')}${white('a two-star funeral home')}</div>
+    <p class="lead">A party game for people who still have to see each other tomorrow.</p>
     <div class="row" style="max-width:430px">${live ? `<button class="btn" data-a="resume" style="flex-basis:100%">Back to game ${esc(old.code)}</button>` : ''}
       <button class="btn ${live ? 'soft' : ''}" data-a="setup" style="flex-basis:100%">Host a game</button>
       <form id="codeform" class="row" style="width:100%;flex-wrap:nowrap"><label for="code" style="position:absolute;left:-999px">Room code</label>
-        <input id="code" class="field" placeholder="Room code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn alt" style="flex:none">Join</button></form>
+        <input id="code" class="field" placeholder="Room code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn soft" style="flex:none">Join</button></form>
       ${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</div></div>`, 'land' + msg);
 }
 
 /* ---- host: set-up */
-const setup = Object.assign({ seats: 8, rounds: 8, timer: 90, mode: 'all', voice: true, voiceName: '', hostPlays: true, hostName: '', wild: 1, myQ: '', myA: '' }, store.get('ll-setup'));
-const opts = (name, legend, list, hint = '') => `<fieldset><legend>${legend}</legend><div class="opts">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(setup[name]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${hint ? `<p class="hint" style="margin-top:8px">${hint}</p>` : ''}</fieldset>`;
+const setup = Object.assign({ seats: 8, goal: 5, timer: 90, mode: 'judge', deck: 'dark', voice: true, voiceName: '', hostPlays: true, hostName: '', wild: 1, nobody: true, rules: true, myQ: '', myA: '' }, store.get('ll2-setup'));
+const opts = (name, legend, list, hint = '') => `<fieldset><legend>${legend}</legend><div class="opts">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(setup[name]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${hint ? `<p class="hint">${hint}</p>` : ''}</fieldset>`;
+const flick = (id, label, hint = '') => `<label class="sw"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" id="${id}" ${setup[id] ? 'checked' : ''}></label>`;
 function setupScreen() {
   role = null;
   const local = location.protocol === 'file:' ? '<p class="note"><span>This copy is a file on your device, so guests can’t open it. Use the web link to play for real.</span></p>' : '';
-  show(app, `<form id="setup" class="setup"><div class="top"><span class="logo grow">Last Laugh</span><button type="button" class="link" data-a="home">Back</button></div>
-   <h2 style="margin:6px 0 16px">Set up your game</h2>${local}
-   <div class="panel">
+  show(app, `<div class="top"><span class="grow">${mark(false)}</span><button type="button" class="link" data-a="home">Back</button></div><form id="setup" class="setup">${local}
     <div><span class="lab" id="seatlab">How many people are playing?</span><div class="step" role="group" aria-labelledby="seatlab"><button type="button" data-a="seats" data-v="-1" aria-label="One fewer">–</button><b id="seats" aria-live="polite">${setup.seats}</b><button type="button" data-a="seats" data-v="1" aria-label="One more">+</button></div></div>
-    <div><label class="sw"><span>I’m playing too</span><input type="checkbox" id="hostPlays" ${setup.hostPlays ? 'checked' : ''}></label>
-      <div id="hostNameBox" ${setup.hostPlays ? '' : 'hidden'}><label class="hint" for="hostName">Your name. You’ll pick your cards on this phone.</label><input id="hostName" class="field" maxlength="14" autocomplete="given-name" value="${esc(setup.hostName)}"></div></div>
-    ${opts('rounds', 'Rounds', [[5, 5], [8, 8], [12, 12], [20, 20]])}
-    ${opts('timer', 'Time to pick a card', [[45, '45 sec'], [90, '90 sec'], [150, '2½ min'], [0, 'No limit']], 'If someone runs out of time, a random card is played for them.')}
-    ${opts('mode', 'Who picks the best answer?', [['all', 'Everyone votes'], ['judge', 'One judge, taking turns']])}
-    ${opts('wild', 'Blank cards each, to write your own answer', [[0, 'None'], [1, 1], [2, 2], [3, 3]])}
-    <div><label class="sw"><span>Read everything out loud</span><input type="checkbox" id="voice" ${setup.voice ? 'checked' : ''}></label>
-      <div id="voiceBox" class="row" ${setup.voice ? '' : 'hidden'} style="flex-wrap:nowrap"><label for="voiceName" style="position:absolute;left:-999px">Voice</label><select id="voiceName" class="field"></select><button type="button" class="btn sm" data-a="testvoice" style="flex:none">Test</button></div></div>
-    <details ${setup.myQ || setup.myA ? 'open' : ''}><summary>Add your own cards</summary><p class="hint" style="margin-bottom:12px">Inside jokes work best. One card per line.</p>
-      <label class="lab" for="myQ">Questions</label><textarea id="myQ" class="field" placeholder="Use ____ for the blank">${esc(setup.myQ)}</textarea>
-      <label class="lab" for="myA" style="margin-top:12px">Answers</label><textarea id="myA" class="field" placeholder="the thing that happened at the lake">${esc(setup.myA)}</textarea></details>
-   </div><div class="bar" style="margin-top:14px"><button class="btn alt">Open the room</button></div></form>`, 'setup');
+    <div>${flick('hostPlays', 'I’m playing too', 'You’ll pick your cards on this phone.')}
+      <div id="hostNameBox" style="margin-top:10px" ${setup.hostPlays ? '' : 'hidden'}><label for="hostName" style="position:absolute;left:-999px">Your name</label><input id="hostName" class="field" maxlength="14" placeholder="Your name" autocomplete="given-name" value="${esc(setup.hostName)}"></div></div>
+    ${opts('deck', 'Cards', [['dark', 'Dark'], ['silly', 'Kid-safe'], ['both', 'Mixed']], 'Dark means death, debt and disappointing your parents. Nothing vulgar.')}
+    ${opts('goal', 'First to', [[3, 3], [5, 5], [7, 7], [10, 10], [0, 'Until we’re bored']], 'One point per round. First to 3 is a quick game.')}
+    ${opts('mode', 'Who picks the winner?', [['judge', 'A rotating Card Czar'], ['all', 'Everyone votes']])}
+    ${opts('timer', 'Time to pick', [[45, '45 sec'], [90, '90 sec'], [150, '2½ min'], [0, 'No limit']], 'Too slow, and a random card gets played for you.')}
+    <div style="display:grid;gap:16px"><span class="lab" style="margin:0">House rules</span>
+      ${flick('nobody', 'Nobody is playing', 'A fake player called Nobody plays a random card every round. If Nobody wins, you should all feel bad.')}
+      ${flick('rules', 'Bet and trade points', 'Bet a point to play a second answer. Winner takes it. Or trade a point for ten new cards.')}</div>
+    ${opts('wild', 'Blank cards each, to write your own', [[0, 'None'], [1, 1], [2, 2], [3, 3]])}
+    <div>${flick('voice', 'Read everything out loud')}
+      <div id="voiceBox" class="row" ${setup.voice ? '' : 'hidden'} style="flex-wrap:nowrap;margin-top:10px"><label for="voiceName" style="position:absolute;left:-999px">Voice</label><select id="voiceName" class="field"></select><button type="button" class="btn soft" data-a="testvoice" style="flex:none">Test</button></div></div>
+    <details ${setup.myQ || setup.myA ? 'open' : ''}><summary>Add your own cards</summary><p class="hint" style="margin:0 0 14px">Name names. One card per line.</p>
+      <label class="lab" for="myQ">Black cards</label><textarea id="myQ" class="field" placeholder="Dave still owes me money for ____.">${esc(setup.myQ)}</textarea><p class="hint">Use ____ for a blank. Two blanks makes it a Pick 2.</p>
+      <label class="lab" for="myA" style="margin-top:14px">White cards</label><textarea id="myA" class="field" placeholder="Dave’s podcast">${esc(setup.myA)}</textarea></details>
+    <div class="bar"><button class="btn">Open the room</button></div></form>`, 'setup');
   fillVoices();
 }
 function fillVoices() {
@@ -2554,13 +2951,13 @@ function fillVoices() {
 synth?.addEventListener?.('voiceschanged', fillVoices);
 function readSetup() {
   const f = $('#setup'); if (!f) return;
-  for (const n of ['rounds', 'timer', 'wild']) setup[n] = +f.elements[n].value;
-  setup.mode = f.elements.mode.value;
-  for (const n of ['hostPlays', 'voice']) setup[n] = $('#' + n).checked;
+  for (const n of ['goal', 'timer', 'wild']) setup[n] = +f.elements[n].value;
+  for (const n of ['mode', 'deck']) setup[n] = f.elements[n].value;
+  for (const n of ['hostPlays', 'voice', 'nobody', 'rules']) setup[n] = $('#' + n).checked;
   for (const n of ['voiceName', 'myQ', 'myA']) setup[n] = $('#' + n).value;
   setup.hostName = $('#hostName').value.trim();
   $('#hostNameBox').hidden = !setup.hostPlays; $('#voiceBox').hidden = !setup.voice;
-  store.set('ll-setup', setup);
+  store.set('ll2-setup', setup);
 }
 
 /* ---- host: running the game */
@@ -2572,109 +2969,113 @@ async function openRoom() {
 setInterval(() => role === 'host' && hostTick(), 500);
 setInterval(() => role === 'host' && net && broadcast(), 5000);
 const joinUrl = () => location.origin + location.pathname + '#' + S.code;
-function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ scalable: true, margin: 4 }); }
-const chips = list => `<ul class="people">${list.map(p => `<li class="who ${p.done ? '' : 'wait'} ${p.off ? 'off' : ''}" style="${p.done ? `--c:${p.color}` : ''}">${p.done ? TICK : ''}${esc(p.name)}</li>`).join('')}</ul>`;
-const board = (list, me, cut) => `<ol class="score">${[...list].sort((a, b) => b.p - a.p).map((p, i, all) => `<li style="--c:${p.c}" class="${p.s === me ? 'me' : ''}"><span>${all.findIndex(x => x.p === p.p) + 1}</span><span>${esc(p.n)}${p.on ? '' : ' (away)'} ${cut && p.s !== cut ? `<button class="link" data-a="remove" data-v="${p.s}">Remove</button>` : ''}</span><b>${p.p}</b></li>`).join('')}</ol>`;
+function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ scalable: true, margin: 0 }); }
+const doorCard = () => `<div class="door"><div role="img" aria-label="QR code to join" style="padding:6px">${qrSvg(joinUrl())}</div><p class="code"><b aria-label="Room code">${S.code}</b>${mark()}</p></div>`;
+const chips = list => `<ul class="people">${list.map(p => `<li class="who ${p.done ? '' : 'wait'} ${p.off ? 'off' : ''}">${p.done === 1 ? TICK : ''}${esc(p.name)}</li>`).join('')}</ul>`;
+const board = (list, me, cut) => `<ol class="score">${[...list].sort((a, b) => b.p - a.p).map(p => `<li class="${p.s === me ? 'me' : ''}"><span>${esc(p.n)}${p.on ? '' : ' (away)'}${cut && p.s !== cut ? `<button class="link" data-a="remove" data-v="${p.s}">Remove</button>` : ''}</span><b>${p.p}</b></li>`).join('')}</ol>`;
 const hostSeat = () => S.players.find(p => p.pid === 'host');
-const header = () => `<div class="top"><small class="grow">Round ${S.round} of ${S.cfg.rounds}</small><small data-midnight></small><button class="btn sm soft" data-a="menu">Menu</button></div>`;
+const roundName = P => (P.final ? 'The last round' : `Round ${P.round}`);
+const header = () => `<div class="top"><span class="grow">${roundName({ final: S.final, round: S.round })}</span><span class="dim" data-midnight></span><button class="btn sm soft" data-a="menu">Menu</button></div>`;
 const offline = () => (net && !links ? '<p class="note banner" role="alert"><span>Reconnecting. Check this phone’s internet.</span></p>' : '');
-const door = () => (knock ? `<p class="note" role="alert"><span>${esc(knock)} wants to join, but every seat is taken.</span><button class="btn sm" data-a="addseat">Add a seat</button></p>` : '');
+const door = () => (knock ? `<p class="note" role="alert"><span>${esc(knock)} wants in, but every seat is taken.</span><button class="btn sm" data-a="addseat">Add a seat</button></p>` : '');
+const verdict = (win, mode) => !win.length ? 'Nobody voted. Democracy is dead.' : win.length > 1 ? `A tie. ${win.map(w => esc(w.n)).join(' and ')} get a point each.` : win[0].bot ? 'Nobody wins. Be ashamed.' : `${esc(win[0].n)} wins${mode === 'all' ? `, with ${plural(win[0].votes, 'vote')}` : ''}.`;
+function finale(list) {
+  const t = Math.max(0, ...list.map(p => p.p)), w = list.filter(p => p.p === t && t);
+  return `<h1 style="font-size:clamp(50px,16vw,120px)">${!w.length ? 'It’s over.' : w.length === 1 && w[0].b ? 'Nobody won.' : `${w.map(p => esc(p.n)).join(' and ')} ${w.length > 1 ? 'win' : 'wins'}.`}</h1><p class="lead">${!w.length ? 'No points were scored. A perfect end to the year.' : w.length === 1 && w[0].b ? 'You all lost to a random number generator.' : 'We hope it was worth it.'}</p>`;
+}
 
 function hostRender() {
-  if (role !== 'host' || !S) return;
-  const me = hostSeat(), P = publicState(); let h = '', key = S.phase + S.round;
-  const mineDue = me && ((S.phase === 'answer' && S.judge !== me.seat && !(me.seat in S.subs)) || (S.phase === 'vote' && (S.judge == null || S.judge === me.seat) && !(me.seat in S.votes)));
-  const myBtn = mineDue ? `<button class="btn" data-a="mine">${S.phase === 'answer' ? 'Pick your card' : 'Choose your favorite'}</button>` : '';
+  if (role !== 'host' || !S || S.phase === 'late') return;
+  const me = hostSeat(), P = publicState(); let h = '', key = S.phase + S.turn;
+  const picking = me && S.phase === 'answer' && S.judge !== me.seat, played = me ? subsOf(me.seat).length : 0;
+  const mineDue = (picking && !played) || (me && S.phase === 'vote' && (S.judge == null || S.judge === me.seat) && !(me.seat in S.votes));
+  const canBet = picking && played === 1 && S.cfg.rules && me.score > 0;
+  const myBtn = mineDue ? `<button class="btn" data-a="mine">${S.phase === 'answer' ? 'Look at my cards' : S.judge != null ? 'Pick the winner' : 'Cast my vote'}</button>` : canBet ? '<button class="btn soft" data-a="bet">Bet a point on a second answer</button>' : '';
   if (S.phase === 'lobby') {
-    const n = S.players.length, left = 3 - n;
-    h = `<div class="top"><span class="logo grow">Last Laugh</span><button class="link" data-a="quit">Close room</button></div>${offline()}
-    <div class="lobby"><div><div class="qr" role="img" aria-label="QR code to join">${qrSvg(joinUrl())}</div></div>
-     <div style="display:grid;gap:16px;align-content:center"><h2 style="text-align:center;margin-bottom:-10px">Scan to join</h2><p class="code" aria-label="Room code">${S.code}</p>
+    const n = people().length, left = 3 - n;
+    h = `<div class="top"><span class="grow">${mark(false)}</span><button class="link" data-a="quit">Close room</button></div>${offline()}
+    <div class="lobby">${doorCard()}<div style="display:grid;gap:16px;align-content:center">
       <div class="row"><button class="btn sm soft" data-a="share">Share the link</button><button class="btn sm soft" data-a="soundcheck">Sound check</button></div>${door()}
-      <p role="status" style="font-weight:700;margin:-4px 0">${links ? `Online and ready (${links} of ${RELAYS.length} relays)` : 'Connecting to the internet…'}</p>
-      <div class="count"><p class="big">${n} of ${S.cfg.seats} here</p><div class="row"><button class="btn sm soft" data-a="lobbyseats" data-v="-1" aria-label="One seat fewer">–</button><button class="btn sm soft" data-a="lobbyseats" data-v="1" aria-label="One seat more">+</button></div></div>
-      ${chips(S.players.map(p => ({ ...p, done: true, off: !online(p) })))}</div></div>
-     <div class="bar"><button class="btn alt" data-a="start" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Waiting for ${plural(left, 'more player')}` : n < S.cfg.seats ? `Start with ${n} players` : 'Everyone’s here. Start!'}</button></div>`;
+      <div class="count"><div><p>${n} of ${S.cfg.seats} here</p><span class="dim" role="status">${links ? `Online and ready (${links} of ${RELAYS.length} relays)` : 'Getting online…'}</span></div><div class="row" style="flex-wrap:nowrap"><button class="btn sm soft" data-a="lobbyseats" data-v="-1" aria-label="One seat fewer">–</button><button class="btn sm soft" data-a="lobbyseats" data-v="1" aria-label="One seat more">+</button></div></div>
+      ${chips(S.players.map(p => ({ name: p.name, done: 2, off: !online(p) })))}</div></div>
+     <div class="bar"><button class="btn" data-a="start" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `You need ${plural(left, 'more person')}`.replace('persons', 'people') : n < S.cfg.seats ? `Start with ${n}` : 'Everyone’s here. Begin.'}</button></div>`;
   } else if (S.phase === 'answer') {
-    const need = answering(), done = need.filter(p => p.seat in S.subs).length;
-    h = `${header()}${offline()}${door()}<div class="stage"><div class="mid"><div class="q">${qText(S.q)}</div></div>
-     <div class="count"><p class="big">${done} of ${need.length} cards in</p><span data-timer role="timer"></span></div>
-     ${chips(S.players.filter(p => p.seat !== S.judge).map(p => ({ ...p, done: p.seat in S.subs, off: !online(p) })))}
-     ${S.judge != null ? `<p><b>${esc(nameOf(S.judge))}</b> is judging this round.</p>` : ''}
-     <div class="bar">${myBtn}<div class="row tight"><button class="btn sm soft" data-a="reask">Read again</button><button class="btn sm soft" data-a="hurry" ${Object.keys(S.subs).length < 2 ? 'disabled' : ''}>Don’t wait</button><button class="btn sm soft" data-a="skipq">New question</button></div></div></div>`;
+    const need = answering(), done = need.filter(p => subsOf(p.seat).length).length;
+    h = `${header()}${offline()}${door()}<div class="stage"><div class="mid"><div class="q">${qText(S.q)}</div>${pickN(S.q)}</div>
+     ${S.judge != null ? `<p class="lead">${esc(nameOf(S.judge))} is the Card Czar.</p>` : ''}
+     <div class="count"><p>${done} of ${need.length} in${S.pot ? `, ${plural(S.pot, 'point')} bet` : ''}</p><span data-timer role="timer"></span></div>
+     ${chips(people().filter(p => p.seat !== S.judge).map(p => ({ name: p.name, done: subsOf(p.seat).length ? 1 : 0, off: !online(p) })))}
+     <div class="bar">${myBtn}<div class="row tight"><button class="btn sm soft" data-a="reask">Read again</button><button class="btn sm soft" data-a="hurry" ${S.subs.length < 2 || !done ? 'disabled' : ''}>Don’t wait</button><button class="btn sm soft" data-a="skipq">New question</button></div></div></div>`;
   } else if (S.phase === 'read') {
-    const s = S.order[S.cur];
-    h = `${header()}${offline()}<div class="stage"><div class="mid"><div class="q">${qText(S.q)}</div>${s == null ? '<p class="big">Here come the answers…</p>' : `<div class="a flip">${esc(cap(S.subs[s].t))}</div>`}</div>
-     <p class="big">${s == null ? '&nbsp;' : `Answer ${S.cur + 1} of ${S.order.length}`}</p>
-     <div class="bar"><div class="row">${S.cfg.voice ? `<button class="btn sm soft" data-a="${reading ? 'pause' : 'unpause'}">${reading ? 'Pause' : 'Keep reading'}</button><button class="btn sm soft" data-a="rewind" ${s == null ? 'disabled' : ''}>Say it again</button>` : ''}
-      <button class="btn ${S.cfg.voice ? 'sm' : ''}" data-a="next">${S.cur + 1 >= S.order.length ? 'Go to voting' : 'Next answer'}</button></div></div></div>`;
+    const x = S.subs[S.order[S.cur]];
+    h = `${header()}${offline()}<div class="stage"><div class="mid duo"><div class="q ${x ? 'small' : ''}">${qText(S.q)}</div>${x ? spread(x.t, true) : ''}</div>
+     <div class="bar"><p class="dim" style="font-weight:700">${x ? `${S.cur + 1} of ${S.order.length}` : '&nbsp;'}</p><div class="row tight">${S.cfg.voice ? `<button class="btn sm soft" data-a="${reading ? 'pause' : 'unpause'}">${reading ? 'Pause' : 'Keep going'}</button><button class="btn sm soft" data-a="rewind" ${x ? '' : 'disabled'}>Say it again</button>` : ''}
+      <button class="btn sm" data-a="next">${S.cur + 1 >= S.order.length ? (S.judge != null ? 'Judge them' : 'Vote') : 'Next'}</button></div></div></div>`;
   } else if (S.phase === 'vote') {
     const need = voters(), done = need.filter(p => p.seat in S.votes).length;
-    h = `${header()}${offline()}<div class="stage"><div class="q small">${qText(S.q)}</div><ol class="list two">${S.order.map(s => `<li class="pick" style="cursor:default">${esc(cap(S.subs[s].t))}</li>`).join('')}</ol>
-     <div class="count"><p class="big">${S.judge != null ? `${esc(nameOf(S.judge))} is choosing` : `${done} of ${need.length} votes in`}</p><span data-timer role="timer"></span></div>
-     ${S.judge == null ? chips(S.players.filter(online).map(p => ({ ...p, done: p.seat in S.votes }))) : ''}
-     <div class="bar">${myBtn}<div class="row">${S.judge != null ? '<button class="btn sm soft" data-a="allvote">Let everyone vote instead</button>' : `<button class="btn sm soft" data-a="closevote" ${done ? '' : 'disabled'}>Close the vote</button>`}</div></div></div>`;
+    h = `${header()}${offline()}<div class="stage"><div class="q small">${qText(S.q)}</div><ol class="list two">${S.order.map(i => `<li class="c">${lines(S.subs[i].t)}</li>`).join('')}</ol>
+     <div class="count"><p>${S.judge != null ? `${esc(nameOf(S.judge))} is deciding.` : `${done} of ${need.length} votes in`}</p><span data-timer role="timer"></span></div>
+     ${S.judge == null ? chips(people().filter(online).map(p => ({ name: p.name, done: p.seat in S.votes ? 1 : 0 }))) : ''}
+     <div class="bar">${myBtn}<div class="row">${S.judge != null ? '<button class="btn sm soft" data-a="allvote">Overthrow the Czar and vote</button>' : `<button class="btn sm soft" data-a="closevote" ${done ? '' : 'disabled'}>Close the vote</button>`}</div></div></div>`;
   } else if (S.phase === 'result') {
-    h = `${header()}${offline()}${door()}<div class="stage"><div class="q small">${qText(S.q)}</div>${S.win.map(w => `<div class="a won">${esc(cap(P.ans[w.i]))}</div>`).join('')}
-     <h2>${winLine(P.win, S.cfg.mode)}</h2>${board(P.players, me?.seat)}
-     <div class="bar"><button class="btn alt" data-a="${P.last ? 'finish' : 'nextround'}">${P.last ? 'See who won' : 'Next round'}</button></div></div>`;
+    h = `${header()}${offline()}${door()}<div class="stage"><h2 style="font-size:clamp(36px,10vw,64px);line-height:1;letter-spacing:-.045em">${verdict(P.win, S.cfg.mode)}</h2>
+     <div class="duo" style="display:grid;gap:18px"><div class="q small">${qText(S.q)}</div>${P.win.slice(0, 3).map(w => spread(P.ans[w.i])).join('')}</div>${board(P.players, me?.seat)}
+     <div class="bar"><button class="btn" data-a="${P.over ? 'finish' : 'nextround'}">${P.over ? 'End it' : 'Next question'}</button></div></div>`;
   } else {
-    h = `<div class="top"><span class="logo grow">Last Laugh</span><small data-midnight></small></div>${offline()}<div class="stage">${finale(P.players)}${board(P.players, me?.seat)}
-     <div class="bar"><button class="btn alt" data-a="again">Play again, same people</button><button class="btn sm soft" data-a="quit">Close room</button></div></div>`;
+    h = `<div class="top"><span class="grow">${mark(false)}</span><span class="dim" data-midnight></span></div>${offline()}<div class="stage"><div class="mid">${finale(P.players)}</div>${board(P.players, me?.seat)}
+     <div class="bar"><button class="btn" data-a="again">Again, with the same people</button><button class="btn sm soft" data-a="quit">Close room</button></div></div>`;
   }
-  const was = app._k; show(app, h, key);
-  if (was !== key && (S.phase === 'result' && S.win.length || S.phase === 'end')) confetti();
-  if (dlg.open && dlg.dataset.kind === 'mine') mineDue ? mineSheet() : dlg.close();
+  show(app, h, key);
+  if (dlg.open && dlg.dataset.kind === 'mine') mineDue || (betting && canBet) ? mineSheet() : dlg.close();
   if (dlg.open && dlg.dataset.kind === 'menu') menuSheet();
-}
-const winLine = (win, mode) => !win.length ? 'No votes, no points this round.' : win.length > 1 ? `It’s a tie! A point each for ${win.map(w => esc(w.n)).join(' and ')}.` : `${esc(win[0].n)} wins the round${mode === 'all' ? ` with ${plural(win[0].votes, 'vote')}` : ''}.`;
-function finale(list) {
-  const topS = Math.max(0, ...list.map(p => p.p)), w = list.filter(p => p.p === topS && topS).map(p => esc(p.n));
-  return `<div class="q" style="text-align:center">${w.length ? `${w.join(' and ')} ${w.length > 1 ? 'get' : 'gets'} the last laugh!` : 'Nobody scored. Everybody wins?'}</div>`;
 }
 function sheet(kind, html, key) { dlg.dataset.kind = kind; show(dlg, `<div class="inner">${html}</div>`, key); if (!dlg.open) dlg.showModal(); }
 function mineSheet() {
   const me = hostSeat(); if (!me) return;
-  sheet('mine', chooser(publicState(), privateState(me)) + '<button class="link" data-a="close">Back to the big screen</button>', 'mine' + S.phase + S.round);
+  sheet('mine', `<div class="top" style="margin:0"><span class="grow">${esc(me.name)}: ${plural(me.score, 'point')}</span><button class="link" data-a="close">Hide my cards</button></div>` + chooser(publicState(), privateState(me)), 'mine' + S.phase + S.turn + writing);
   restoreDraft();
 }
 function menuSheet() {
-  sheet('menu', `<div class="row"><h2 style="flex:1">Room ${S.code}</h2><button class="btn sm soft" data-a="close" style="flex:none">Done</button></div>
-   <div class="qr" style="max-width:220px">${qrSvg(joinUrl())}</div><p>Latecomers can scan this. ${S.players.length} of ${S.cfg.seats} seats are taken.</p>
-   <div class="row"><button class="btn sm soft" data-a="addseat">Add a seat</button><button class="btn sm soft" data-a="share">Share the link</button><button class="btn sm soft" data-a="voice">Voice is ${S.cfg.voice ? 'on' : 'off'}</button></div>
-   ${board(publicState().players, null, hostSeat()?.seat ?? -1)}<button class="btn sm alt" data-a="finish">End the game now</button>`, 'menu');
+  sheet('menu', `<div class="top" style="margin:0"><h2 class="grow">Menu</h2><button class="btn sm soft" data-a="close">Done</button></div>
+   ${board(publicState().players, null, hostSeat()?.seat ?? -1)}
+   <div class="row"><button class="btn sm soft" data-a="voice">Voice is ${S.cfg.voice ? 'on' : 'off'}</button><button class="btn sm soft" data-a="lastround">${S.final ? 'This is the last round' : S.lastNext ? 'Cancel the last round' : 'Make the next round the last'}</button></div>
+   <h2>Latecomers</h2>${doorCard()}<p class="dim">${people().length} of ${S.cfg.seats} seats are taken.</p>
+   <div class="row"><button class="btn sm soft" data-a="addseat">Add a seat</button><button class="btn sm soft" data-a="share">Share the link</button></div>
+   <div class="bar"><button class="btn" data-a="finish">End the game now</button></div>`, 'menu');
 }
 
-/* ---- choosing a card or a favorite: same screen for guests and the host */
-let sel = null, writing = false, draft = '', selKey = '', mine = null;
+/* ---- choosing cards or a winner: same screen for guests and the host */
+let sel = [], writing = false, draft = '', ownCard = '', selKey = '', betting = false;
 function chooser(P, me) {
-  const k = P.phase + P.round; if (selKey !== k) { selKey = k; sel = null; writing = false; draft = ''; }
-  if (P.phase === 'answer') {
-    return `<div class="q small">${qText(P.q)}</div>
-     ${writing ? `<div class="panel"><label class="lab" for="own" style="margin:0">Your own answer</label><textarea id="own" class="field" maxlength="90" placeholder="Keep it party-friendly"></textarea></div>
-       <div class="bar"><button class="btn alt" data-a="playown">Play this</button><button class="link" data-a="write">Back to my cards</button></div>`
-      : `<div class="hand">${me.hand.map((c, i) => `<button class="pick" data-a="sel" data-v="${i}" aria-pressed="${sel === i}">${esc(cap(c))}</button>`).join('')}
-       ${me.wild ? `<button class="pick own" data-a="write">Write your own (${me.wild} left)</button>` : ''}</div>
-       <div class="bar"><button class="btn alt" data-a="play" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Tap a card to choose it' : 'Play this card'}</button></div>`}`;
+  const k = P.phase + P.turn; if (selKey !== k) { selKey = k; sel = []; writing = betting = false; draft = ownCard = ''; }
+  if (P.phase !== 'answer') {
+    return `<div class="q small">${qText(P.q, P.ans[sel[0]] ?? [])}</div><p class="lead">${P.judge != null ? 'You’re the Card Czar. Pick the best one.' : 'Vote for the best one.'}</p>
+    <div class="list ${sel.length ? 'has' : ''}">${P.ans.map((a, i) => `<button class="c" data-a="sel" data-v="${i}" aria-pressed="${sel[0] === i}" ${me.at.includes(i) ? 'disabled' : ''}>${lines(a)}${me.at.includes(i) ? '<small>This one is yours. Nice try.</small>' : ''}</button>`).join('')}</div>
+    <div class="bar"><button class="btn" data-a="vote" ${sel.length ? '' : 'disabled'}>${sel.length ? 'This one wins' : 'Tap one'}</button></div>`;
   }
-  return `<div class="q small">${qText(P.q)}</div><h2>${P.judge != null ? 'You’re the judge. Pick the best one.' : 'Which one made you laugh?'}</h2>
-    <div class="list">${P.ans.map((a, i) => `<button class="pick" data-a="sel" data-v="${i}" aria-pressed="${sel === i}" ${me.at === i ? 'disabled' : ''}>${esc(cap(a))}${me.at === i ? '<small>Yours. Nice try.</small>' : ''}</button>`).join('')}</div>
-    <div class="bar"><button class="btn alt" data-a="vote" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Tap your favorite' : 'This one wins my vote'}</button></div>`;
+  const need = picks(P.q), more = need - sel.length, texts = sel.map(x => (x === 'own' ? ownCard : me.hand[x]));
+  if (writing) return `<div class="q small">${qText(P.q)}</div><div class="paper"><label for="own" style="position:absolute;left:-999px">Your own answer</label><textarea id="own" maxlength="90" placeholder="Write something you’ll regret"></textarea>${mark()}</div>
+    <div class="bar"><button class="btn" data-a="useown">Use this card</button><button class="link" data-a="write">Never mind</button></div>`;
+  const no = x => (sel.includes(x) && need > 1 ? `<b class="no">${sel.indexOf(x) + 1}</b>` : '');
+  return `<div><div class="q small">${qText(P.q, texts)}</div>${need > 1 ? `<div style="margin-top:12px">${pickN(P.q)}</div>` : ''}</div>${betting ? '<p class="lead">You’re betting a point. Win and you keep it. Lose and the winner gets it.</p>' : ''}
+    <div class="hand ${sel.length ? 'has' : ''}">${me.hand.map((c, i) => `<button class="c" data-a="sel" data-v="${i}" aria-pressed="${sel.includes(i)}"><span>${esc(card(c))}</span>${mark()}${no(i)}</button>`).join('')}
+    ${me.wild ? `<button class="c own" data-a="${ownCard ? 'sel' : 'write'}" data-v="own" aria-pressed="${sel.includes('own')}"><span>${ownCard ? esc(card(ownCard)) : `Blank card. Write your own.${me.wild > 1 ? ` (${me.wild} left)` : ''}`}</span>${no('own')}</button>` : ''}</div>
+    ${me.rules && me.score > 0 && !betting ? '<button class="link" data-a="swap" style="justify-self:start;align-self:flex-start">Trade a point for ten new cards</button>' : ''}
+    <div class="bar"><button class="btn" data-a="play" ${more ? 'disabled' : ''}>${more ? (sel.length ? 'Pick one more' : need > 1 ? `Pick ${need}, in order` : 'Pick a card') : betting ? 'Bet a point on this' : need > 1 ? 'Play these' : 'Play this'}</button>${betting ? '<button class="link" data-a="nobet">Never mind</button>' : ''}</div>`;
 }
 function restoreDraft() { const e = $('#own'); if (e && e.value !== draft) e.value = draft; }
 function act(msg) {
-  msg.r = role === 'host' ? S.round : pub.round;
-  if (role === 'host') { const me = hostSeat(); dlg.close(); return msg.t === 'play' ? play(me, msg) : vote(me, msg); }
-  outbox = msg; push(); playerRender();
+  if (role === 'host') { msg.r = S.turn; const me = hostSeat(); if (msg.t !== 'swap') { betting = false; dlg.close(); } sel = []; return ({ play, vote, swap })[msg.t](me, msg); }
+  msg.r = pub.turn; msg.had = priv.mine.length; msg.score = priv.score; outbox = msg; sel = []; push(); playerRender();
 }
 
 /* ---- guest */
 let pub = null, priv = null, me = null, outbox = null, heard = 0, trouble = '', plinks = 0, code = '';
 function joinScreen(c, msg = '') {
   role = null; code = c;
-  show(app, `<div class="land phone" style="gap:20px"><h1>Last<br>Laugh</h1><form id="join" style="display:grid;gap:14px;max-width:430px"><p class="lead">You’re joining room <b>${esc(c)}</b>.</p>
-    <label class="lab" for="name" style="margin:0">What should we call you?</label><input id="name" class="field" maxlength="14" autocomplete="given-name" value="${esc(store.get('ll-name') || '')}">
-    <button class="btn">Join the game</button>${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</form></div>`, 'join' + msg);
+  show(app, `<div class="land"><h1>Last Laugh</h1><form id="join" style="display:grid;gap:12px;max-width:430px"><p class="lead">You’ve been invited to room ${esc(c)}. It’s too late to leave politely.</p>
+    <label class="lab" for="name" style="margin:8px 0 0">Your name</label><input id="name" class="field" maxlength="14" autocomplete="given-name" value="${esc(store.get('ll-name') || '')}">
+    <button class="btn">Join</button>${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</form></div>`, 'join' + msg);
 }
 async function enter(name) {
   if (!crypto.subtle) return toast('This page needs a secure https link to run.');
@@ -2684,6 +3085,11 @@ async function enter(name) {
   net = await Net.open(code, me.pid, hear, up => { plinks = up; if (up) push(); playerRender(); });
 }
 function push() { net?.send('h', { pid: me.pid, v: pub?.v ?? 0, pv: priv?.pv ?? 0, ...(outbox || { t: 'hi' }) }); }
+function settled() {                       // has the host dealt with what we last sent?
+  const o = outbox; if (o.t === 'join') return true;
+  if (o.r !== pub.turn || (o.t === 'vote' ? pub.phase !== 'vote' : pub.phase !== 'answer')) return true;
+  return priv.r === pub.turn && (o.t === 'vote' ? priv.voted != null : o.t === 'swap' ? priv.score < o.score : priv.mine.length > o.had);
+}
 function hear(topic, m) {
   if (role !== 'player') return;
   heard = Date.now();
@@ -2693,46 +3099,47 @@ function hear(topic, m) {
   } else if (m.err === 'unknown') { if (!outbox) { outbox = { t: 'join', name: me.name }; push(); } return; }
   else if (m.err) { trouble = m.err; if (m.err === 'removed') outbox = null; return playerRender(); }
   else { if (priv && m.pv < priv.pv) return; priv = m; trouble = ''; }
-  if (outbox && pub && priv && (outbox.t === 'join' || outbox.r !== pub.round || (outbox.t === 'play' ? pub.phase !== 'answer' || (priv.r === pub.round && priv.mine != null) : pub.phase !== 'vote' || (priv.r === pub.round && priv.voted != null)))) outbox = null;
+  if (outbox && pub && priv && settled()) { if (outbox.t === 'play') betting = false; outbox = null; }
   playerRender();
 }
-setInterval(() => { if (role === 'player' && net) { if (outbox || (priv && pub && priv.r !== pub.round)) push(); playerRender(); } }, 2000);
+setInterval(() => { if (role === 'player' && net) { if (outbox || (priv && pub && priv.r !== pub.turn)) push(); playerRender(); } }, 2000);
 setInterval(() => { if (role === 'player' && net && !outbox) push(); }, 9000);
 addEventListener('pagehide', () => { if (role === 'player' && priv) { outbox = null; net?.send('h', { pid: me.pid, t: 'bye' }); } });
 document.addEventListener('visibilitychange', () => { if (role === 'player' && document.visibilityState === 'visible') { heard = Math.max(heard, Date.now() - 12000); setTimeout(push, 300); } });
 
 function playerRender() {
   if (role !== 'player') return;
-  const centre = (h, more = '', extra = '') => `<div class="centre"><h2>${h}</h2>${more}</div>${extra}`;
-  if (trouble === 'removed') return void show(app, centre('The host took you out of this game.', '<button class="btn" data-a="home">Back to the start</button>'), 'removed');
-  if (trouble === 'full') return void show(app, centre('Every seat is taken.', '<p class="lead">Ask the host to tap “Add a seat”. You’ll get in automatically.</p>'), 'full');
+  const centre = (h, more = '') => `<div class="centre"><h2>${h}</h2>${more}</div>`;
+  if (trouble === 'removed') return void show(app, centre('You’ve been removed.', '<p class="lead">The host did this. You know why.</p><button class="btn" data-a="home">Back to the start</button>'), 'removed');
+  if (trouble === 'full') return void show(app, centre('No seats left.', '<p class="lead">Ask the host to tap “Add a seat”. You’ll get in automatically.</p>'), 'full');
   if (!pub || !priv) {
     const slow = Date.now() - heard > 12000;
     return void show(app, centre(plinks ? 'Finding the host…' : 'Connecting…', slow ? `<p class="lead">Room ${esc(code)} isn’t answering. Check the code, and that the host’s phone is on with the game open.</p><button class="btn soft" data-a="home">Try another code</button>` : ''), 'wait');
   }
   const P = pub, my = P.players.find(p => p.s === priv.seat), n = s => esc(P.players.find(p => p.s === s)?.n ?? 'Someone');
   const lost = !plinks ? 'You’re offline. Reconnecting…' : Date.now() - heard > 16000 ? 'Waiting for the host’s phone. It may be locked.' : '';
-  const head = `<div class="top">${P.round ? `<small class="grow">Round ${P.round} of ${P.rounds}</small>` : '<span class="logo grow">Last Laugh</span>'}<small class="name">${esc(priv.name)}: ${plural(my?.p ?? priv.score, 'point')}</small>${P.phase === 'answer' || P.phase === 'vote' ? '<span data-timer role="timer" style="font-size:20px"></span>' : ''}</div>${lost ? `<p class="note banner" role="status">${lost}</p>` : ''}`;
-  const ready = priv.r === P.round, judge = P.judge === priv.seat, wait = P.players.filter(p => p.on && !p.d && p.s !== P.judge).map(p => ({ name: p.n, color: p.c }));
-  let h, key = P.phase + P.round;
-  if (P.phase === 'lobby') h = centre(`You’re in, ${esc(priv.name)}!`, `<p class="lead">${P.players.length} of ${P.seats} players are here. The host starts the game.</p>${chips(P.players.map(p => ({ name: p.n, color: p.c, done: true, off: !p.on })))}`);
+  const head = `<div class="top"><span class="grow">${P.round ? roundName(P) : mark(false)}</span><span class="name dim">${esc(priv.name)}: ${plural(my?.p ?? priv.score, 'point')}</span>${P.phase === 'answer' || P.phase === 'vote' ? '<span data-timer role="timer"></span>' : ''}</div>${lost ? `<p class="note banner" role="status">${lost}</p>` : ''}`;
+  const ready = priv.r === P.turn, czar = P.judge === priv.seat, wait = P.players.filter(p => p.on && !p.d && !p.b && p.s !== P.judge).map(p => ({ name: p.n }));
+  let h, key = P.phase + P.turn;
+  if (P.phase === 'lobby') h = centre('You’re in.', `<p class="lead">${P.players.filter(p => !p.b).length} of ${P.seats} are here. The host starts the game whenever they feel like it.</p>${chips(P.players.map(p => ({ name: p.n, done: 2, off: !p.on })))}`);
   else if (P.phase === 'answer') {
-    if (judge) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${centre('You’re the judge this round.', '<p class="lead">Sit back. You’ll pick the winner once everyone’s cards are read out.</p>')}</div>`; key += 'j'; }
-    else if (priv.mine != null && ready) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div><div class="a">${esc(cap(priv.mine))}</div>${wait.length ? `<h2>Played. Still choosing:</h2>${chips(wait)}` : '<h2>Everyone’s in!</h2>'}</div>`; key += 'd'; }
-    else if (!ready || outbox) { h = centre(outbox ? 'Sending your card…' : 'Dealing…'); key += 's'; }
-    else { h = `<div class="stage">${chooser(P, priv)}</div>`; if (writing) key += 'w'; }
+    if (czar) { h = `<div class="stage"><div class="q">${qText(P.q)}</div>${pickN(P.q)}<div class="mid" style="justify-content:flex-end"><h2>You’re the Card Czar.</h2><p class="lead dim">You don’t play this round. Sit there and look important until the cards are in.</p></div></div>`; key += 'j'; }
+    else if (!ready || (outbox && outbox.t !== 'swap')) { h = centre(outbox ? 'Sending…' : 'Dealing…'); key += 's'; }
+    else if (priv.mine.length && !betting) {
+      h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${priv.mine.map(t => spread(t)).join('')}<div class="mid" style="gap:12px">${priv.auto ? '<p class="lead">You ran out of time, so we picked for you.</p>' : ''}${wait.length ? `<p class="lead">Still thinking:</p>${chips(wait)}` : '<p class="lead">Everyone’s in.</p>'}</div>
+       ${priv.rules && priv.score > 0 && priv.mine.length === 1 ? '<div class="bar"><button class="btn soft" data-a="bet">Bet a point on a second answer</button></div>' : ''}</div>`; key += 'd'; }
+    else { h = `<div class="stage">${chooser(P, priv)}</div>`; key += (writing ? 'w' : '') + (betting ? 'b' : ''); }
   } else if (P.phase === 'read') {
-    h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${P.cur < 0 ? centre('Here come the answers…') : `<div class="mid"><div class="a flip">${esc(cap(P.ans[P.cur]))}</div></div>`}</div>`;
+    h = `<div class="stage"><div class="mid duo"><div class="q ${P.cur < 0 ? '' : 'small'}">${qText(P.q)}</div>${P.cur < 0 ? '' : spread(P.ans[P.cur], true)}</div>${P.cur < 0 ? '' : `<p class="dim" style="font-weight:700">${P.cur + 1} of ${P.of}</p>`}</div>`;
   } else if (P.phase === 'vote') {
-    if (P.judge != null && !judge) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div><h2>${n(P.judge)} is picking the winner.</h2><ul class="list">${P.ans.map(a => `<li class="pick" style="cursor:default">${esc(cap(a))}</li>`).join('')}</ul></div>`; key += 'j'; }
-    else if (outbox || (ready && priv.voted != null)) { h = centre('Vote’s in.', wait.length && P.judge == null ? `<p class="lead">Waiting for:</p>${chips(wait)}` : ''); key += 'd'; }
+    if (P.judge != null && !czar) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div><p class="lead">${n(P.judge)} is deciding. Feel free to apply pressure.</p><ul class="list">${P.ans.map(a => `<li class="c">${lines(a)}</li>`).join('')}</ul></div>`; key += 'j'; }
+    else if (outbox || (ready && priv.voted != null)) { h = centre(P.judge != null ? 'So be it.' : 'Vote’s in.', wait.length && P.judge == null ? `<p class="lead">Still waiting on:</p>${chips(wait)}` : ''); key += 'd'; }
     else h = `<div class="stage">${chooser(P, priv)}</div>`;
   } else if (P.phase === 'result') {
-    const won = P.win.some(w => w.s === priv.seat);
-    h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${P.win.map(w => `<div class="a won">${esc(cap(P.ans[w.i]))}</div>`).join('')}<h2>${won && P.win.length === 1 ? 'You won the round!' : winLine(P.win, P.mode)}</h2>${board(P.players, priv.seat)}</div>`;
-  } else h = `<div class="stage">${finale(P.players)}${board(P.players, priv.seat)}</div>`;
-  const was = app._k; show(app, head + h, key); restoreDraft();
-  if (was !== key && ((P.phase === 'result' && P.win.some(w => w.s === priv.seat)) || P.phase === 'end')) confetti();
+    const won = P.win.length === 1 && P.win[0].s === priv.seat;
+    h = `<div class="stage"><h2 style="font-size:clamp(36px,10vw,64px);line-height:1;letter-spacing:-.045em">${won ? `You win${P.pot ? `, plus ${plural(P.pot, 'bet point')}` : ''}.` : verdict(P.win, P.mode)}</h2><div class="q small">${qText(P.q)}</div>${P.win.slice(0, 3).map(w => spread(P.ans[w.i])).join('')}${board(P.players, priv.seat)}</div>`;
+  } else h = `<div class="stage"><div class="mid">${finale(P.players)}</div>${board(P.players, priv.seat)}</div>`;
+  show(app, head + h, key); restoreDraft();
 }
 
 /* ---- taps */
@@ -2742,39 +3149,47 @@ const redraw = () => (role === 'host' ? mineSheet() : playerRender());
 const ACTS = {
   home() { if (role === 'player') { net?.close(); net = null; } role = null; history.replaceState(null, '', location.pathname + location.search); landing(); },
   setup: setupScreen,
-  resume() { S = store.get('ll-host'); if (!S) return landing(); S.players.forEach(p => { p.told = ''; }); reading = false; openRoom(); say('Welcome back.'); },
-  seats(v) { setup.seats = Math.min(20, Math.max(3, setup.seats + +v)); $('#seats').textContent = setup.seats; store.set('ll-setup', setup); },
-  testvoice() { readSetup(); S = null; say('New year, new me, same old goose with a grudge.'); },
-  soundcheck() { say('Welcome to Last Laugh. If you can hear me at the back, we are ready to play.'); if (!S.cfg.voice) toast('Voice is off for this game'); else toast('Can’t hear it? Turn silent mode off and volume up.'); },
-  lobbyseats(v) { S.cfg.seats = Math.min(20, Math.max(3, S.players.length, S.cfg.seats + +v)); knock = null; changed(); },
+  resume() { S = store.get('ll2-host'); if (!S) return landing(); S.players.forEach(p => { p.told = ''; }); reading = false; openRoom(); say('We are back.'); },
+  seats(v) { setup.seats = Math.min(20, Math.max(3, setup.seats + +v)); $('#seats').textContent = setup.seats; store.set('ll2-setup', setup); },
+  testvoice() { readSetup(); S = null; say('My parents stayed together for the H.O.A.'); },
+  soundcheck() { say('Welcome to Last Laugh. If you can hear me at the back, I am so sorry.'); toast(S.cfg.voice ? 'Can’t hear it? Turn silent mode off and the volume up.' : 'Voice is off for this game'); },
+  lobbyseats(v) { S.cfg.seats = Math.min(20, Math.max(3, people().length, S.cfg.seats + +v)); knock = null; changed(); },
   addseat() { if (S.cfg.seats >= 20) return toast('20 is the most this game can hold.'); S.cfg.seats++; knock = null; changed(); },
   async share() { const url = joinUrl(); try { if (navigator.share) return await navigator.share({ title: 'Last Laugh', text: `Join my game. Room ${S.code}`, url }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { toast(url); } },
-  start() { if (S.phase === 'lobby' && S.players.length > 2) { stayAwake(); nextRound(); } },
-  menu: menuSheet, close() { dlg.close(); }, mine: mineSheet,
+  start() { if (S.phase === 'lobby' && people().length > 2) { stayAwake(); if (!S.round) S.lastJudge = pick(people()).seat; nextRound(); } },
+  menu: menuSheet, close() { betting = false; dlg.close(); }, mine() { betting = false; mineSheet(); },
+  bet() { betting = true; sel = []; redraw(); }, nobet() { betting = false; sel = []; role === 'host' ? dlg.close() : redraw(); },
   voice() { S.cfg.voice = !S.cfg.voice; if (!S.cfg.voice) stopReading(); changed(); },
+  lastround() { if (S.phase === 'end') return; S.lastNext = !S.lastNext; toast(S.lastNext ? 'One more question after this, then it’s over.' : 'Never mind. The game goes on.'); changed(); },
   reask() { say(spoken(S.q)); },
-  hurry() { if (S.phase === 'answer' && Object.keys(S.subs).length > 1) toRead(); },
-  skipq() { if (S.phase === 'answer') { for (const [s, x] of Object.entries(S.subs)) { const p = seatOf(+s); if (p && S.used.at(-1) !== undefined && S.used.includes(x.t)) { S.used.splice(S.used.indexOf(x.t), 1); p.hand.push(x.t); } else if (p) p.wild++; } nextRound(true); } },
+  hurry() { if (S.phase === 'answer' && S.subs.length > 1) toRead(); },
+  skipq() { if (S.phase === 'answer') nextRound(true); },
   pause() { stopReading(); changed(); }, unpause() { readFrom(Math.max(0, S.cur)); }, rewind() { readFrom(Math.max(0, S.cur)); },
   next() { if (S.phase !== 'read') return; stopReading(); S.cur + 1 >= S.order.length ? toVote() : readFrom(S.cur + 1 || 0); },
   closevote() { if (S.phase === 'vote') toResult(); }, allvote() { S.judge = null; if (S.cfg.timer) S.deadline = Date.now() + 60000; changed(); },
   nextround() { if (S.phase === 'result') nextRound(); },
   finish(v, b) { const go = () => { dlg.close(); toEnd(); }; dlg.open ? twice('end', b, 'Tap again to end it', go) : go(); },
   again() { again(); },
-  quit(v, b) { twice('quit', b, 'Tap again to close', () => { stopReading(); net?.close(); net = null; S = null; store.set('ll-host', null); landing(); }); },
+  quit(v, b) { twice('quit', b, 'Tap again to close', () => { stopReading(); net?.close(); net = null; S = null; store.set('ll2-host', null); landing(); }); },
   remove(v, b) { twice('rm' + v, b, 'Tap again to remove', () => removePlayer(+v)); },
-  sel(v) { sel = sel === +v ? null : +v; redraw(); }, write() { writing = !writing; redraw(); if (writing) $('#own')?.focus(); },
-  play() { const P = role === 'host' ? hostSeat() : priv; if (sel != null) act({ t: 'play', card: P.hand[sel] }); },
-  playown() { const t = draft.trim(); if (!t) return toast('Write something first'); act({ t: 'play', own: t }); },
-  vote() { if (sel != null) act({ t: 'vote', i: sel }); },
+  sel(v) {
+    const P = role === 'host' ? publicState() : pub, x = v === 'own' ? v : +v, max = P.phase === 'answer' ? picks(P.q) : 1;
+    if (sel.includes(x)) { sel = sel.filter(y => y !== x); if (x === 'own') { draft = ownCard; ownCard = ''; writing = true; } } else sel = sel.length < max ? [...sel, x] : [...sel.slice(0, -1), x];
+    redraw(); if (writing) $('#own')?.focus();
+  },
+  write() { writing = !writing; redraw(); if (writing) $('#own')?.focus(); },
+  useown() { const t = tidy(draft); if (!t) return toast('It’s a blank card. That’s the problem.'); ownCard = t; writing = false; const max = picks(role === 'host' ? S.q : pub.q); sel = sel.length < max ? [...sel, 'own'] : [...sel.slice(0, -1), 'own']; redraw(); },
+  play() { const P = role === 'host' ? hostSeat() : priv, cards = sel.map(x => (x === 'own' ? { own: ownCard } : { c: P.hand[x] })); act({ t: 'play', cards, bet: betting }); },
+  vote() { if (sel.length) act({ t: 'vote', i: sel[0] }); },
+  swap(v, b) { twice('swap', b, 'Tap again to pay a point', () => { sel = []; act({ t: 'swap' }); }); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACTS[b.dataset.a]?.(b.dataset.v, b); });
 document.addEventListener('input', e => { if (e.target.id === 'own') draft = e.target.value; else if (e.target.closest('#setup')) readSetup(); });
 document.addEventListener('submit', e => {
   e.preventDefault(); const f = e.target;
   if (f.id === 'codeform') { const c = $('#code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 5) return toast('Room codes have 5 letters or numbers'); location.hash = c; }
-  if (f.id === 'join') { const n = $('#name').value.trim(); if (!n) return toast('Type your name first'), $('#name').focus(); enter(n); }
-  if (f.id === 'setup') { readSetup(); if (setup.hostPlays && !setup.hostName) { toast('Type your name, or turn off “I’m playing too”'); return $('#hostName').focus(); } newGame({ ...setup }); store.set('ll-host', S); openRoom(); }
+  if (f.id === 'join') { const n = $('#name').value.trim(); if (!n) return toast('You do have a name, right?'), $('#name').focus(); enter(n); }
+  if (f.id === 'setup') { readSetup(); if (setup.hostPlays && !setup.hostName) { toast('Type your name, or turn off “I’m playing too”'); return $('#hostName').focus(); } newGame({ ...setup }); store.set('ll2-host', S); openRoom(); }
 });
 function route() {
   if (role === 'host') return;
