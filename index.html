@@ -1,0 +1,2789 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Last Laugh</title>
+<meta name="description" content="A fill-in-the-blank party card game you play from your phones.">
+<meta name="theme-color" content="#ff5f8a"><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5f8a'/%3E%3Crect x='5' y='6' width='14' height='20' rx='3' transform='rotate(-10 12 16)' fill='%231a0c13'/%3E%3Crect x='13' y='7' width='14' height='20' rx='3' transform='rotate(10 20 17)' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ff5f8a;--deep:#e63e6d;--ink:#1a0c13;--paper:#fff;--lemon:#ffe23d;--mint:#7fe3d4}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cg fill='none' stroke-width='7' stroke-linecap='round'%3E%3Cpath stroke='%23ff7da0' d='M30 40l18 10M140 24l-6 20M220 70l20-4M60 130l6 20M180 140l18 12M110 200l20-6M22 220l14-14M226 214l4 20'/%3E%3C/g%3E%3Cg fill='%23f04a78'%3E%3Ccircle cx='92' cy='70' r='6'/%3E%3Ccircle cx='196' cy='28' r='5'/%3E%3Ccircle cx='28' cy='166' r='6'/%3E%3Ccircle cx='160' cy='236' r='6'/%3E%3Ccircle cx='146' cy='104' r='5'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:500 17px/1.45 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+#app{min-height:100dvh;display:flex;flex-direction:column;width:100%;max-width:1100px;margin:auto;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.logo{font:400 22px/1 Shrikhand,"Arial Black",sans-serif;letter-spacing:.2px}
+h1{font:400 clamp(46px,14vw,92px)/.95 Shrikhand,"Arial Black",sans-serif}
+h2{font-size:27px;line-height:1.12;font-weight:800;letter-spacing:-.4px;text-wrap:balance}
+h3{font-size:17px;font-weight:800}
+.btn{min-height:52px;padding:12px 22px;border:0;border-radius:15px;background:var(--lemon);font-weight:800;font-size:18px;line-height:1.2}
+.btn:active{transform:translateY(1px)}
+.btn.alt{background:var(--ink);color:#fff}.btn.soft{background:#fff}
+.btn[disabled]{background:#ffb3c8;color:#1a0c13c0;cursor:default}
+.btn.sm{min-height:44px;padding:8px 15px;font-size:16px;border-radius:12px}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row>.btn{flex:1 1 auto}
+.top{display:flex;align-items:center;gap:12px;min-height:46px;margin-bottom:10px;font-weight:700}
+.top .grow{flex:1}.top small{font-size:16px;font-weight:700;white-space:nowrap}.top .logo{white-space:nowrap}.top small.name{overflow:hidden;text-overflow:ellipsis}
+/* cards */
+.q{background:var(--ink);color:#fff;border-radius:20px;padding:24px 22px;font-weight:800;font-size:clamp(25px,7vw,46px);line-height:1.18;letter-spacing:-.4px;text-wrap:pretty;overflow-wrap:break-word;box-shadow:0 10px 26px #7a103352}
+.q.small{font-size:21px;padding:16px 18px;border-radius:16px;box-shadow:none}
+.blank{display:inline-block;width:3.4em;max-width:60%;border-bottom:.12em solid var(--lemon);height:.85em}
+.q.small .blank{width:2.6em}
+.a{background:#fff;color:var(--ink);border-radius:18px;padding:20px;font-weight:800;font-size:clamp(23px,6.4vw,38px);line-height:1.2;overflow-wrap:break-word;box-shadow:0 10px 26px #7a103340}
+/* landing */
+.land{flex:1;display:grid;align-content:center;gap:20px;padding:10px 0 20px}
+.fan{position:relative;height:326px;max-width:400px;width:100%}
+.fan>*{position:absolute;width:168px;height:196px;border-radius:16px;padding:16px;font-size:19px;line-height:1.2;font-weight:800;box-shadow:0 10px 26px #7a103352}
+.fan .q{left:1%;top:8px;transform:rotate(-6deg);z-index:1}.fan .a:nth-child(2){left:42%;top:52px;transform:rotate(5deg);z-index:2}.fan .a:nth-child(3){left:20%;top:124px;transform:rotate(-2deg);background:var(--lemon);z-index:3}
+.lead{font-size:18px;max-width:32em;font-weight:600}
+/* forms */
+.panel{background:#fff;border-radius:20px;padding:20px 18px;display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;padding:0;margin-bottom:8px;display:block}
+.hint{font-size:15px;color:#5e4751;font-weight:500}
+.field{width:100%;min-height:52px;padding:12px 14px;border:2px solid #1a0c1340;border-radius:13px;background:#fff;font-size:18px;font-weight:600}
+.field:focus{border-color:var(--ink);outline:0}
+textarea.field{min-height:104px;resize:vertical;font-size:16px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opts label{flex:1 1 auto;position:relative;text-align:center}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:block;padding:11px 12px;border-radius:12px;background:#ffe3eb;font-weight:700;min-height:46px}
+.opts input:checked+span{background:var(--ink);color:#fff}.opts input:focus-visible+span{outline:3px solid var(--deep);outline-offset:2px}
+.step{display:flex;align-items:center;gap:14px}.step b{font-size:38px;line-height:1;font-weight:800;min-width:1.5em;text-align:center;font-variant-numeric:tabular-nums}
+.step button{width:52px;height:52px;border-radius:50%;border:0;background:var(--lemon);font-size:28px;font-weight:700;line-height:1}
+.sw{display:flex;gap:14px;align-items:center;font-weight:800;min-height:44px;cursor:pointer}.sw span{flex:1}
+.sw input{appearance:none;width:56px;height:34px;border-radius:20px;background:#d9c8cf;position:relative;margin:0;flex:none;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;top:4px;left:4px;transition:left .15s}
+.sw input:checked{background:var(--ink)}.sw input:checked::after{left:26px;background:var(--lemon)}
+details summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}details summary::before{content:"+";font-size:24px;width:18px}details[open] summary::before{content:"–"}
+/* lobby */
+.lobby{display:grid;gap:18px;flex:1;align-content:start}
+.qr{background:#fff;border-radius:22px;padding:12px;width:min(100%,37dvh,430px);margin:auto}.qr svg{display:block;width:100%;height:auto}
+.code{font-size:42px;font-weight:800;letter-spacing:7px;line-height:1.1;text-align:center;padding-left:7px}
+.people{align-content:start;display:flex;flex-wrap:wrap;gap:8px}
+.who{display:inline-flex;align-items:center;gap:7px;background:var(--c,#fff);border-radius:30px;padding:7px 14px;font-weight:700;min-height:40px;font-size:16px}
+.who.wait{background:#ffffff59}.who.off{opacity:.55;text-decoration:line-through}
+.who svg{width:16px;height:16px;flex:none}
+.note{background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-weight:600;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.note span{flex:1 1 180px}
+/* play */
+.stage{flex:1;display:flex;flex-direction:column;gap:16px}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:6px 0}
+.bar{position:sticky;bottom:0;padding:10px 0 max(4px,env(safe-area-inset-bottom));display:grid;gap:8px;z-index:4;margin:0 -18px;padding-inline:18px;background:linear-gradient(#ff5f8a00,var(--pink) 12px)}
+.tight{flex-wrap:nowrap;gap:7px}.tight>.btn{padding:8px 6px;font-size:15px}
+.big{font-size:24px;font-weight:800;line-height:1.2}
+.count{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+[data-timer]{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+[data-timer].low{color:#fff}
+.hand{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.pick{display:block;text-align:left;background:#fff;border:0;border-radius:15px;padding:14px;font-weight:700;font-size:17px;line-height:1.25;min-height:84px;overflow-wrap:break-word;vertical-align:top;transition:transform .12s}
+.hand .pick{display:flex;align-items:flex-start}
+.pick[aria-pressed=true]{background:var(--lemon);box-shadow:0 0 0 4px var(--ink);transform:scale(1.02)}
+.pick[disabled]{background:#ffffff80;cursor:default}.pick.own{background:#ffd3df}
+.list{display:grid;gap:9px}.list .pick{min-height:56px;width:100%;font-size:18px}
+.list .pick small,.res small{display:block;font-size:14px;font-weight:600;opacity:.75;margin-top:3px}
+.centre{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px;padding:20px 0}
+.centre .people{justify-content:center}
+.score{display:grid;gap:7px}.score li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--c,#fff);border-radius:13px;padding:10px 14px;font-weight:700}
+.score b{font-size:22px;font-variant-numeric:tabular-nums}.score .me{box-shadow:0 0 0 3px var(--ink)}
+.score .link{padding:0;min-height:32px;font-size:15px}
+.won{background:var(--lemon)}
+.banner{position:sticky;top:8px;z-index:6;margin-bottom:10px}
+dialog{border:0;border-radius:22px;padding:20px 18px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--pink);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#1a0c13b0}dialog .q.small{margin-bottom:14px}dialog .inner{display:grid;gap:16px}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:13px;padding:11px 18px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:90vw;text-align:center}#toast.on{opacity:1}
+.bits{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.bits i{position:absolute;top:-24px;width:10px;height:18px;border-radius:2px;animation:fall 3.2s cubic-bezier(.3,.3,.6,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r))}}
+.enter .q,.enter .a,.enter .hand,.enter .list,.enter .score,.enter .centre{animation:deal .32s cubic-bezier(.2,.8,.3,1) both}
+@keyframes deal{from{opacity:0;transform:translateY(22px) rotate(-1.4deg)}}
+.flip{animation:flip .38s cubic-bezier(.2,.8,.3,1.2) both}@keyframes flip{from{opacity:0;transform:translateY(40px) rotate(4deg)}}
+@media(max-width:819px){.land .fan{zoom:.82}}
+@media(min-width:820px){
+ .land{grid-template-columns:1.1fr 1fr;align-items:center;column-gap:40px}.land .fan{grid-column:2;grid-row:1/4;transform:scale(1.25)}
+ .lobby{grid-template-columns:minmax(300px,430px) minmax(0,1fr);gap:36px;align-content:center}.lobby .qr{width:min(100%,62dvh)}
+ .setup{max-width:640px;width:100%;margin:auto}.phone{max-width:640px!important}
+ .list.two{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bits{display:none}}
+</style></head><body>
+<main id="app"></main><dialog id="dlg" aria-label="Game panel"></dialog><div id="toast" role="status"></div>
+<noscript>Last Laugh needs JavaScript to run.</noscript>
+<script>
+/* ------------------------------------------------------------------ CARDS
+   Edit freely. "____" (four underscores) is the blank. Answers start in
+   lower case unless they are names, so they read well inside a sentence. */
+const Q_PARTY = `
+My New Year's resolution is to finally give up ____.
+At the stroke of midnight, we all held hands and thought about ____.
+This year the ball drop has been replaced with ____.
+New year, new me, same old ____.
+We ran out of bubbly at nine, so everybody toasted with ____.
+2027 is officially the Year of ____.
+The party was going so well until somebody brought out ____.
+What's the real reason nobody knows the second verse of Auld Lang Syne?
+What will I still be apologizing for in March?
+The neighbors called to complain about ____.
+What did I find in my coat pocket on January 1st?
+The countdown had to be paused because of ____.
+I have a good feeling about 2027, mostly because of ____.
+What's the one thing I refuse to leave behind in 2026?
+Historians will remember 2026 for ____.
+What's the first thing I'll regret next year?
+I told myself I'd be in bed by ten. Then came ____.
+My gym membership lasted four days. It was defeated by ____.
+What is the host secretly hiding from everyone tonight?
+The fireworks were canceled, so the city is putting on ____ instead.
+My horoscope for 2027 just says: beware of ____.
+Nothing says "Happy New Year" like ____.
+What should we have put in the time capsule?
+This year I'm replacing all my bad habits with ____.
+What's the real secret to staying awake until midnight?
+`.trim().split('\n');
+
+const Q_ANY = `
+The secret ingredient in Grandma's famous recipe is ____.
+Breaking news: local man defeated by ____.
+My therapist says I need to stop blaming everything on ____.
+What's the last thing you want to see on an airplane?
+I'm no expert, but I do know a lot about ____.
+The museum's newest exhibit is four whole rooms of ____.
+What does my dog think about all day?
+My autobiography will be called "Me, Myself and ____."
+The wedding was beautiful, apart from ____.
+What is the group chat arguing about now?
+For sale: ____. Barely used. No questions, please.
+Coming this summer: one woman, one dream, and ____.
+My superpower is useless. I can only summon ____.
+What brought the whole family to tears at dinner?
+Dad will not stop talking about ____.
+The job interview ended the moment I mentioned ____.
+What's hiding at the back of my fridge?
+Airport security opened my bag and slowly pulled out ____.
+I've been banned from the library because of ____.
+What really happened to the dinosaurs?
+Their dating profile seemed normal until the part about ____.
+In my defense, nobody warned me about ____.
+My smart speaker misheard me and ordered ____.
+What will the aliens ask about first?
+The kids are quiet. That can only mean ____.
+I would have been on time if it weren't for ____.
+Our team-building day was ruined by ____.
+Behind every great leader is ____.
+What is my neighbor doing out there at 6 a.m.?
+The school play took a strange turn with the arrival of ____.
+Step one: stay calm. Step two: ____.
+What's the least romantic gift ever given?
+The five stages of grief are denial, anger, bargaining, snacks and ____.
+One star. Lovely hotel, but the lobby was full of ____.
+What finally made the cat move out?
+My doctor told me to cut back on ____.
+I can't believe they made a three-hour documentary about ____.
+What did the wizard accidentally turn the prince into?
+Money can't buy happiness, but it can buy ____.
+The robot uprising was stopped by ____.
+What's my secret talent?
+Tonight's special is seared scallops on a bed of ____.
+What is Mom pretending not to notice?
+A short horror story: it was dark, and then I heard ____.
+I peaked in third grade, thanks to ____.
+What's under the bed?
+Ladies and gentlemen, please welcome to the stage: ____!
+The treasure map led straight to ____.
+My love language is ____.
+What do I bring to every potluck?
+Nobody told me adulthood would involve so much ____.
+What's the next big fitness trend?
+The Olympics just added a new event: ____.
+What's really powering the Wi-Fi?
+`.trim().split('\n');
+
+const A_ALL = `
+a goose with a grudge
+aggressive jazz hands
+forty-seven unread emails from my mother
+a lasagna the size of a mattress
+clapping when the plane lands
+a very confident pigeon
+the last slice of pizza, and the war over it
+replying "you too" when the waiter says enjoy your meal
+a drawer full of mystery cables
+three raccoons in a trench coat
+somebody's uncle on the karaoke machine
+an unskippable 45-minute slideshow of vacation photos
+glitter, everywhere, forever
+a deeply emotional support cactus
+pretending to understand wine
+a llama in formalwear
+my browser history, read aloud by Morgan Freeman
+one single wet sock
+a group hug that went on too long
+crying at a car commercial
+a haunted air fryer
+the good scissors
+Dad's "quick" shortcut
+an owl that knows what I did
+eating shredded cheese over the sink at 2 a.m.
+a strongly worded letter to the moon
+competitive napping
+a motivational speech from a toddler
+the unmistakable sound of a dropped lasagna
+waving back at someone who wasn't waving at me
+a suspicious amount of mayonnaise
+an interpretive dance about taxes
+leftover potato salad of unknown age
+a tiny horse with big opinions
+Grandma's poker face
+twelve open tabs about the Roman Empire
+a sword, for some reason
+hiding in the bathroom to eat snacks
+an accordion solo nobody asked for
+the family group chat
+a surprise appearance by my old gym teacher
+googling "is it normal if"
+one very judgmental cat
+being chased by a swan
+a coupon that expired in 2009
+a wizard on a scooter
+unsolicited advice about sourdough
+dropping my phone directly on my face
+a candle that smells like the dentist
+a PowerPoint titled "Why I Was Right"
+an entire wheel of brie
+reading the terms and conditions
+the ghost of my houseplants
+matching family pajamas
+an escape room we never escaped
+a bouncy castle for adults
+a dramatic exit through the wrong door
+Kevin from accounting
+the world's slowest high five
+a snowman with trust issues
+a karaoke duet with a total stranger
+instant noodles, served with confidence
+my evil twin, who is somehow more organized
+falling asleep in the first ten minutes of the movie
+a squirrel with a business plan
+an unreasonable number of throw pillows
+the thermostat war
+two left shoes
+a surprise kazoo orchestra
+assembling furniture without the instructions
+a hot dog eating contest at a funeral home
+the neighbor's inflatable dinosaur
+an extremely long handshake
+my third-grade art project, still on the fridge
+the one relative who films everything vertically
+a pineapple wearing sunglasses
+accidentally liking a photo from 2014
+walking into a glass door with full confidence
+an apology fruit basket
+a moth who just wants to talk
+a 14-step skincare routine
+a fanny pack full of cheese cubes
+telling the hairdresser I love it, then crying in the car
+a parrot that repeats only the bad parts
+the wrong Dave
+a time machine that only goes back ten minutes
+soup, but too much of it
+a spreadsheet of everyone who owes me five dollars
+a penguin in customer service
+screaming into a decorative pillow
+the smell of a new shower curtain
+an uninvited mariachi band
+the last working pen in the house
+a trampoline next to a rosebush
+a bath bomb shaped like my boss
+doing the robot at a serious moment
+a very small parade
+a 2 a.m. idea for a podcast
+Tupperware with no matching lid
+a bear who is just as scared as I am
+the mysterious third roommate
+six hours of whale sounds
+a fake mustache and a dream
+an all-you-can-eat buffet with no supervision
+a goldfish with a law degree
+the unspoken rules of the armrest
+an emergency banana
+running for a bus and then pretending I wasn't
+a hand-knitted sweater for a lizard
+saying "let's circle back" in a personal conversation
+a chandelier made of spoons
+my inner child, who is currently on a sugar high
+a deeply personal grudge against geese
+a magician who won't leave
+socks with sandals
+the loudest chip bag ever manufactured
+a scented marker addiction
+a man named Gary and his many ferrets
+turning it off and on again
+a beige casserole
+a hug from someone who just ate garlic bread
+a bell that somebody keeps ringing
+the wave at a very small sporting event
+Bigfoot's normal-sized brother
+missing the point entirely
+a grown man crying at a school recital
+a treadmill used only as a clothes rack
+an awkward silence, sponsored by a mattress company
+the forbidden pasta drawer
+a baby with a surprisingly firm handshake
+a cactus I accidentally hugged
+two hundred rubber ducks
+somebody whispering "it's happening"
+the free samples lady, my one true ally
+spilling a secret and then a drink
+a motivational poster of a wet cat
+the dance move I invented and must now live with
+a cheese board that cost more than my rent
+a slightly damp handshake
+the crumbs at the bottom of the toaster
+a possum named Deborah
+a five-star review of a parking lot
+putting the milk in before the cereal
+an octopus giving eight thumbs up
+the squeaky shopping cart
+a surprise quiz
+Grandpa's opinion on the new traffic circle
+a snail with somewhere to be
+singing the wrong lyrics with total conviction
+a hat for every mood
+a ransom note made of alphabet soup
+being "five minutes away" while still in the shower
+an unlicensed mermaid
+the emotional weight of a cancelled brunch
+a cardboard cutout of myself
+an elevator ride with my ex's parents
+the fancy napkins we're not allowed to use
+a vending machine that gave me two
+a fog machine with no off switch
+corporate karaoke
+sending a voice note that should have been a novel
+an alarm clock with abandonment issues
+the entire cast of a nature documentary
+a sudden and powerful urge to reorganize the pantry
+a chicken that refuses to cross the road
+a leaf blower at dawn
+one heroic avocado
+a pinata that fought back
+a rubber chicken in a tuxedo
+eye contact with the dentist
+a passive-aggressive sticky note
+my extremely online aunt
+an oddly specific curse
+cold fries and warm memories
+a fortune cookie that just says "yikes"
+losing an argument to a six-year-old
+a potato that looks like a celebrity
+a romantic getaway to the hardware store
+rehearsing an argument in the shower
+hot sauce on absolutely everything
+a retired pirate
+tripping up the stairs
+bubble wrap and no adult supervision
+the Bermuda Triangle of laundry
+the raw power of a mom with a wet wipe
+a gravy fountain
+a tambourine in the wrong hands
+an ostrich with a learner's permit
+aunties comparing notes
+a two-hour nap that ruined everything
+a bug I named and now can't evict
+finding a chair and never leaving it
+the office thermometer spy
+a dolphin with a side hustle
+an avalanche of plastic bags inside another plastic bag
+a very dramatic sneeze
+a handwritten map to the nearest snack
+the dog's unauthorized birthday party
+a synchronized swimming team in the bathtub
+a mysterious stain with a backstory
+my plan B, which is also a nap
+an unbreakable eye contact with a baby
+the soft tyranny of a sleeping cat
+a cape
+pickles straight from the jar
+an inspirational quote over a photo of a trash can
+bagpipes at close range
+trying to fold a fitted sheet
+a very polite ghost
+a frozen turkey rolling downhill
+explaining memes to my parents
+winning an argument three days later
+a disco ball in a minivan
+a beekeeper with nothing to lose
+a smoothie with too many ideas in it
+a llama drama
+an unplugged microphone and total commitment
+the wrong end of a glue stick
+a professional line-cutter
+putting a tiny hat on it
+a shrimp cocktail at a gas station
+a suspiciously cheap helicopter tour
+a goat on the roof again
+the chaos of splitting the bill
+whatever Steve is doing over there
+a life-size butter sculpture of my father-in-law
+an unreasonable fear of balloons
+a heartfelt toast that is mostly coughing
+a slow clap that never caught on
+a rock I found and love
+an ice cream truck at midnight
+a second dinner
+wearing sunglasses indoors
+a crab with a tiny knife
+an invisible dog, very well trained
+a jigsaw puzzle with one piece missing
+a haircut I gave myself
+the auto-correct that ended a friendship
+someone else's fries
+a full-body cringe from 2011
+a hedgehog in a tiny raincoat
+a ukulele and way too much free time
+a stampede of toddlers
+an official certificate of participation
+being carried out on a cheese platter
+a conspiracy theory about birds
+the snooze button
+a bold new flavor of chip
+a marching band in a one-bedroom apartment
+walking around with spinach in my teeth all day
+a zipline to the kitchen
+a mime who won't stop talking
+the last person on earth who still says "epic"
+a noise the car has started making
+three wishes, all wasted on snacks
+an imaginary friend who got a better offer
+taking the "fun size" personally
+a moose in the living room, being weirdly chill
+a cake that is actually a shoe
+peer pressure from a yoga instructor
+hiding vegetables in the brownies
+the world's most apologetic bank robber
+a salad with a dark past
+a blanket fort with a strict dress code
+sixteen garlic breads
+an old man yelling at a cloud, and the cloud yelling back
+a trophy for "most improved"
+knowing all the words to one very old commercial
+a bread maker used exactly once
+a flash mob of accountants
+a high-stakes game of musical chairs
+the sweet, sweet sound of plans being cancelled
+a turtle on a skateboard
+the remote, which was in my hand the whole time
+an extremely niche tattoo
+a sloth with a deadline
+a robot vacuum that has seen too much
+a choir of car alarms
+a lemon wedge straight to the eye
+a decorative towel I have now ruined
+a deep philosophical talk with a taxi driver
+fourteen reusable water bottles
+a wedding speech written on a napkin
+the audacity
+`.trim().split('\n');
+</script>
+<script>
+/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license, http://www.d-project.com/ */
+//---------------------------------------------------------------------
+var qrcode = function() {
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || 'Byte';
+      var newData = null;
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber;
+      }
+      makeImpl(false, getBestMaskPattern() );
+    };
+    _this.createTableTag = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var qrHtml = '';
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+        qrHtml += '<tr>';
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+        qrHtml += '</tr>';
+      }
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+      return qrHtml;
+    };
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        opts = arguments[0];
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+      return qrSvg;
+    };
+    _this.createDataURL = function(cellSize, margin) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+    _this.createImgTag = function(cellSize, margin, alt) {
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+      return img;
+    };
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r1, r2, p;
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+        ascii += '\n';
+      }
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+      return ascii.substring(0, ascii.length-1);
+    };
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+      var y, x, r, p;
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+          line += p ? white : black;
+        }
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+      return ascii.substring(0, ascii.length-1);
+    };
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+    return _this;
+  };
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+      return unicodeMap;
+    }();
+    var unknownChar = '?'.charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 27) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 41) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else {
+        throw 'type:' + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode) {
+      var moduleCount = qrcode.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+      return qrPolynomial(num, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+      return qrPolynomial(num, 0).mod(e);
+    };
+    return _this;
+  };
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data = _data;
+      var i = 0;
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data = _bytes;
+      var i = 0;
+      while (i + 1 < data.length) {
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+    return _this;
+  };
+  var byteArrayOutputStream = function() {
+    var _bytes = [];
+    var _this = {};
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+    return _this;
+  };
+  var base64EncodeOutputStream = function() {
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+    var _this = {};
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+    var encode = function(n) {
+      if (n < 0) {
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+    _this.writeByte = function(n) {
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+    _this.flush = function() {
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+      if (_length % 3 != 0) {
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+    _this.toString = function() {
+      return _base64;
+    };
+    return _this;
+  };
+  var base64DecodeInputStream = function(str) {
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+    var _this = {};
+    _this.read = function() {
+      while (_buflen < 8) {
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+        var c = _str.charAt(_pos);
+        _pos += 1;
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          continue;
+        }
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+    return _this;
+  };
+  var gifImage = function(width, height) {
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+    var _this = {};
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+    _this.write = function(out) {
+      out.writeString('GIF87a');
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+      out.writeByte(lzwMinCodeSize);
+      var offset = 0;
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+      out.writeString(';');
+    };
+    var bitOutputStream = function(out) {
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+      var _this = {};
+      _this.write = function(data, length) {
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+      return _this;
+    };
+    var getLZWRaster = function(lzwMinCodeSize) {
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+      var table = lzwTable();
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+      bitOut.write(clearCode, bitLength);
+      var dataIndex = 0;
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+      while (dataIndex < _data.length) {
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+        if (table.contains(s + c) ) {
+          s = s + c;
+        } else {
+          bitOut.write(table.indexOf(s), bitLength);
+          if (table.size() < 0xfff) {
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+            table.add(s + c);
+          }
+          s = c;
+        }
+      }
+      bitOut.write(table.indexOf(s), bitLength);
+      bitOut.write(endCode, bitLength);
+      bitOut.flush();
+      return byteOut.toByteArray();
+    };
+    var lzwTable = function() {
+      var _map = {};
+      var _size = 0;
+      var _this = {};
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+      _this.size = function() {
+        return _size;
+      };
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+      return _this;
+    };
+    return _this;
+  };
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+    var b = byteArrayOutputStream();
+    gif.write(b);
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+    return 'data:image/gif;base64,' + base64;
+  };
+  return qrcode;
+}();
+!function() {
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        else {
+          i++;
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+}();
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>
+/* -------------------------------------------------------------- CONNECTION
+   Phones talk through free public MQTT relays over secure WebSockets, so no
+   server or account is needed. Every phone connects to all relays at once and
+   duplicates are ignored, so the game survives any one of them going down.
+   Messages are encrypted with a key made from the room code. */
+const RELAYS = window.LL_RELAYS || [
+  'wss://broker.emqx.io:8084/mqtt',
+  'wss://broker.hivemq.com:8884/mqtt',
+  'wss://test.mosquitto.org:8081/mqtt',
+  'wss://mqtt.eclipseprojects.io:443/mqtt',
+];
+const enc = new TextEncoder(), dec = new TextDecoder();
+const rid = (n = 12) => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join('');
+
+class Relay {
+  constructor(url, topics, onMsg, onState) {
+    Object.assign(this, { url, topics, onMsg, onState, up: false, wait: 800, dead: false });
+    this.open();
+  }
+  open() {
+    if (this.dead) return;
+    clearTimeout(this.retry); clearTimeout(this.opening);
+    this.buf = new Uint8Array(0);
+    let ws;
+    try { ws = new WebSocket(this.url, 'mqtt'); } catch { return this.later(); }
+    this.ws = ws; ws.binaryType = 'arraybuffer';
+    this.opening = setTimeout(() => { if (this.ws === ws && !this.up) this.drop(); }, 9000);
+    ws.onopen = () => ws.send(this.packet(0x10, [this.str('MQTT'), [4, 2, 0, 50], this.str('ll' + rid(16))]));
+    ws.onmessage = e => { if (this.ws === ws) this.feed(new Uint8Array(e.data)); };
+    ws.onclose = () => { if (this.ws === ws) this.drop(); };
+    ws.onerror = () => {};
+  }
+  drop() {
+    const ws = this.ws; this.ws = null;
+    clearInterval(this.beat); clearTimeout(this.pong); clearTimeout(this.opening);
+    if (ws) { ws.onclose = ws.onmessage = null; try { ws.close(); } catch {} }
+    if (this.up) { this.up = false; this.onState(); }
+    this.later();
+  }
+  later() {
+    if (this.dead) return;
+    clearTimeout(this.retry);
+    this.retry = setTimeout(() => this.open(), this.wait);
+    this.wait = Math.min(this.wait * 1.7, 10000);
+  }
+  wake() {                       // after the phone was locked: is this line still alive?
+    if (this.up) this.ping(3000); else { this.wait = 800; if (!this.ws) this.open(); }
+  }
+  ping(ms = 8000) {
+    clearTimeout(this.pong);
+    this.pong = setTimeout(() => this.drop(), ms);
+    this.raw(this.packet(0xc0, []));
+  }
+  str(s) { const b = enc.encode(s); return [b.length >> 8, b.length & 255, ...b]; }
+  packet(type, parts) {
+    const body = parts.flatMap(p => Array.from(p)), len = [];
+    let n = body.length;
+    do { let b = n % 128; n = Math.floor(n / 128); if (n) b |= 128; len.push(b); } while (n);
+    return new Uint8Array([type, ...len, ...body]);
+  }
+  raw(p) { if (this.ws && this.ws.readyState === 1) this.ws.send(p); }
+  send(topic, bytes) { if (this.up) this.raw(this.packet(0x30, [this.str(topic), bytes])); }
+  feed(chunk) {
+    const b = new Uint8Array(this.buf.length + chunk.length); b.set(this.buf); b.set(chunk, this.buf.length);
+    let at = 0;
+    while (b.length - at >= 2) {
+      let len = 0, mul = 1, i = at + 1, more = true;
+      while (more && i < b.length && i < at + 5) { len += (b[i] & 127) * mul; mul *= 128; more = b[i++] > 127; }
+      if (more || b.length < i + len) break;
+      this.handle(b[at] >> 4, b.slice(i, i + len)); at = i + len;
+    }
+    this.buf = b.slice(at);
+  }
+  handle(type, p) {
+    if (type === 2) {
+      if (p[1] !== 0) return this.drop();
+      this.raw(this.packet(0x82, [[0, 1], ...this.topics.flatMap(t => [this.str(t), [0]])]));
+      this.beat = setInterval(() => this.ping(), 20000);
+    } else if (type === 9) {     // subscribed: ready to use
+      clearTimeout(this.opening); this.up = true; this.wait = 800; this.onState();
+    } else if (type === 13) clearTimeout(this.pong);
+    else if (type === 3) { const n = p[0] * 256 + p[1]; this.onMsg(dec.decode(p.slice(2, 2 + n)), p.slice(2 + n)); }
+  }
+  close() { this.dead = true; clearTimeout(this.retry); this.raw(this.packet(0xe0, [])); this.drop(); }
+}
+
+class Net {
+  static async open(code, me, onMsg, onState) {   // me: 'host' or a player's private id
+    const n = new Net(), hash = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)));
+    n.key = await crypto.subtle.importKey('raw', await hash('last-laugh key ' + code), 'AES-GCM', false, ['encrypt', 'decrypt']);
+    n.base = 'lastlaugh/' + Array.from((await hash('last-laugh room ' + code)).slice(0, 10), x => x.toString(16).padStart(2, '0')).join('');
+    n.seen = new Set();
+    const topics = me === 'host' ? [n.base + '/h'] : [n.base + '/s', n.base + '/p/' + me];
+    const got = async (topic, bytes) => {
+      try {
+        const m = JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes.slice(0, 12) }, n.key, bytes.slice(12))));
+        if (n.seen.has(m.k)) return;
+        n.seen.add(m.k); if (n.seen.size > 800) n.seen = new Set([...n.seen].slice(-300));
+        onMsg(topic.slice(n.base.length + 1), m.d);
+      } catch (e) { if (e instanceof TypeError) console.error(e); }
+    };
+    n.relays = RELAYS.map(u => new Relay(u, topics, got, () => onState(n.up)));
+    n.wake = () => { if (document.visibilityState === 'visible') n.relays.forEach(r => r.wake()); };
+    document.addEventListener('visibilitychange', n.wake); addEventListener('online', n.wake);
+    return n;
+  }
+  get up() { return this.relays ? this.relays.filter(r => r.up).length : 0; }
+  async send(to, d) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, this.key, enc.encode(JSON.stringify({ k: rid(10), d }))));
+    const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12);
+    this.relays.forEach(r => r.send(this.base + '/' + to, out));
+  }
+  close() { document.removeEventListener('visibilitychange', this.wake); removeEventListener('online', this.wake); this.relays.forEach(r => r.close()); }
+}
+
+/* ------------------------------------------------------------- GAME RULES
+   Everything here runs on the host's phone, which is the only referee. */
+const HAND = 7, AWAY = 40000, COLORS = ['#ffe23d', '#7fe3d4', '#ffffff', '#ffb08a', '#b7c8ff', '#c8f08f', '#ffc2e2', '#e8d3b0'];
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const LOWER = /^(A|An|The|My|Your|Our|His|Her|Their|Some|Someone|Somebody|Being|Two|Three|One|That|This|When|Not) /;
+const tidy = (s, n = 90) => { s = String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n).replace(/[.]+$/, ''); return LOWER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+};
+
+let S = null, net = null, links = 0;      // S is the whole game, saved on the host's phone
+let sendTimer = 0, readRun = 0, reading = false, knock = null;
+
+const online = p => p.pid === 'host' || Date.now() - p.seen < AWAY;
+const seatOf = s => S.players.find(p => p.seat === s);
+const nameOf = s => seatOf(s)?.name ?? 'Someone who left';
+const answering = () => S.players.filter(p => online(p) && p.seat !== S.judge);
+const voters = () => (S.judge != null ? S.players.filter(p => p.seat === S.judge) : S.players.filter(online));
+
+function newGame(cfg) {
+  const own = s => s.split('\n').map(x => x.trim()).filter(Boolean);
+  const myQ = own(cfg.myQ).map(q => q.slice(0, 140).replace(/_{2,}/g, '____')), myA = own(cfg.myA).map(a => tidy(a));
+  const party = shuffle(Q_PARTY), any = shuffle(Q_ANY), mixed = [];
+  while (party.length || any.length) { if (party.length) mixed.push(party.pop()); if (any.length) mixed.push(any.pop()); }
+  const front = (mine, rest, n) => [...shuffle([...mine, ...rest.slice(0, Math.max(0, n - mine.length))]), ...rest.slice(Math.max(0, n - mine.length))];
+  S = {
+    code: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'BCDFGHJKMNPQRTVWXZ2346789'[b % 25]).join(''),
+    v: 1, made: Date.now(), cfg, phase: 'lobby', round: 0, players: [], gone: [], nextSeat: 1,
+    qs: myQ.length ? front(myQ, mixed, cfg.rounds) : mixed,
+    as: front(myA, shuffle(A_ALL), cfg.seats * HAND), used: [],
+    q: '', subs: {}, order: [], cur: -1, votes: {}, judge: null, lastJudge: 0, win: [], deadline: 0, paused: false,
+  };
+  if (cfg.hostPlays) seat('host', cfg.hostName);
+}
+
+function seat(pid, name) {
+  const taken = new Set(S.players.map(p => p.name.toLowerCase()));
+  let n = name, i = 2; while (taken.has(n.toLowerCase())) n = name.slice(0, 12) + ' ' + i++;
+  const p = { pid, seat: S.nextSeat++, name: n, score: 0, seen: Date.now(), hand: [], wild: S.cfg.wild, pv: 1 };
+  p.color = COLORS[(p.seat - 1) % COLORS.length];
+  S.players.push(p); if (S.phase !== 'lobby') deal(p);
+  return p;
+}
+function deal(p) {
+  while (p.hand.length < HAND) {
+    if (!S.as.length) { S.as = shuffle(S.used); S.used = []; }
+    if (!S.as.length) break;
+    p.hand.push(S.as.shift());
+  }
+}
+
+/* ---- what the phones are told */
+function publicState() {
+  const done = S.phase === 'answer' ? S.subs : S.phase === 'vote' ? S.votes : {};
+  const shown = S.phase === 'read' ? S.order.slice(0, S.cur + 1) : ['vote', 'result'].includes(S.phase) ? S.order : [];
+  return {
+    v: S.v, phase: S.phase, round: S.round, rounds: S.cfg.rounds, q: S.q, judge: S.judge, mode: S.cfg.mode, seats: S.cfg.seats,
+    players: S.players.map(p => ({ s: p.seat, n: p.name, c: p.color, p: p.score, on: online(p), d: p.seat in done })),
+    ans: shown.map(s => S.subs[s].t), cur: S.cur, win: S.phase === 'result' ? S.win : [], last: S.round >= S.cfg.rounds,
+    left: S.deadline ? Math.max(1, S.deadline - Date.now()) : 0,
+  };
+}
+function privateState(p) {
+  const at = S.order.indexOf(p.seat);
+  return { r: S.round, seat: p.seat, name: p.name, score: p.score, hand: p.hand, wild: p.wild,
+    mine: S.subs[p.seat]?.t ?? null, auto: !!S.subs[p.seat]?.auto, at: at < 0 ? null : at, voted: S.votes[p.seat] ?? null };
+}
+function broadcast() { sendTimer = 0; net?.send('s', publicState()); }
+function tellPlayers(force) {
+  for (const p of S.players) {
+    if (p.pid === 'host') continue;
+    const now = JSON.stringify(privateState(p));
+    if (now !== p.told) { p.told = now; p.pv++; } else if (p !== force) continue;
+    net?.send('p/' + p.pid, { ...privateState(p), pv: p.pv });
+  }
+}
+function changed() {
+  S.v++; tellPlayers(); store.set('ll-host', S); hostRender();
+  if (!sendTimer) sendTimer = setTimeout(broadcast, 60);
+}
+
+/* ---- what the phones ask for */
+function fromPlayer(m) {
+  if (!S || !m || typeof m.pid !== 'string') return;
+  let p = S.players.find(x => x.pid === m.pid);
+  if (m.t === 'join') {
+    if (p) { p.seen = Date.now(); return changed(), tellPlayers(p); }
+    const name = tidy(m.name, 14) || 'Mystery guest';
+    if (S.gone.includes(m.pid)) return net.send('p/' + m.pid, { err: 'removed' });
+    const old = S.players.find(x => x.pid !== 'host' && !online(x) && x.name.toLowerCase() === name.toLowerCase());
+    if (old) { old.pid = m.pid; old.seen = Date.now(); old.told = ''; return changed(); }
+    if (S.players.length >= S.cfg.seats) {
+      if (knock !== name) { knock = name; hostRender(); }
+      return net.send('p/' + m.pid, { err: 'full' });
+    }
+    p = seat(m.pid, name); if (knock === name) knock = null;
+    return changed();
+  }
+  if (!p) return net.send('p/' + m.pid, { err: S.gone.includes(m.pid) ? 'removed' : 'unknown' });
+  const was = online(p);
+  if (m.t === 'bye') { p.seen = 0; return changed(); }
+  p.seen = Date.now();
+  if (m.t === 'play') play(p, m); else if (m.t === 'vote') vote(p, m);
+  else if (m.pv !== p.pv) tellPlayers(p);
+  if (!was) changed(); else if (m.v !== S.v && !sendTimer) sendTimer = setTimeout(broadcast, 250);
+}
+function play(p, m) {
+  if (S.phase !== 'answer' || m.r !== S.round || p.seat in S.subs || p.seat === S.judge) return;
+  if (m.own != null) { const t = tidy(m.own); if (!t || p.wild < 1) return; p.wild--; S.subs[p.seat] = { t }; }
+  else { const i = p.hand.indexOf(m.card); if (i < 0) return; p.hand.splice(i, 1); S.used.push(m.card); S.subs[p.seat] = { t: m.card, auto: m.auto }; }
+  changed(); moveOn();
+}
+function vote(p, m) {
+  if (S.phase !== 'vote' || m.r !== S.round || p.seat in S.votes || !(m.i in S.order) || S.order[m.i] === p.seat) return;
+  if (S.judge != null && S.judge !== p.seat) return;
+  S.votes[p.seat] = m.i; changed(); moveOn();
+}
+
+/* ---- the round */
+function moveOn() {              // go ahead as soon as nobody is being waited for
+  if (S.phase === 'answer') {
+    const need = answering();
+    if (need.length && need.every(p => p.seat in S.subs) && Object.keys(S.subs).length > 1) toRead();
+  } else if (S.phase === 'vote') {
+    if (S.judge != null && !(seatOf(S.judge) && online(seatOf(S.judge)))) { S.judge = null; return changed(); }
+    const need = voters(); if (need.length && need.every(p => p.seat in S.votes)) toResult();
+  }
+}
+function nextRound(redo) {
+  stopReading();
+  if (!redo) S.round++;
+  if (!S.qs.length) S.qs = shuffle([...Q_PARTY, ...Q_ANY]);
+  Object.assign(S, { phase: 'answer', q: S.qs.shift(), subs: {}, order: [], cur: -1, votes: {}, win: [], judge: null, paused: false });
+  if (S.cfg.mode === 'judge') {
+    const up = S.players.filter(online), next = up.find(p => p.seat > S.lastJudge) ?? up[0];
+    if (next && up.length > 2) S.judge = S.lastJudge = next.seat;
+  }
+  S.players.forEach(deal);
+  S.deadline = S.cfg.timer ? Date.now() + S.cfg.timer * 1000 : 0;
+  changed();
+  say((redo ? '' : S.round >= S.cfg.rounds ? 'Last round! ' : `Round ${S.round}. `) + (S.judge != null ? `${nameOf(S.judge)} is the judge. ` : '') + spoken(S.q));
+}
+function timeUp() {
+  if (S.phase === 'answer') {
+    for (const p of answering()) if (!(p.seat in S.subs) && p.hand.length) { const c = pick(p.hand); p.hand.splice(p.hand.indexOf(c), 1); S.used.push(c); S.subs[p.seat] = { t: c, auto: true }; }
+    toRead();
+  } else if (S.phase === 'vote') toResult();
+}
+function toRead() {
+  S.deadline = 0;
+  if (!Object.keys(S.subs).length) return nextRound(true);
+  Object.assign(S, { phase: 'read', order: shuffle(Object.keys(S.subs).map(Number)), cur: -1, paused: false });
+  changed(); readFrom(0);
+}
+async function readFrom(i) {     // read the question, then every answer, one by one
+  const run = ++readRun; reading = true; S.paused = false;
+  if (i === 0) {
+    if (S.cfg.voice) await say(S.q.includes('____') ? pick(['All the cards are in. Here we go.', 'Okay, let us hear them.', 'Drum roll, please.']) : `The question was: ${S.q}`);
+    if (run !== readRun) return;
+  }
+  for (; i < S.order.length; i++) {
+    S.cur = i; changed();
+    if (!S.cfg.voice) return void (reading = false);
+    await nap(450); if (run !== readRun) return;
+    await say(completed(S.q, S.subs[S.order[i]].t)); if (run !== readRun) return;
+    await nap(1500); if (run !== readRun) return;
+  }
+  reading = false; toVote();
+}
+function stopReading() { readRun++; reading = false; hush(); }
+function toVote() {
+  stopReading();
+  if (S.order.length < 2) { S.phase = 'vote'; S.votes = { 0: 0 }; return toResult(); }
+  Object.assign(S, { phase: 'vote', cur: S.order.length - 1, votes: {}, paused: false, deadline: S.cfg.timer && S.judge == null ? Date.now() + 60000 : 0 });
+  changed();
+  say(S.judge != null ? `${nameOf(S.judge)}, pick your favorite.` : 'Vote for your favorite on your phone.');
+}
+function toResult() {
+  const n = {}; Object.values(S.votes).forEach(i => n[i] = (n[i] || 0) + 1);
+  const best = Math.max(0, ...Object.values(n));
+  S.win = best ? Object.keys(n).filter(i => n[i] === best).map(i => ({ i: +i, s: S.order[i], n: nameOf(S.order[i]), votes: best })) : [];
+  S.win.forEach(w => { const p = seatOf(w.s); if (p) p.score++; });
+  S.phase = 'result'; S.deadline = 0; changed();
+  say(!S.win.length ? 'Nobody voted, so nobody scores.' : S.win.length > 1 ? `It's a tie! A point each for ${S.win.map(w => w.n).join(' and ')}.`
+    : `The winner is ${S.win[0].n}, with: ${S.subs[S.win[0].s].t}.`);
+}
+function toEnd() {
+  stopReading(); S.phase = 'end'; S.deadline = 0; changed();
+  const top = Math.max(...S.players.map(p => p.score), 0), w = S.players.filter(p => p.score === top).map(p => p.name);
+  say(top ? `That's the game! ${w.join(' and ')} ${w.length > 1 ? 'get' : 'gets'} the last laugh, with ${top} ${top > 1 ? 'points' : 'point'}. Happy New Year!` : `That's the game! Happy New Year!`);
+}
+function again() {
+  S.players.forEach(p => { p.score = 0; p.wild = S.cfg.wild; });
+  Object.assign(S, { phase: 'lobby', round: 0, subs: {}, order: [], votes: {}, win: [], judge: null, lastJudge: 0, cur: -1 }); changed();
+}
+function removePlayer(s) {
+  const p = seatOf(s); if (!p || p.pid === 'host') return;
+  S.players = S.players.filter(x => x !== p); S.gone.push(p.pid); S.used.push(...p.hand);
+  net?.send('p/' + p.pid, { err: 'removed' });
+  if (S.judge === s) S.judge = null;
+  if (S.phase === 'answer') delete S.subs[s]; else if (S.phase === 'vote') delete S.votes[s];
+  changed(); moveOn();
+}
+let wasOn = '';
+function hostTick() {
+  if (!S) return;
+  const on = S.players.filter(online).map(p => p.seat).join();
+  if (on !== wasOn) { wasOn = on; changed(); moveOn(); }
+  if (S.deadline && Date.now() > S.deadline) timeUp();
+}
+
+/* ------------------------------------------------------------------ VOICE */
+const nap = ms => new Promise(r => setTimeout(r, ms));
+const synth = window.speechSynthesis;
+let endSay = null;
+const spoken = q => q.replace(/_{2,}/g, 'blank');
+function completed(q, a) {
+  if (!q.includes('____')) return cap(a) + '.';
+  return q.replace('____', () => (q.startsWith('____') ? cap(a) : a));
+}
+const voices = () => (synth?.getVoices() ?? []).filter(v => /^en/i.test(v.lang));
+function bestVoice() {
+  const all = voices(), want = S?.cfg.voiceName ?? setup.voiceName;
+  return all.find(v => v.name === want) || all.find(v => /natural|premium|enhanced|siri/i.test(v.name)) || all.find(v => /samantha|google us|aria|google uk english female|daniel|karen/i.test(v.name)) || all.find(v => v.default) || all[0];
+}
+function hush() { try { if (synth?.speaking || synth?.pending) synth.cancel(); } catch {} endSay?.(); endSay = null; }
+function say(text) {             // always resolves, even if a phone's voice engine goes silent
+  if (!(S ? S.cfg.voice : true) || !synth) return Promise.resolve();
+  const busy = synth.speaking || synth.pending; hush();   // some phones drop a line spoken right after a cancel
+  return new Promise(done => {
+    const u = new SpeechSynthesisUtterance(text), v = bestVoice(); let t;
+    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+    const end = () => { clearTimeout(t); if (endSay === end) endSay = null; done(); };
+    endSay = end; u.rate = 0.95; u.onend = u.onerror = end; window._u = u;
+    t = setTimeout(end, 3500 + text.length * 95);
+    const go = () => { if (endSay !== end) return; try { synth.resume(); synth.speak(u); } catch { end(); } };
+    busy ? setTimeout(go, 90) : go();
+  });
+}
+let lock = null;
+async function stayAwake() { try { if (document.visibilityState === 'visible') lock = await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (lock) stayAwake(); });
+
+/* ---------------------------------------------------------------- SCREENS */
+const $ = s => document.querySelector(s), app = $('#app'), dlg = $('#dlg');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const qText = q => esc(q).replace('____', '<span class="blank" role="img" aria-label="blank"></span>');
+const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+function show(root, html, key) {          // redraw only when something changed; animate only a new screen
+  if (root._h === html) return false;
+  const fresh = root._k !== key; root._h = html; root._k = key; root.innerHTML = html;
+  root.classList.toggle('enter', fresh);
+  if (fresh) (root === app ? window : root).scrollTo(0, 0);
+  tickTimers(); return true;
+}
+let toastT; function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2600); }
+function confetti() {
+  document.querySelector('.bits')?.remove();
+  const b = document.createElement('div'); b.className = 'bits'; b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = Array.from({ length: 70 }, () => `<i style="left:${Math.random() * 100}%;background:${pick(['#ffe23d', '#fff', '#1a0c13', '#7fe3d4'])};animation-delay:${Math.random() * .7}s;--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 1400 - 700}deg"></i>`).join('');
+  document.body.append(b); setTimeout(() => b.remove(), 4300);
+}
+let role = null, due = 0;                 // role: null | 'host' | 'player'
+function tickTimers() {
+  const end = role === 'host' ? S?.deadline : due;
+  document.querySelectorAll('[data-timer]').forEach(e => {
+    const s = end ? Math.max(0, Math.ceil((end - Date.now()) / 1000)) : null;
+    e.textContent = s == null ? '' : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; e.classList.toggle('low', s != null && s <= 10);
+  });
+  const now = new Date(), m = document.querySelector('[data-midnight]');
+  if (m) { const mins = Math.ceil((new Date(now.getFullYear() + 1, 0, 1) - now) / 60000); m.textContent = mins > 0 && mins <= 720 ? (mins > 59 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : `${mins}m`) + ' to midnight' : ''; }
+}
+setInterval(tickTimers, 250);
+
+/* ---- start screen */
+function landing(msg = '') {
+  role = null; const old = store.get('ll-host'), live = old && Date.now() - old.made < 432e5 && old.phase !== 'end';
+  show(app, `<div class="land"><h1>Last Laugh</h1>
+    <div class="fan" aria-hidden="true"><div class="q">New year, new me, same old <span class="blank"></span></div><div class="a">A goose with a grudge</div><div class="a">Aggressive jazz hands</div></div>
+    <p class="lead">The host’s phone deals the questions and reads every answer out loud. Everyone else plays from their own phone.</p>
+    <div class="row" style="max-width:430px">${live ? `<button class="btn" data-a="resume" style="flex-basis:100%">Back to game ${esc(old.code)}</button>` : ''}
+      <button class="btn ${live ? 'soft' : ''}" data-a="setup" style="flex-basis:100%">Host a game</button>
+      <form id="codeform" class="row" style="width:100%;flex-wrap:nowrap"><label for="code" style="position:absolute;left:-999px">Room code</label>
+        <input id="code" class="field" placeholder="Room code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn alt" style="flex:none">Join</button></form>
+      ${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</div></div>`, 'land' + msg);
+}
+
+/* ---- host: set-up */
+const setup = Object.assign({ seats: 8, rounds: 8, timer: 90, mode: 'all', voice: true, voiceName: '', hostPlays: true, hostName: '', wild: 1, myQ: '', myA: '' }, store.get('ll-setup'));
+const opts = (name, legend, list, hint = '') => `<fieldset><legend>${legend}</legend><div class="opts">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(setup[name]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${hint ? `<p class="hint" style="margin-top:8px">${hint}</p>` : ''}</fieldset>`;
+function setupScreen() {
+  role = null;
+  const local = location.protocol === 'file:' ? '<p class="note"><span>This copy is a file on your device, so guests can’t open it. Use the web link to play for real.</span></p>' : '';
+  show(app, `<form id="setup" class="setup"><div class="top"><span class="logo grow">Last Laugh</span><button type="button" class="link" data-a="home">Back</button></div>
+   <h2 style="margin:6px 0 16px">Set up your game</h2>${local}
+   <div class="panel">
+    <div><span class="lab" id="seatlab">How many people are playing?</span><div class="step" role="group" aria-labelledby="seatlab"><button type="button" data-a="seats" data-v="-1" aria-label="One fewer">–</button><b id="seats" aria-live="polite">${setup.seats}</b><button type="button" data-a="seats" data-v="1" aria-label="One more">+</button></div></div>
+    <div><label class="sw"><span>I’m playing too</span><input type="checkbox" id="hostPlays" ${setup.hostPlays ? 'checked' : ''}></label>
+      <div id="hostNameBox" ${setup.hostPlays ? '' : 'hidden'}><label class="hint" for="hostName">Your name. You’ll pick your cards on this phone.</label><input id="hostName" class="field" maxlength="14" autocomplete="given-name" value="${esc(setup.hostName)}"></div></div>
+    ${opts('rounds', 'Rounds', [[5, 5], [8, 8], [12, 12], [20, 20]])}
+    ${opts('timer', 'Time to pick a card', [[45, '45 sec'], [90, '90 sec'], [150, '2½ min'], [0, 'No limit']], 'If someone runs out of time, a random card is played for them.')}
+    ${opts('mode', 'Who picks the best answer?', [['all', 'Everyone votes'], ['judge', 'One judge, taking turns']])}
+    ${opts('wild', 'Blank cards each, to write your own answer', [[0, 'None'], [1, 1], [2, 2], [3, 3]])}
+    <div><label class="sw"><span>Read everything out loud</span><input type="checkbox" id="voice" ${setup.voice ? 'checked' : ''}></label>
+      <div id="voiceBox" class="row" ${setup.voice ? '' : 'hidden'} style="flex-wrap:nowrap"><label for="voiceName" style="position:absolute;left:-999px">Voice</label><select id="voiceName" class="field"></select><button type="button" class="btn sm" data-a="testvoice" style="flex:none">Test</button></div></div>
+    <details ${setup.myQ || setup.myA ? 'open' : ''}><summary>Add your own cards</summary><p class="hint" style="margin-bottom:12px">Inside jokes work best. One card per line.</p>
+      <label class="lab" for="myQ">Questions</label><textarea id="myQ" class="field" placeholder="Use ____ for the blank">${esc(setup.myQ)}</textarea>
+      <label class="lab" for="myA" style="margin-top:12px">Answers</label><textarea id="myA" class="field" placeholder="the thing that happened at the lake">${esc(setup.myA)}</textarea></details>
+   </div><div class="bar" style="margin-top:14px"><button class="btn alt">Open the room</button></div></form>`, 'setup');
+  fillVoices();
+}
+function fillVoices() {
+  const s = $('#voiceName'); if (!s) return; const v = voices(), best = bestVoice();
+  s.innerHTML = v.length ? v.map(x => `<option value="${esc(x.name)}" ${x === best ? 'selected' : ''}>${esc(x.name.replace(/^(Microsoft|Google) /, ''))} (${esc(x.lang)})</option>`).join('') : '<option value="">Phone’s own voice</option>';
+}
+synth?.addEventListener?.('voiceschanged', fillVoices);
+function readSetup() {
+  const f = $('#setup'); if (!f) return;
+  for (const n of ['rounds', 'timer', 'wild']) setup[n] = +f.elements[n].value;
+  setup.mode = f.elements.mode.value;
+  for (const n of ['hostPlays', 'voice']) setup[n] = $('#' + n).checked;
+  for (const n of ['voiceName', 'myQ', 'myA']) setup[n] = $('#' + n).value;
+  setup.hostName = $('#hostName').value.trim();
+  $('#hostNameBox').hidden = !setup.hostPlays; $('#voiceBox').hidden = !setup.voice;
+  store.set('ll-setup', setup);
+}
+
+/* ---- host: running the game */
+async function openRoom() {
+  if (!crypto.subtle) return toast('This page needs a secure https link to run.');
+  role = 'host'; stayAwake(); hostRender();
+  net = await Net.open(S.code, 'host', (t, m) => fromPlayer(m), up => { links = up; hostRender(); if (up) broadcast(); });
+}
+setInterval(() => role === 'host' && hostTick(), 500);
+setInterval(() => role === 'host' && net && broadcast(), 5000);
+const joinUrl = () => location.origin + location.pathname + '#' + S.code;
+function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ scalable: true, margin: 4 }); }
+const chips = list => `<ul class="people">${list.map(p => `<li class="who ${p.done ? '' : 'wait'} ${p.off ? 'off' : ''}" style="${p.done ? `--c:${p.color}` : ''}">${p.done ? TICK : ''}${esc(p.name)}</li>`).join('')}</ul>`;
+const board = (list, me, cut) => `<ol class="score">${[...list].sort((a, b) => b.p - a.p).map((p, i, all) => `<li style="--c:${p.c}" class="${p.s === me ? 'me' : ''}"><span>${all.findIndex(x => x.p === p.p) + 1}</span><span>${esc(p.n)}${p.on ? '' : ' (away)'} ${cut && p.s !== cut ? `<button class="link" data-a="remove" data-v="${p.s}">Remove</button>` : ''}</span><b>${p.p}</b></li>`).join('')}</ol>`;
+const hostSeat = () => S.players.find(p => p.pid === 'host');
+const header = () => `<div class="top"><small class="grow">Round ${S.round} of ${S.cfg.rounds}</small><small data-midnight></small><button class="btn sm soft" data-a="menu">Menu</button></div>`;
+const offline = () => (net && !links ? '<p class="note banner" role="alert"><span>Reconnecting. Check this phone’s internet.</span></p>' : '');
+const door = () => (knock ? `<p class="note" role="alert"><span>${esc(knock)} wants to join, but every seat is taken.</span><button class="btn sm" data-a="addseat">Add a seat</button></p>` : '');
+
+function hostRender() {
+  if (role !== 'host' || !S) return;
+  const me = hostSeat(), P = publicState(); let h = '', key = S.phase + S.round;
+  const mineDue = me && ((S.phase === 'answer' && S.judge !== me.seat && !(me.seat in S.subs)) || (S.phase === 'vote' && (S.judge == null || S.judge === me.seat) && !(me.seat in S.votes)));
+  const myBtn = mineDue ? `<button class="btn" data-a="mine">${S.phase === 'answer' ? 'Pick your card' : 'Choose your favorite'}</button>` : '';
+  if (S.phase === 'lobby') {
+    const n = S.players.length, left = 3 - n;
+    h = `<div class="top"><span class="logo grow">Last Laugh</span><button class="link" data-a="quit">Close room</button></div>${offline()}
+    <div class="lobby"><div><div class="qr" role="img" aria-label="QR code to join">${qrSvg(joinUrl())}</div></div>
+     <div style="display:grid;gap:16px;align-content:center"><h2 style="text-align:center;margin-bottom:-10px">Scan to join</h2><p class="code" aria-label="Room code">${S.code}</p>
+      <div class="row"><button class="btn sm soft" data-a="share">Share the link</button><button class="btn sm soft" data-a="soundcheck">Sound check</button></div>${door()}
+      <p role="status" style="font-weight:700;margin:-4px 0">${links ? `Online and ready (${links} of ${RELAYS.length} relays)` : 'Connecting to the internet…'}</p>
+      <div class="count"><p class="big">${n} of ${S.cfg.seats} here</p><div class="row"><button class="btn sm soft" data-a="lobbyseats" data-v="-1" aria-label="One seat fewer">–</button><button class="btn sm soft" data-a="lobbyseats" data-v="1" aria-label="One seat more">+</button></div></div>
+      ${chips(S.players.map(p => ({ ...p, done: true, off: !online(p) })))}</div></div>
+     <div class="bar"><button class="btn alt" data-a="start" ${left > 0 ? 'disabled' : ''}>${left > 0 ? `Waiting for ${plural(left, 'more player')}` : n < S.cfg.seats ? `Start with ${n} players` : 'Everyone’s here. Start!'}</button></div>`;
+  } else if (S.phase === 'answer') {
+    const need = answering(), done = need.filter(p => p.seat in S.subs).length;
+    h = `${header()}${offline()}${door()}<div class="stage"><div class="mid"><div class="q">${qText(S.q)}</div></div>
+     <div class="count"><p class="big">${done} of ${need.length} cards in</p><span data-timer role="timer"></span></div>
+     ${chips(S.players.filter(p => p.seat !== S.judge).map(p => ({ ...p, done: p.seat in S.subs, off: !online(p) })))}
+     ${S.judge != null ? `<p><b>${esc(nameOf(S.judge))}</b> is judging this round.</p>` : ''}
+     <div class="bar">${myBtn}<div class="row tight"><button class="btn sm soft" data-a="reask">Read again</button><button class="btn sm soft" data-a="hurry" ${Object.keys(S.subs).length < 2 ? 'disabled' : ''}>Don’t wait</button><button class="btn sm soft" data-a="skipq">New question</button></div></div></div>`;
+  } else if (S.phase === 'read') {
+    const s = S.order[S.cur];
+    h = `${header()}${offline()}<div class="stage"><div class="mid"><div class="q">${qText(S.q)}</div>${s == null ? '<p class="big">Here come the answers…</p>' : `<div class="a flip">${esc(cap(S.subs[s].t))}</div>`}</div>
+     <p class="big">${s == null ? '&nbsp;' : `Answer ${S.cur + 1} of ${S.order.length}`}</p>
+     <div class="bar"><div class="row">${S.cfg.voice ? `<button class="btn sm soft" data-a="${reading ? 'pause' : 'unpause'}">${reading ? 'Pause' : 'Keep reading'}</button><button class="btn sm soft" data-a="rewind" ${s == null ? 'disabled' : ''}>Say it again</button>` : ''}
+      <button class="btn ${S.cfg.voice ? 'sm' : ''}" data-a="next">${S.cur + 1 >= S.order.length ? 'Go to voting' : 'Next answer'}</button></div></div></div>`;
+  } else if (S.phase === 'vote') {
+    const need = voters(), done = need.filter(p => p.seat in S.votes).length;
+    h = `${header()}${offline()}<div class="stage"><div class="q small">${qText(S.q)}</div><ol class="list two">${S.order.map(s => `<li class="pick" style="cursor:default">${esc(cap(S.subs[s].t))}</li>`).join('')}</ol>
+     <div class="count"><p class="big">${S.judge != null ? `${esc(nameOf(S.judge))} is choosing` : `${done} of ${need.length} votes in`}</p><span data-timer role="timer"></span></div>
+     ${S.judge == null ? chips(S.players.filter(online).map(p => ({ ...p, done: p.seat in S.votes }))) : ''}
+     <div class="bar">${myBtn}<div class="row">${S.judge != null ? '<button class="btn sm soft" data-a="allvote">Let everyone vote instead</button>' : `<button class="btn sm soft" data-a="closevote" ${done ? '' : 'disabled'}>Close the vote</button>`}</div></div></div>`;
+  } else if (S.phase === 'result') {
+    h = `${header()}${offline()}${door()}<div class="stage"><div class="q small">${qText(S.q)}</div>${S.win.map(w => `<div class="a won">${esc(cap(P.ans[w.i]))}</div>`).join('')}
+     <h2>${winLine(P.win, S.cfg.mode)}</h2>${board(P.players, me?.seat)}
+     <div class="bar"><button class="btn alt" data-a="${P.last ? 'finish' : 'nextround'}">${P.last ? 'See who won' : 'Next round'}</button></div></div>`;
+  } else {
+    h = `<div class="top"><span class="logo grow">Last Laugh</span><small data-midnight></small></div>${offline()}<div class="stage">${finale(P.players)}${board(P.players, me?.seat)}
+     <div class="bar"><button class="btn alt" data-a="again">Play again, same people</button><button class="btn sm soft" data-a="quit">Close room</button></div></div>`;
+  }
+  const was = app._k; show(app, h, key);
+  if (was !== key && (S.phase === 'result' && S.win.length || S.phase === 'end')) confetti();
+  if (dlg.open && dlg.dataset.kind === 'mine') mineDue ? mineSheet() : dlg.close();
+  if (dlg.open && dlg.dataset.kind === 'menu') menuSheet();
+}
+const winLine = (win, mode) => !win.length ? 'No votes, no points this round.' : win.length > 1 ? `It’s a tie! A point each for ${win.map(w => esc(w.n)).join(' and ')}.` : `${esc(win[0].n)} wins the round${mode === 'all' ? ` with ${plural(win[0].votes, 'vote')}` : ''}.`;
+function finale(list) {
+  const topS = Math.max(0, ...list.map(p => p.p)), w = list.filter(p => p.p === topS && topS).map(p => esc(p.n));
+  return `<div class="q" style="text-align:center">${w.length ? `${w.join(' and ')} ${w.length > 1 ? 'get' : 'gets'} the last laugh!` : 'Nobody scored. Everybody wins?'}</div>`;
+}
+function sheet(kind, html, key) { dlg.dataset.kind = kind; show(dlg, `<div class="inner">${html}</div>`, key); if (!dlg.open) dlg.showModal(); }
+function mineSheet() {
+  const me = hostSeat(); if (!me) return;
+  sheet('mine', chooser(publicState(), privateState(me)) + '<button class="link" data-a="close">Back to the big screen</button>', 'mine' + S.phase + S.round);
+  restoreDraft();
+}
+function menuSheet() {
+  sheet('menu', `<div class="row"><h2 style="flex:1">Room ${S.code}</h2><button class="btn sm soft" data-a="close" style="flex:none">Done</button></div>
+   <div class="qr" style="max-width:220px">${qrSvg(joinUrl())}</div><p>Latecomers can scan this. ${S.players.length} of ${S.cfg.seats} seats are taken.</p>
+   <div class="row"><button class="btn sm soft" data-a="addseat">Add a seat</button><button class="btn sm soft" data-a="share">Share the link</button><button class="btn sm soft" data-a="voice">Voice is ${S.cfg.voice ? 'on' : 'off'}</button></div>
+   ${board(publicState().players, null, hostSeat()?.seat ?? -1)}<button class="btn sm alt" data-a="finish">End the game now</button>`, 'menu');
+}
+
+/* ---- choosing a card or a favorite: same screen for guests and the host */
+let sel = null, writing = false, draft = '', selKey = '', mine = null;
+function chooser(P, me) {
+  const k = P.phase + P.round; if (selKey !== k) { selKey = k; sel = null; writing = false; draft = ''; }
+  if (P.phase === 'answer') {
+    return `<div class="q small">${qText(P.q)}</div>
+     ${writing ? `<div class="panel"><label class="lab" for="own" style="margin:0">Your own answer</label><textarea id="own" class="field" maxlength="90" placeholder="Keep it party-friendly"></textarea></div>
+       <div class="bar"><button class="btn alt" data-a="playown">Play this</button><button class="link" data-a="write">Back to my cards</button></div>`
+      : `<div class="hand">${me.hand.map((c, i) => `<button class="pick" data-a="sel" data-v="${i}" aria-pressed="${sel === i}">${esc(cap(c))}</button>`).join('')}
+       ${me.wild ? `<button class="pick own" data-a="write">Write your own (${me.wild} left)</button>` : ''}</div>
+       <div class="bar"><button class="btn alt" data-a="play" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Tap a card to choose it' : 'Play this card'}</button></div>`}`;
+  }
+  return `<div class="q small">${qText(P.q)}</div><h2>${P.judge != null ? 'You’re the judge. Pick the best one.' : 'Which one made you laugh?'}</h2>
+    <div class="list">${P.ans.map((a, i) => `<button class="pick" data-a="sel" data-v="${i}" aria-pressed="${sel === i}" ${me.at === i ? 'disabled' : ''}>${esc(cap(a))}${me.at === i ? '<small>Yours. Nice try.</small>' : ''}</button>`).join('')}</div>
+    <div class="bar"><button class="btn alt" data-a="vote" ${sel == null ? 'disabled' : ''}>${sel == null ? 'Tap your favorite' : 'This one wins my vote'}</button></div>`;
+}
+function restoreDraft() { const e = $('#own'); if (e && e.value !== draft) e.value = draft; }
+function act(msg) {
+  msg.r = role === 'host' ? S.round : pub.round;
+  if (role === 'host') { const me = hostSeat(); dlg.close(); return msg.t === 'play' ? play(me, msg) : vote(me, msg); }
+  outbox = msg; push(); playerRender();
+}
+
+/* ---- guest */
+let pub = null, priv = null, me = null, outbox = null, heard = 0, trouble = '', plinks = 0, code = '';
+function joinScreen(c, msg = '') {
+  role = null; code = c;
+  show(app, `<div class="land phone" style="gap:20px"><h1>Last<br>Laugh</h1><form id="join" style="display:grid;gap:14px;max-width:430px"><p class="lead">You’re joining room <b>${esc(c)}</b>.</p>
+    <label class="lab" for="name" style="margin:0">What should we call you?</label><input id="name" class="field" maxlength="14" autocomplete="given-name" value="${esc(store.get('ll-name') || '')}">
+    <button class="btn">Join the game</button>${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</form></div>`, 'join' + msg);
+}
+async function enter(name) {
+  if (!crypto.subtle) return toast('This page needs a secure https link to run.');
+  me = store.get('ll-p-' + code) || { pid: rid(16) }; me.name = name; store.set('ll-p-' + code, me); store.set('ll-name', name);
+  role = 'player'; pub = priv = null; trouble = ''; heard = Date.now(); outbox = { t: 'join', name }; stayAwake(); playerRender();
+  net?.close();
+  net = await Net.open(code, me.pid, hear, up => { plinks = up; if (up) push(); playerRender(); });
+}
+function push() { net?.send('h', { pid: me.pid, v: pub?.v ?? 0, pv: priv?.pv ?? 0, ...(outbox || { t: 'hi' }) }); }
+function hear(topic, m) {
+  if (role !== 'player') return;
+  heard = Date.now();
+  if (topic === 's') {
+    if (pub && m.v < pub.v) return;
+    pub = m; const d = m.left ? Date.now() + m.left : 0; if (!d || !due || Math.abs(d - due) > 900) due = d;
+  } else if (m.err === 'unknown') { if (!outbox) { outbox = { t: 'join', name: me.name }; push(); } return; }
+  else if (m.err) { trouble = m.err; if (m.err === 'removed') outbox = null; return playerRender(); }
+  else { if (priv && m.pv < priv.pv) return; priv = m; trouble = ''; }
+  if (outbox && pub && priv && (outbox.t === 'join' || outbox.r !== pub.round || (outbox.t === 'play' ? pub.phase !== 'answer' || (priv.r === pub.round && priv.mine != null) : pub.phase !== 'vote' || (priv.r === pub.round && priv.voted != null)))) outbox = null;
+  playerRender();
+}
+setInterval(() => { if (role === 'player' && net) { if (outbox || (priv && pub && priv.r !== pub.round)) push(); playerRender(); } }, 2000);
+setInterval(() => { if (role === 'player' && net && !outbox) push(); }, 9000);
+addEventListener('pagehide', () => { if (role === 'player' && priv) { outbox = null; net?.send('h', { pid: me.pid, t: 'bye' }); } });
+document.addEventListener('visibilitychange', () => { if (role === 'player' && document.visibilityState === 'visible') { heard = Math.max(heard, Date.now() - 12000); setTimeout(push, 300); } });
+
+function playerRender() {
+  if (role !== 'player') return;
+  const centre = (h, more = '', extra = '') => `<div class="centre"><h2>${h}</h2>${more}</div>${extra}`;
+  if (trouble === 'removed') return void show(app, centre('The host took you out of this game.', '<button class="btn" data-a="home">Back to the start</button>'), 'removed');
+  if (trouble === 'full') return void show(app, centre('Every seat is taken.', '<p class="lead">Ask the host to tap “Add a seat”. You’ll get in automatically.</p>'), 'full');
+  if (!pub || !priv) {
+    const slow = Date.now() - heard > 12000;
+    return void show(app, centre(plinks ? 'Finding the host…' : 'Connecting…', slow ? `<p class="lead">Room ${esc(code)} isn’t answering. Check the code, and that the host’s phone is on with the game open.</p><button class="btn soft" data-a="home">Try another code</button>` : ''), 'wait');
+  }
+  const P = pub, my = P.players.find(p => p.s === priv.seat), n = s => esc(P.players.find(p => p.s === s)?.n ?? 'Someone');
+  const lost = !plinks ? 'You’re offline. Reconnecting…' : Date.now() - heard > 16000 ? 'Waiting for the host’s phone. It may be locked.' : '';
+  const head = `<div class="top">${P.round ? `<small class="grow">Round ${P.round} of ${P.rounds}</small>` : '<span class="logo grow">Last Laugh</span>'}<small class="name">${esc(priv.name)}: ${plural(my?.p ?? priv.score, 'point')}</small>${P.phase === 'answer' || P.phase === 'vote' ? '<span data-timer role="timer" style="font-size:20px"></span>' : ''}</div>${lost ? `<p class="note banner" role="status">${lost}</p>` : ''}`;
+  const ready = priv.r === P.round, judge = P.judge === priv.seat, wait = P.players.filter(p => p.on && !p.d && p.s !== P.judge).map(p => ({ name: p.n, color: p.c }));
+  let h, key = P.phase + P.round;
+  if (P.phase === 'lobby') h = centre(`You’re in, ${esc(priv.name)}!`, `<p class="lead">${P.players.length} of ${P.seats} players are here. The host starts the game.</p>${chips(P.players.map(p => ({ name: p.n, color: p.c, done: true, off: !p.on })))}`);
+  else if (P.phase === 'answer') {
+    if (judge) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${centre('You’re the judge this round.', '<p class="lead">Sit back. You’ll pick the winner once everyone’s cards are read out.</p>')}</div>`; key += 'j'; }
+    else if (priv.mine != null && ready) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div><div class="a">${esc(cap(priv.mine))}</div>${wait.length ? `<h2>Played. Still choosing:</h2>${chips(wait)}` : '<h2>Everyone’s in!</h2>'}</div>`; key += 'd'; }
+    else if (!ready || outbox) { h = centre(outbox ? 'Sending your card…' : 'Dealing…'); key += 's'; }
+    else { h = `<div class="stage">${chooser(P, priv)}</div>`; if (writing) key += 'w'; }
+  } else if (P.phase === 'read') {
+    h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${P.cur < 0 ? centre('Here come the answers…') : `<div class="mid"><div class="a flip">${esc(cap(P.ans[P.cur]))}</div></div>`}</div>`;
+  } else if (P.phase === 'vote') {
+    if (P.judge != null && !judge) { h = `<div class="stage"><div class="q small">${qText(P.q)}</div><h2>${n(P.judge)} is picking the winner.</h2><ul class="list">${P.ans.map(a => `<li class="pick" style="cursor:default">${esc(cap(a))}</li>`).join('')}</ul></div>`; key += 'j'; }
+    else if (outbox || (ready && priv.voted != null)) { h = centre('Vote’s in.', wait.length && P.judge == null ? `<p class="lead">Waiting for:</p>${chips(wait)}` : ''); key += 'd'; }
+    else h = `<div class="stage">${chooser(P, priv)}</div>`;
+  } else if (P.phase === 'result') {
+    const won = P.win.some(w => w.s === priv.seat);
+    h = `<div class="stage"><div class="q small">${qText(P.q)}</div>${P.win.map(w => `<div class="a won">${esc(cap(P.ans[w.i]))}</div>`).join('')}<h2>${won && P.win.length === 1 ? 'You won the round!' : winLine(P.win, P.mode)}</h2>${board(P.players, priv.seat)}</div>`;
+  } else h = `<div class="stage">${finale(P.players)}${board(P.players, priv.seat)}</div>`;
+  const was = app._k; show(app, head + h, key); restoreDraft();
+  if (was !== key && ((P.phase === 'result' && P.win.some(w => w.s === priv.seat)) || P.phase === 'end')) confetti();
+}
+
+/* ---- taps */
+let sure = '';
+function twice(id, btn, text, go) { if (sure === id) { sure = ''; return go(); } sure = id; btn.textContent = text; setTimeout(() => { if (sure === id) { sure = ''; app._h = dlg._h = ''; hostRender(); } }, 3000); }
+const redraw = () => (role === 'host' ? mineSheet() : playerRender());
+const ACTS = {
+  home() { if (role === 'player') { net?.close(); net = null; } role = null; history.replaceState(null, '', location.pathname + location.search); landing(); },
+  setup: setupScreen,
+  resume() { S = store.get('ll-host'); if (!S) return landing(); S.players.forEach(p => { p.told = ''; }); reading = false; openRoom(); say('Welcome back.'); },
+  seats(v) { setup.seats = Math.min(20, Math.max(3, setup.seats + +v)); $('#seats').textContent = setup.seats; store.set('ll-setup', setup); },
+  testvoice() { readSetup(); S = null; say('New year, new me, same old goose with a grudge.'); },
+  soundcheck() { say('Welcome to Last Laugh. If you can hear me at the back, we are ready to play.'); if (!S.cfg.voice) toast('Voice is off for this game'); else toast('Can’t hear it? Turn silent mode off and volume up.'); },
+  lobbyseats(v) { S.cfg.seats = Math.min(20, Math.max(3, S.players.length, S.cfg.seats + +v)); knock = null; changed(); },
+  addseat() { if (S.cfg.seats >= 20) return toast('20 is the most this game can hold.'); S.cfg.seats++; knock = null; changed(); },
+  async share() { const url = joinUrl(); try { if (navigator.share) return await navigator.share({ title: 'Last Laugh', text: `Join my game. Room ${S.code}`, url }); } catch (e) { if (e.name === 'AbortError') return; } try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { toast(url); } },
+  start() { if (S.phase === 'lobby' && S.players.length > 2) { stayAwake(); nextRound(); } },
+  menu: menuSheet, close() { dlg.close(); }, mine: mineSheet,
+  voice() { S.cfg.voice = !S.cfg.voice; if (!S.cfg.voice) stopReading(); changed(); },
+  reask() { say(spoken(S.q)); },
+  hurry() { if (S.phase === 'answer' && Object.keys(S.subs).length > 1) toRead(); },
+  skipq() { if (S.phase === 'answer') { for (const [s, x] of Object.entries(S.subs)) { const p = seatOf(+s); if (p && S.used.at(-1) !== undefined && S.used.includes(x.t)) { S.used.splice(S.used.indexOf(x.t), 1); p.hand.push(x.t); } else if (p) p.wild++; } nextRound(true); } },
+  pause() { stopReading(); changed(); }, unpause() { readFrom(Math.max(0, S.cur)); }, rewind() { readFrom(Math.max(0, S.cur)); },
+  next() { if (S.phase !== 'read') return; stopReading(); S.cur + 1 >= S.order.length ? toVote() : readFrom(S.cur + 1 || 0); },
+  closevote() { if (S.phase === 'vote') toResult(); }, allvote() { S.judge = null; if (S.cfg.timer) S.deadline = Date.now() + 60000; changed(); },
+  nextround() { if (S.phase === 'result') nextRound(); },
+  finish(v, b) { const go = () => { dlg.close(); toEnd(); }; dlg.open ? twice('end', b, 'Tap again to end it', go) : go(); },
+  again() { again(); },
+  quit(v, b) { twice('quit', b, 'Tap again to close', () => { stopReading(); net?.close(); net = null; S = null; store.set('ll-host', null); landing(); }); },
+  remove(v, b) { twice('rm' + v, b, 'Tap again to remove', () => removePlayer(+v)); },
+  sel(v) { sel = sel === +v ? null : +v; redraw(); }, write() { writing = !writing; redraw(); if (writing) $('#own')?.focus(); },
+  play() { const P = role === 'host' ? hostSeat() : priv; if (sel != null) act({ t: 'play', card: P.hand[sel] }); },
+  playown() { const t = draft.trim(); if (!t) return toast('Write something first'); act({ t: 'play', own: t }); },
+  vote() { if (sel != null) act({ t: 'vote', i: sel }); },
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled) ACTS[b.dataset.a]?.(b.dataset.v, b); });
+document.addEventListener('input', e => { if (e.target.id === 'own') draft = e.target.value; else if (e.target.closest('#setup')) readSetup(); });
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  if (f.id === 'codeform') { const c = $('#code').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 5) return toast('Room codes have 5 letters or numbers'); location.hash = c; }
+  if (f.id === 'join') { const n = $('#name').value.trim(); if (!n) return toast('Type your name first'), $('#name').focus(); enter(n); }
+  if (f.id === 'setup') { readSetup(); if (setup.hostPlays && !setup.hostName) { toast('Type your name, or turn off “I’m playing too”'); return $('#hostName').focus(); } newGame({ ...setup }); store.set('ll-host', S); openRoom(); }
+});
+function route() {
+  if (role === 'host') return;
+  const c = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+  if (!/^[A-Z0-9]{5}$/.test(c)) return landing();
+  if (role === 'player' && c === code) return;
+  net?.close(); net = null; code = c; const saved = store.get('ll-p-' + c);
+  joinScreen(c); if (saved?.name) enter(saved.name);
+}
+addEventListener('hashchange', route); route();
+</script>
+</body></html>
