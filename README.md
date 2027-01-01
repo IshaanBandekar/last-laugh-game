@@ -1,6 +1,6 @@
 # Last Laugh
 
-A dry, dark, never vulgar fill-in-the-blank card game for 3 to 20 people, played from your phones.
+An unofficial way to play Cards Against Humanity from your phones, for 3 to 20 people. Not made or endorsed by Cards Against Humanity.
 
 **Play:** https://ishaanbandekar.github.io/last-laugh-game/
 
@@ -19,14 +19,26 @@ The host's phone runs the game, so keep it on, plugged in and with the page open
 - **Trade a point** for ten new cards.
 - **Everyone votes** instead of having a Card Czar.
 - **Blank cards** let you write your own answer.
-- **The last round** is a Pick 3. Set it from the menu.
+- **The last round** is a haiku. Set it from the menu.
+
+## The decks
+
+- **Clean mix** (default): the Family Edition plus the main game without the sex and swearing.
+- **Family Edition** on its own.
+- **Uncensored:** the main game. Adults only.
 
 ## Changing the cards
 
-All the cards are near the top of the script in `index.html`, one per line. `Q_DARK`, `Q_DARK2` (Pick 2) and `A_DARK` are the dark deck; `Q_SILLY` and `A_SILLY` are the kid-safe one. You can also add your own from the setup screen without touching the code. All cards are original.
+All the cards are near the top of the script in `index.html`, one per line: `Q_MAIN` and `A_MAIN` for the main game, `Q_FAMILY` and `A_FAMILY` for the Family Edition. In the main lists, a line starting with `*` is only in the uncensored deck and one starting with `^` is only in the clean mix. You can also add your own from the setup screen without touching the code.
 
 ## How it works
 
 The whole game is one static page with no server. Phones exchange encrypted messages through free public MQTT relays. Those relays come with no uptime promise, so the game uses four at once and needs only one.
 
 QR codes are drawn with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT).
+
+## Credit and license
+
+The cards are by [Cards Against Humanity](https://www.cardsagainsthumanity.com), taken from their free print-at-home PDFs of the main game (versions 2.2 and 2.4) and the Family Edition. Changes: duplicates merged, line breaks removed, and some cards left out.
+
+The main-game PDFs are licensed under [Creative Commons BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/), so this game is shared under the same license: give credit, never sell it, and share changes on the same terms. The Family Edition PDF carries no license text of its own.

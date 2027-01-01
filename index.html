@@ -56,6 +56,8 @@ button.c[aria-pressed=true]{outline:4px solid var(--w);outline-offset:4px;transf
 .fan .c:nth-child(1){left:2px;top:14px;background:var(--k);color:var(--w);box-shadow:0 0 0 1.5px #5a5a5a;transform:rotate(-5deg)}
 .fan .c:nth-child(2){left:31%;top:4px;transform:rotate(2deg);box-shadow:0 0 0 1px #0003,-6px 4px 20px #000a}.fan .c:nth-child(3){left:59%;top:17px;transform:rotate(8deg);box-shadow:0 0 0 1px #0003,-6px 4px 20px #000a}
 .fan .c:nth-child(-n+2)>span:first-child{width:92px}
+.credit{font-size:13px;color:var(--m);max-width:33em}.credit a{color:inherit}
+.big .c.long{font-size:19px;line-height:1.14}.big.n2 .c.long{font-size:15px}.big.n3 .c.long{font-size:17px}
 /* forms */
 .setup{display:grid;gap:28px;max-width:620px;width:100%;margin:auto}
 fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:800;font-size:19px;letter-spacing:-.02em;padding:0;margin-bottom:9px;display:block}
@@ -103,748 +105,1471 @@ dialog .inner{display:grid;gap:18px;align-content:start;min-height:100%}
 <noscript>Last Laugh needs JavaScript to run.</noscript>
 <script>
 /* ------------------------------------------------------------------ CARDS
-   Edit freely, one card per line. "____" (four underscores) is a blank; a
-   question with two blanks is a Pick 2. Answers start in lower case unless
-   they are names, so they read well inside a sentence. The game adds the
-   capital letter and the full stop. */
-const FINAL = 'And so, in conclusion: ____. ____. ____.';
+   The cards are by Cards Against Humanity (cardsagainsthumanity.com), from the
+   free print-at-home PDFs of the main game (2.2 and 2.4) and the Family Edition.
+   Used under Creative Commons BY-NC-SA 2.0: credit them, never sell this, and
+   share it on the same terms. https://creativecommons.org/licenses/by-nc-sa/2.0/
+   (The main-game PDFs state that license. The Family Edition PDF has no license text.)
+   Changes: duplicates merged, line breaks removed, some cards left out.
+   This is an unofficial fan game, not made or endorsed by Cards Against Humanity.
 
-const Q_DARK = `
-My New Year's resolution lasted eleven minutes, thanks to ____.
-At midnight, instead of a kiss, I got ____.
-On the second day of January, I was fired for ____.
-2026 took everything from me except ____.
-Happy New Year from all of us at the emergency room! Please stop coming in because of ____.
-The ball dropped. Then the mood dropped. Then somebody mentioned ____.
-In 2027, we as a society will finally have to talk about ____.
-What am I pretending is still on track for next year?
-This year's family newsletter skips right over ____.
-It's not a party until somebody's aunt starts in on ____.
-New Year's Eve: a ninety-dollar cover charge, two drink tickets, and ____.
-What will the archaeologists find in this apartment?
-Nobody is born evil. It takes years of ____.
-The funeral was tasteful until the slideshow got to ____.
-HR would like to remind everyone that ____ is not a personality.
-My parents stayed together for ____.
-The good news is, it's not contagious. The bad news is, it's ____.
-What did the jury find most upsetting?
-Economists agree the middle class was destroyed by ____.
-The cult was actually pretty great until they introduced ____.
-With his last breath, Grandpa pulled me close and whispered, "____."
-Your call is important to us. Please stay on the line for ____.
-What finally broke the substitute teacher?
-My wedding vows were mostly about ____.
-I'm not like other moms. I let my kids have ____.
-In lieu of flowers, the family has requested ____.
-The company can't offer raises this year, but please enjoy ____.
-What's the leading cause of divorce among magicians?
-This meeting could have been ____.
-Local hero saves orphanage using only ____.
-On the eighth day, God looked upon ____ and said, "My bad."
-The dog didn't go to live on a farm. The dog left because of ____.
-What keeps my landlord warm at night?
-My five-year plan is just ____, underlined twice.
-Evolution gave the eagle wings, the cheetah speed, and me ____.
-What did the FBI agent assigned to my laptop have to see a counselor about?
-As the ship went down, the band played one last song about ____.
-My ex got the house. I got ____.
-Side effects may include drowsiness, dry mouth, and ____.
-The kids' menu now comes with crayons and ____.
-What do billionaires have that we don't?
-The escape room was just an unlocked office with ____.
-The doctor took off his glasses, sighed, and said, "I'm afraid it's ____."
-Welcome to adulthood. Here's your back pain and ____.
-The suspect is five foot nine, armed, and obsessed with ____.
-What's the real reason Santa skipped my house?
-The wellness retreat cost four hundred dollars a night and consisted entirely of ____.
-The hostage negotiator made one rookie mistake: he brought up ____.
-What is LinkedIn mostly about now?
-The support group for survivors of ____ meets Tuesdays in the church basement.
-My toxic trait is ____.
-What was cut from the children's version of the story?
-Nothing brings a small town together like ____.
-What got me uninvited from Thanksgiving?
-Folks, this is your captain speaking. We've lost both engines due to ____.
-We regret to inform you that your application was rejected because of ____.
-What did the mortician laugh about all through lunch?
-I would sell my own family for ____.
-One in three adults is currently hiding ____.
-The lost eleventh commandment tried to warn us about ____.
-The neighborhood watch has stopped watching for crime and started watching ____.
-What does the nursing home not put in the brochure?
-Sir, this is a Wendy's. You can't just walk in here with ____.
-The prison book club broke up over ____.
-What's the last thing I'll see before I die?
-My kid's first word was "mama." His second was ____.
+   One card per line. "____" is a blank; two blanks make a Pick 2. In the two
+   MAIN lists, a line starting with * is only in the uncensored deck, and one
+   starting with ^ is only in the clean mix. The game adds capitals and full stops. */
+const FINAL = 'Make a haiku.';
+
+const Q_MAIN = `
+Hey Reddit! I'm ____. Ask me anything.
+Introducing X-treme Baseball! It's like baseball, but with ____!
+What is Batman's guilty pleasure?
+TSA guidelines now prohibit ____ on airplanes.
+Next from J.K. Rowling: Harry Potter and the Chamber of ____.
+That's right, I killed ____. How, you ask? ____.
+I'm sorry, Professor, but I couldn't complete my homework because of ____.
+And the Academy Award for ____ goes to ____.
+Dude, do not go in that bathroom. There's ____ in there.
+*How did I lose my virginity?
+^It's a pity that kids these days are all getting involved with ____.
+Step 1: ____. Step 2: ____. Step 3: Profit.
+____. Betcha can't have just one!
+*Kids, I don't need drugs to get high. I'm high on ____.
+For my next trick, I will pull ____ out of ____.
+^In the new Disney Channel Original Movie, Hannah Montana struggles with ____ for the first time.
+What's my secret power?
+I'm going on a cleanse this week. Nothing but kale juice and ____.
+____ + ____ = ____.
+When Pharaoh remained unmoved, Moses called down a Plague of ____.
+Just once, I'd like to hear you say "Thanks, Mom. Thanks for ____."
+^Daddy, why is mommy crying?
+*When I was tripping on acid, ____ turned into ____.
+50% of all marriages end in ____.
+My fellow Americans: Before this decade is out, we will have ____ on the moon!
+This season at Steppenwolf, Samuel Beckett's classic existential play: Waiting for ____.
+^Instead of coal, Santa now gives the bad children ____.
+*Life for American Indians was forever changed when the White Man introduced them to ____.
+^What's Teach For America using to inspire inner city students to succeed?
+Maybe she's born with it. Maybe it's ____.
+My name is Peter Parker. I was bitten by a radioactive spider, and now I'm ____.
+*White people like ____.
+____ is a slippery slope that leads to ____.
+Why do I hurt all over?
+A romantic, candlelit dinner would be incomplete without ____.
+Just saw this upsetting video! Please retweet!! #stop ____
+*Fun tip! When your man asks you to go down on him, try surprising him with ____ instead.
+^The class field trip was completely ruined by ____.
+What's a girl's best friend?
+Dear Abby, I'm having some trouble with ____ and would like your advice.
+In Jordan Peele's new thriller, a young family discovers that ____ had really been ____ all along.
+When I am President, I will create the Department of ____.
+What are my parents hiding from me?
+What never fails to liven up the party?
+IF you like ____, YOU MIGHT BE A REDNECK.
+What made my first kiss so awkward?
+Hey guys, welcome to Chili's! Would you like to start the night off right with ____?
+I got 99 problems but ____ ain't one.
+____. It's a trap!
+Hulu's new reality show features twelve hot singles living with ____.
+What would grandma find disturbing, yet oddly charming?
+____. That was so metal.
+I never truly understood ____ until I encountered ____.
+*During sex, I like to think about ____.
+What ended my last relationship?
+What's that sound?
+Uh, hey guys, I know this was my idea, but I'm having serious doubts about ____.
+Why am I sticky?
+I'm no doctor, but I'm pretty sure what you're suffering from is called "____."
+What's there a ton of in heaven?
+After four platinum albums and three Grammys, it's time to get back to my roots, to what inspired me to make music in the first place: ____.
+*What will always get you laid?
+They said we were crazy. They said we couldn't put ____ inside of ____. They were wrong.
+Lifetime presents "____: the Story of ____."
+____: kid-tested, mother-approved.
+Why can't I sleep at night?
+What's that smell?
+Why is Brett so sweaty?
+This is the way the world ends. This is the way the world ends. Not with a bang but with ____.
+Coming to Broadway this season, ____: The Musical.
+Here is the church. Here is the steeple. Open the doors, and there is ____.
+But before I kill you, Mr. Bond, I must show you ____.
+*A recent laboratory study shows that undergraduates have 50% less sex after being exposed to ____.
+Introducing the amazing superhero/sidekick duo! It's ____ and ____!
+Next on ESPN2: The World Series of ____.
+When I am a billionaire, I shall erect a 50-foot statue to commemorate ____.
+Military historians remember Alexander the Great for his brilliant use of ____ against the Persians.
+War! What is it good for?
+What gives me uncontrollable gas?
+The new Chevy Tahoe. With the power and space to take ____ everywhere you go.
+Well if you'll excuse me, gentlemen, I have a date with ____.
+Alternative medicine is now embracing the curative powers of ____.
+^As the mom of five rambunctious boys, I'm no stranger to ____.
+____. High five, bro.
+^Today on Maury: "Help! My son is ____!"
+I get by with a little help from ____.
+★☆☆☆☆ Do NOT go here! Found ____ in my fettuccine alfredo!
+I drink to forget ____.
+I'm LeBron James, and when I'm not slamming dunks, I love ____.
+What makes life worth living?
+Arby's: We Have ____.
+^Mr. and Mrs. Diaz, we called you in because we're concerned about Cynthia. Are you aware that your daughter is ____?
+If you can't be with the one you love, love ____.
+Brought to you by Bud Light, the Official Beer of ____.
+Click Here for ____!!!
+Check me out, yo! I call this dance move "____."
+Old MacDonald had ____. E-I-E-I-O.
+Men's Wearhouse: You're gonna like ____. I guarantee it.
+I learned the hard way that you can't cheer up a grieving friend with ____.
+The theme for next year's Eurovision Song Contest is "We are ____."
+Finally! A service that delivers ____ right to your door.
+My mom freaked out when she looked at my browser history and found ____.com/____.
+____. Awesome in theory, kind of a mess in practice.
+A successful job interview begins with a firm handshake and ends with ____.
+The healing process began when I joined a support group for victims of ____.
+When you get right down to it, ____ is just ____.
+My plan for world domination begins with ____.
+Having problems with ____? Try ____!
+I'm not like the rest of you. I'm too rich and busy for ____.
+The blind date was going horribly until we discovered our shared interest in ____.
+*When all else fails, I can always masturbate to ____.
+I spent my whole life working toward ____, only to have it ruined by ____.
+In the seventh circle of Hell, sinners must endure ____ for all eternity.
+With enough time and pressure, ____ will turn into ____.
+This is your captain speaking. Fasten your seatbelts and prepare for ____.
+What left this stain on my couch?
+____ would be woefully incomplete without ____.
+Lovin' you is easy 'cause you're ____.
+Charades was ruined for me when my mom had to act out ____.
+The Five Stages of Grief: denial, anger, bargaining, ____, acceptance.
+During his midlife crisis, my dad got really into ____.
+^And what did you bring for show and tell?
+The secret to a lasting marriage is communication, communication, and ____.
+What has been making life difficult at the nudist colony?
+In his new self-produced album, Kanye West raps over the sounds of ____.
+Your persistence is admirable, my dear Prince. But you cannot win my heart with ____ alone.
+^When I pooped, what came out of my butt?
+Future historians will agree that ____ marked the beginning of America's decline.
+*What brought the orgy to a grinding halt?
+Money can't buy me love, but it can buy me ____.
+Science will never explain ____.
+Only two things in life are certain: death and ____.
+Turns out that ____-man was neither the hero we needed nor wanted.
+Dear Sir or Madam, We regret to inform you that the Office of ____ has denied your request for ____.
+*In Rome, there are whisperings that the Vatican has a secret room devoted to ____.
+A remarkable new study shows that chimps have evolved their own primitive version of ____.
+Doctor, you've gone too far! The human body wasn't meant to withstand that amount of ____!
+In a world ravaged by ____, our only solace is ____.
+Tonight's top story: What you don't know about ____ could kill you.
+After months of practice with ____, I think I'm finally ready for ____.
 `.trim().split('\n');
 
-const Q_DARK2 = `
-Money can't buy love, but I did trade ____ for ____.
-My therapist drew a line from ____ straight to ____.
-First came ____. Then came ____. Then came the lawsuit.
-I went in for ____ and came out with ____.
-The will was clear: my brother gets the house, and I get ____ and ____.
-If you can't handle me at ____, you don't deserve me at ____.
-Roses are red, violets are blue, ____ ruined my life, and ____ did too.
-It's called balance: ____ in the morning, ____ at night.
-Scientists crossed ____ with ____, and now nobody can sleep.
-The first rule of parenting is ____. The second rule is ____.
-2026 began with ____ and ended with ____.
-One man's ____ is another man's ____.
-The marriage survived ____, but it could not survive ____.
-Tonight at eleven: is ____ hiding in your home? Plus, ____.
-The pharaoh was buried with his two greatest treasures: ____ and ____.
-I ordered ____. What arrived was ____.
-My father had two moods: ____ and ____.
-The hospital mixed up the charts, so a man who needed ____ got ____.
-In the divorce, she kept ____ and he kept ____.
-Every family has a secret. Ours starts with ____ and ends with ____.
+const A_MAIN = `
+silence
+the illusion of choice in a late-stage capitalist society
+many bats
+*hot Asian men
+shame
+website
+*assaulting a police officer
+magnets
+a sorry excuse for a father
+seeing what happens when you lock people in a room with hungry seagulls
+*a crucifixion
+a narc
+boneless buffalo wings
+a live studio audience
+complaining
+*authentic Mexican cuisine
+*doing crimes
+*COVID-19
+crippling debt
+daddy issues
+working in an Amazon warehouse
+a fart so powerful that it wakes the giants from their thousand-year slumber
+*former President George W. Bush
+*full frontal nudity
+covering myself with Parmesan cheese and chili flakes because I am pizza
+laying an egg
+pretending to care
+having big dreams but no realistic way to achieve them
+*seeing Grandma naked
+boogers
+*the Confederate flag
+the miracle of childbirth
+a positive attitude!
+*having a stroke
+*white privilege
+emerging from the sea and rampaging through Tokyo
+the Hamburglar
+*the tampon from my vagina
+*the Blood of Christ
+*soft, kissy missionary sex
+BATMAN!
+agriculture
+barely making $25,000 a year
+natural selection
+boomers
+*dropping a hot doodie out of my turd hole
+*my abusive boyfriend who really isn't so bad once you get to know him
+*prescription pain killers
+swooping
+*mansplaining
+*a homoerotic volleyball montage
+*Alexandria Ocasio-Cortez
+putting things where they go
+holding a pepper grinder for some reason
+giving birth in prison
+an old guy who's almost dead
+Kanye West
+hot cheese
+*getting serial killed
+*seven dead and three in critical condition
+*smegma
+*alcoholism
+a middle-aged man on roller skates
+*nobody giving a shit about anything anymore
+*grabbing my man by his love handles and fucking his big ass
+*stuffing my peehole with Tic Tacs
+self-loathing
+*sitting on my face and telling me I'm garbage
+*half-assed foreplay
+*the Holy Bible
+*German dungeon porn
+being on fire
+using comedy as a coping mechanism
+Gandhi
+your weird brother
+*birth control
+*Nasty shit, like real sick stuff
+*an erection that lasts longer than four hours
+the past
+*my genitals
+*an endless stream of diarrhea
+science
+*not reciprocating oral sex
+flightless birds
+a good sniff
+*50,000 volts straight to the nipples
+da clurb
+dead birds everywhere
+the arrival of the pizza
+*permanent Orgasm-Face Disorder
+the cool, refreshing taste of Pepsi
+*irritable bowel syndrome
+Oprah
+wondering if it's possible to get some of that salsa to go
+bananas
+cringe
+*me jubbly bubblies
+switching to Geico
+peeing a little bit
+*wet dreams
+*the Jews
+*powerful thighs
+*these hoes
+*the only gay person in a hundred miles
+*having sex for the first time
+*Donald J. Trump
+*kissing grandma on the forehead and turning off her life support
+a certain je ne sais quoi
+*an AR-15 assault rifle
+*my good bra
+*punching a congressman in the face
+saying everything is okay when everything is clearly not okay
+being rich
+*floating down the Hudson River with the other garbage
+*Republicans
+*sniffing and kissing my feet
+*a much younger woman
+*poverty
+*Kamala Harris
+a loser like you
+a mistake
+*squirting
+wizard music
+the Kool-Aid Man
+*explaining the difference between sex and gender
+free samples
+*hurting those closest to me
+*feeding strawberries to my manslut
+*the Three-Fifths Compromise
+*lactation
+laughing over champagne flutes while the poor freeze to death outside
+shutting up so I can watch the game
+*eating a hard boiled egg out of my husband's asshole
+*doing white people shit with a bunch of white people
+*one titty hanging out
+*fucking all my dad's friends
+*drinking gasoline to see what it tastes like
+inappropriate yodeling
+ghosts
+*50 mg of Zoloft daily
+*braiding three penises into a Twizzler
+vigorous jazz hands
+*getting fingered
+my Uber driver, Pavel
+GoGurt
+*police brutality
+*an abortion
+clean drinking water
+fading away into nothingness
+Darth Vader
+*a sad handjob
+exactly what you'd expect
+*critical race theory
+*Adderall
+your mom
+*sideboob
+*an octopus giving seven handjobs and smoking a cigarette
+*my neck, my back, my pussy, and my crack
+J.D. Power and his associates
+*mouth herpes
+sperm whales
+*women of color
+men discussing their feelings in an emotionally healthy way
+*Pac-Man uncontrollably guzzling cum
+*casually suggesting a threesome
+*running out of semen
+*God
+*pissing in my thirsty mouth
+emotions
+licking things to claim them as your own
+jobs
+*the placenta
+*lips that could suck the chrome off a doorknob
+the Bachelorette season finale
+*throwing grapes at a man until he loses touch with reality
+*establishing dominance
+*finger painting
+old-people smell
+getting crushed by a vending machine
+my inner demons
+a Super Soaker full of cat pee
+*Aunt Jemima's racist pancake sauce
+cuddling
+*however much weed $20 can buy
+*battlefield amputations
+Spaghetti? Again?
+*Ronald Reagan
+a disappointing birthday party
+nachos for the table
+becoming a blueberry
+a tiny horse
+crab
+the Wendy's Spicy Chicken Sandwich
+*brown people
+yeast
+rectangles
+*being fucking pathetic
+*poor people
+*only dating Asian women
+Karen
+*how amazing it is to be on mushrooms
+judging everyone
+*an all-white jury
+*some god damn peace and quiet
+*AIDS
+*pictures of boobs
+strong female characters
+*getting decapitated by a helicopter
+*hospice care
+*getting really high
+*the opioid epidemic
+*penis envy
+*gay conversion therapy
+*burgers and pussy
+*smelling of cum
+*the KKK
+*a pangender octopus who roams the cosmos in search of love
+*meth
+*cyanide
+a Bop It
+a whole thing of butter
+*still being a virgin
+solving problems with violence
+*getting cummed on
+*pixelated bukkake
+a lifetime of sadness
+a non-disclosure agreement
+*dick pics
+*racism
+*menstrual rage
+sunshine and rainbows
+*Joe Biden
+*three ounces of clean urine
+*my gay best friend
+*a gossamer stream of jizz that catches the light as it arcs through the morning air
+*executing a hostage every hour
+*the rhythms of Africa
+breaking out into song and dance
+*leprosy
+*gloryholes
+*nipple blades
+^the heart of a child
+puppies!
+fellowship in Christ
+*my wife having sex with your wife
+*waking up half-naked in a Denny's parking lot
+*an older woman who knows her way around the penis
+*getting drugs off the street and into my body
+active listening
+*ethnic cleansing
+*itchy pussy
+*blowing my boyfriend so hard he shits
+*a fuck-ton of almonds
+*a cis man playing a trans woman
+waiting till marriage
+NFTs
+pretending to be a dentist
+the Devil himself
+salvation
+*erectile dysfunction
+*my collection of Japanese sex toys
+*the Pope
+*white people
+*tentacle porn
+*my bright pink fuckhole
+*how far I can get my own penis up my butt
+*having anuses for eyes
+*two Xanax and a bottle of wine
+my pet scorpion, Tina
+Danny DeVito
+the magic of live theatre
+*throwing a virgin into a volcano
+Dwayne "The Rock" Johnson
+accepting the way things are
+NBA superstar LeBron James
+listening to her problems without trying to solve them
+*therapy
+*being fat and stupid
+pooping back and forth. Forever
+*tearing that ass up like wrapping paper on Christmas morning
+*more elephant cock than I bargained for
+a salty surprise
+the South
+the violation of our most basic human rights
+*Saudi oil money
+*consensual sex
+*telling a shitty story that goes nowhere
+a good, strong gorilla
+*seeing my father cry
+*necrophilia
+being a woman
+*getting into a pretty bad car accident
+Bill Nye the Science Guy
+*Black people
+*prostate stimulation
+Lunchables
+*bitches
+^some punk kid who stole my turkey sandwich
+^heartwarming orphans
+Spirit Airlines
+a bowl of mayonnaise and human teeth
+fiery poops
+saying "I love you."
+*inserting a Mason jar into my anus
+the true meaning of Christmas
+whatever's in the fridge
+owning and operating a Chili's franchise
+*estrogen
+^girls
+the Russians
+*a bleached asshole
+*fucking the weatherman on live television
+*PTSD
+dark and mysterious forces beyond our control
+*Smallpox blankets
+*masturbating
+*hobos
+*queefing
+*my fuckslave, Reginald
+Cardi B
+*Viagra
+soup that is too hot
+^the ugliest boy in town
+*explaining how vaginas work
+Academy Award winner Meryl Streep
+*drinking alone
+*dick fingers
+*multiple stab wounds
+*the death penalty
+a supportive touch on the lower back
+*anal beads
+*slaughtering innocent civilians
+*pulling out
+being able to talk to elephants
+*horse meat
+a really cool hat
+*Stalin
+*a stray pube
+*worshipping that pussy
+completely unwarranted confidence
+*doin' it in the butt
+my ex-wife
+*tiny tits that say "Yippee!" when you touch them
+*touching a pug right on his penis
+a windmill full of corpses
+the whole enchilada
+*Vladimir Putin
+*the Patriarchy
+the glass ceiling
+*vomiting seafood and bleeding anally
+the American Dream
+not wearing pants
+*my balls on your face
+pooping in a laptop and closing it
+*some bitch who loves pineapple
+*foreskin
+*Italians
+*a fetus
+*firing a rifle into the air while balls deep in a squealing hog
+natural gas
+*over 10,000 Guatemalan migrants
+*toxic masculinity
+my relationship status
+*an unwanted pregnancy
+Marvel
+my boss
+bees?
+*Harry Potter erotica
+*giving birth to the Antichrist
+*three dicks at the same time
+*Nazis
+*8 oz. of Mexican black-tar heroin
+*what that mouth do
+*dead parents
+object permanence
+opposable thumbs
+*racially-biased SAT questions
+the Great Depression
+chainsaws for hands
+Nicolas Cage
+like, whatever
+explosions
+^not vaccinating my children because I am stupid
+*our dildo
+*huffing spray paint
+*a man on the brink of orgasm
+*using a condom
+*invading Poland
+*my vagina
+*assless chaps
+*murder
+*sipping kombucha like a smug piece of shit
+Her Majesty, Queen Elizabeth II
+*Black Jesus
+memes
+*sex with animals
+*being marginalized
+goblins
+hope
+*liberals
+*a micropenis
+*committing treason
+*a ball of earwax, semen, and toenail clippings
+a horde of Vikings
+hot people
+seething with quiet resentment
+*an Oedipus complex
+geese
+*extremely tight pants
+*Fox News
+Bryan Cranston, of all people
+*vehicular manslaughter
+*women's suffrage
+some guy
+Judge Judy
+climbing a telephone pole and becoming one with the T-Mobile network
+*this month's mass shooting
+*Barack Obama
+*illegal immigrants
+*the female orgasm
+*heteronormativity
+*crumbs all over the god damn carpet
+corporate America
+the wifi password
+*a time-traveling Chinese general from the Shang Dynasty
+*a bird that shits human turds
+a mopey zoo lion
+*pro-life protesters
+poor life choices
+*my sex life
+*Auschwitz
+*cocaine for lunch
+*all the dudes I've fucked
+*the clitoris
+the Big Bang
+land mines
+*the entire Mormon Tabernacle Choir
+a micropig wearing a tiny raincoat and booties
+*penis breath
+a gambling problem
+*man meat
+me time
+*the Underground Railroad
+*kayaking with my sluts
+*boppin' my flopper
+*lumberjack fantasies
+goat
+*women in yogurt commercials
+*literally begging to die
+*being a motherfucking sorcerer
+*my Black ass
+genuine human connection
+*announcing that I am about to cum
+*balls
+Grandma
+friction
+*applying topical ointment to my grandfather's infected penis
+farting and walking away
+one trillion dollars
+*dying
+*drinking out of the toilet and eating garbage
+*the gays
+the screams... the terrible screams
+*men
+*the bombing of Nagasaki
+*fake tits
+*the Amish
+*calling the cops on an innocent Black man
+my ugly face and bad personality
+*a bitch slap
+*a brain tumor
+^giggling like an anime girl
+*swamp ass
+the milkman
+*going an entire day without masturbating
+destroying the evidence
+spending lots of money
+*fisting
+Mom
+flesh-eating bacteria
+*72 virgins
+grave robbing
+my machete
+*converting to Islam
+some kind of bird man
+*having a penis
+*being awesome at sex
+a PowerPoint presentation
+letting everyone down
+*German Chancellor Angela Merkel
+an evil man in evil clothes
+*a big black dick
+*a slightly shittier parallel universe
+*flying sex snakes
+a saxophone solo
+Robert Downey Jr.
+*cock
+*some really fucked-up shit
+my first kill
+*sexy pillow fights
+fear itself
+*a snapping turtle biting the tip of your penis
+*the Black Death
+not contributing to society in any meaningful way
+*masturbating in a robe like a rich person
+*whining like a little bitch
+basic human decency
+going night-night
+repression
+a cop who is also a dog
+*my little boner
+the hiccups
+*heroin
+*reverse cowgirl
+a sweet spaceship
+passive-aggressive Post-it notes
+*eating an albino
+*Kim Jong-un
+*white power
+*making the penises kiss
+being a hideous beast that no one could love
+*how wet my pussy is
+nunchuck moves
+Michael Jackson
+Miley Cyrus
+the entire internet
+*the prostate
+the Force
+*extremely tight jeans
+*bullshit
+*running naked through a mall, pissing and shitting everywhere
+*sniffing glue
+*the Dalai Lama
+*scrotum tickling
+*having sex on top of a pizza
+a low standard of living
+the human body
+Grandpa's ashes
+*terrorists
+*chunks of dead backpacker
+denying climate change
+being a witch
+sweet, sweet vengeance
+*an ass disaster
+a thermonuclear detonation
+*Jesus
+*literally eating shit
+rising from the grave
+a monkey smoking a cigar
+bearing many strong sons to work the potato fields
+actually getting shot, for real
+wet butt
+*edible underwear
+RoboCop
+making a friend
+*elderly Japanese men
+*slapping a racist old lady
+a shark!
+*shutting the fuck up
+ominous background music
+David Bowie flying in on a tiger made of lightning
+*graphic violence, adult language, and some sexual content
+*the Gulags
+unfathomable stupidity
+spectacular abs
+the World of Warcraft
+*the crazy, ball-slapping sex your parents are having right now
+my soul
+One Ring to rule them all
+rich people
+*a sad fat dragon with no friends
+doing the right thing
+*Slavs
+the prunes I've been saving for you in my armpits
+*women voting
+a time travel paradox
+*a vagina that leads to another dimension
+*Loki, the trickster god
+mooing
+poopy diapers
+the land of chocolate
+our first chimpanzee Prime Minister
+all of this blood
+the pirate's life
+spontaneous human combustion
+*fragile masculinity
+*hot brown piss
+*vomiting mid-blowjob
+*Dad's funny balls
+*ripping open a man's chest and pulling out his still-beating heart
+*not having sex
+Lady Gaga
+Arnold Schwarzenegger
+some douche with an acoustic guitar
+brutal austerity
+*shitting out a screaming face
+an unstoppable wave of fire ants
+*stinking like shit
+being a busy adult with many important things to do
+*daddy's belt
+*another shot of morphine
+wearing an octopus for a hat
+having shotguns for legs
+the flute
+tongue
+being fabulous
+AXE Body Spray
+*Panda sex
+*how awesome it is to be white
+being a dinosaur
+disco fever
+*a pyramid of severed heads
+buying the right clothes to be cool
+*existing
+world peace
+*Spaniards
+self-flagellation
+*cumming deep inside my best bro
+a toilet
+friendly fire
+Gandalf
+indescribable loneliness
+sudden Poop Explosion Disease
+*bitches who knit
+the economy
+*slender toes begging to be sucked
+making a pouty face
+staring at a painting and doing "hmmmmmmm..."
+flying robots that kill people
+a bag of magic beans
+*tripping balls
+nothing
+Samuel L. Jackson
+Nicki Minaj
+a man in yoga pants with a ponytail and feather earrings
+blood farts
+expecting a burp and vomiting on the floor
+weapons-grade plutonium
+*the boners of the elderly
+Tom Cruise
+*multiple orgasms
+*being Black
+a surprising amount of hair
+*all my friends dying
+*my father, who died when I was seven
+Keanu Reeves
+*an AK-47
+Stockholm Syndrome
+winking at old people
+dining with cardboard cutouts of the cast of Friends
+*used panties
+*homeless people
+the inevitable heat death of the universe
+mutually assured destruction
+*dying alone and in pain
+chemical weapons
+gladiatorial combat
+*maintaining eye contact with a grown man while he takes a shit
+*sneezing, farting, and cumming at the same time
+screaming like a maniac
+me
+raptor attacks
+Justin Bieber
+^children on leashes
+*making my man squirt
+huge biceps
+Santa Claus
+wiping her butt
+*being white
+^filling my son with spaghetti
+an army of skeletons
+*gay aliens
+*that ass
+*a Chinese tourist who wants something very badly but cannot communicate it
+a falcon with a cap on its head
+Americanization
+*moral ambiguity
+mediocrity
+*sexual humiliation
+*taking a man's eyes and balls out and putting his eyes where his balls go and then his balls in the eye holes
+sorry, this content cannot be viewed in your region
+*double penetration
+*tiny nipples
+*a Japanese toaster you can fuck
+catapults
+power
+*Bosnian chicken farmers
+autocannibalism
+*a defective condom
+*diversity
+teaching a robot to love
+*overpowering your father
+*a cat video so cute that your eyes roll back and your spine slides out of your anus
+living in a trashcan
+going around punching people
+intimacy problems
+a sea of troubles
+*sexual tension
+the total collapse of the global financial system
+shiny objects
+Ryan Gosling riding in on a white horse
+words
 `.trim().split('\n');
 
-const A_DARK = `
-crying in the Costco parking lot
-the slow realization that I'm the problem
-a gender reveal that took out half the county
-my father's approval, arriving in 6 to 8 weeks
-a midlife crisis at 26
-an open casket and a closed bar
-a pyramid scheme run by my own mother
-the sweet release of a cancelled meeting
-a man who peaked at a regional spelling bee
-an orphan with excellent credit
-being gently lowered into the ground
-a clown who is also your lawyer
-the last affordable house in America
-a child's drawing of the divorce
-telling the kids there's no money, on a boat
-a ventriloquist with something to confess
-the thing in the attic that pays half the rent
-a eulogy that turned into a sales pitch
-the crushing weight of a group text
-forty years of loyal service and a pen
-a haunted doll with better boundaries than me
-the wrong body in the right casket
-an unpaid internship at the end of the world
-somebody's third wife
-a LinkedIn post about a dead parent
-a baby who has seen how it all ends
-the quiet dignity of eating cake over the trash
-a cruise ship full of people from high school
-dying doing what I hated
-a loan shark with a heart of gold
-the ghost of a man who just wants to talk about crypto
-gaslighting a toddler
-the family curse, but make it fun
-a tasteful amount of arson
-three generations of men who can't say sorry
-a support animal that needs its own support animal
-an urn with a "World's Best Boss" sticker
-an apology written entirely by a legal team
-getting older and somehow no wiser
-a nice young man from the FBI
-the void, but with free parking
-twelve angry men and one very tired waitress
-quitting my job via interpretive dance
-a birthday party where only the magician showed up
-a silent auction for my belongings
-my mother's voice coming out of my mouth
-a perfectly legal way to ruin Christmas
-a taxidermied family pet, posed mid-regret
-a timeshare presentation in hell
-faking my own death to leave a brunch
-lying on a resume, then lying on the floor
-a hostage situation at a Build-A-Bear
-my one good knee
-a beige man with beige opinions
-running into my therapist at the liquor store
-a promising young arsonist
-an extremely online grandfather
-the reason we don't talk to Uncle Rick
-a will that just says "good luck"
-falling in love with a hostage negotiator
-a small, tasteful coup
-weaponized incompetence
-an eleven-dollar smoothie that tastes like lawn
-unlimited data and nobody to call
-a lifetime ban from Sea World
-a scented candle called "Generational Trauma"
-the last thing the lobster saw
-the look my wife gave me
-a dead houseplant I keep watering out of guilt
-emotional support gin
-an escape tunnel from the baby shower
-my landlord's fourth boat
-a middle-aged man discovering brisket
-a true crime podcast about my family
-the unmarked van that has been so patient
-an oil baron with a sweet tooth
-a robot that does my job, but happier
-the one weird trick doctors died trying to hide
-aging like milk in a hot car
-laughing at the wrong part of a funeral
-the collapse of civilization, but on a Friday
-a kid named Brayden with access to the group chat
-marrying for the dental plan
-a strongly worded Yelp review of my childhood
-a widow who's doing a little too well
-a two-star funeral home
-a performance review from God
-my evil plan, stuck in committee
-an army of disappointed aunts
-a knife set I bought from an infomercial at my lowest point
-being buried with my student loans
-accidentally joining a militia
-a lonely billionaire and his very big rocket
-the ashes of someone else's grandmother
-an ankle monitor with a cute charm on it
-adopting a highway and then abandoning it
-a surprise party for a man in witness protection
-a minivan with a past
-the deafening silence after "I love you too, sort of"
-standing over the sink like an animal
-rock bottom, which has a gift shop now
-a hot tub full of divorced dads
-a motivational speaker living in his car
-a suspicious number of ex-husbands
-an unlicensed surgeon with great bedside manner
-some light treason
-a children's choir singing about debt
-losing custody of the dog
-a pop-up shop for the apocalypse
-the free bread at a very sad restaurant
-stealing from the church bake sale
-a gift basket from the people suing me
-watching the light leave a coworker's eyes
-the intern, who has seen too much
-my permanent record
-a cash-only dentist
-an heirloom nobody wanted, including the dead
-one last job
-a loaded baked potato and an unloaded emotional history
-a mattress store that never closes and never sells a mattress
-a grown man's train set
-the raccoon that raised me
-the sound of my own chewing at 3 a.m.
-a mime trapped in an actual box
-the HOA
-an influencer crying in a rented Lamborghini
-six feet of dirt and a little peace and quiet
-a suitcase that's a bit too heavy
-a doctor saying "huh"
-the worst person you know making a great point
-an engagement ring from a claw machine
-paying rent to a man named Chad
-the sinking feeling that this is it
-a vow of silence that everyone appreciates
-selling my organs for concert tickets
-the emotional range of a parking meter
-unfinished business and a sheet with eye holes
-twelve cats and a mysterious inheritance
-a disgraced weatherman
-the shed we don't talk about
-a gluten-free communion
-a tiny coffin for my ambitions
-a bouncy castle at a wake
-the family lawyer, who is crying
-raising a child on vibes
-a haunted Roomba that only cleans the murder room
-running a marathon to avoid my family
-an unskippable ad during my last moments
-a man in a van selling steaks
-crowdfunding a basic medical procedure
-a commemorative plate of a disaster
-stress-eating the evidence
-an old photo of my dad looking happy
-a bargain-bin exorcist
-a grief counselor who works on commission
-being the only one who came in costume
-insider trading, but for Girl Scout cookies
-a butler with nothing left to lose
-a third-place trophy in a two-person race
-an heir and a spare tire
-a sensible cardigan full of secrets
-a nap that crossed state lines
-an avocado that cost me a house
-the guy from the insurance company, who believes me less every day
-a full moon and an empty bank account
-my browser history at the reading of the will
-twenty minutes of small talk with the executioner
-a priest, a rabbi, and a restraining order
-the good china, thrown one plate at a time
-replacing Dad with a slightly newer Dad
-a sudden interest in life insurance
-a self-help book written by a missing person
-a lukewarm bath and a hard look at my choices
-the unspeakable thing in the office fridge
-getting ghosted by an actual ghost
-an ice sculpture of my first husband
-a pamphlet called "So You've Been Cursed"
-the last fax machine, begging for death
-a goldfish funeral with an open bar
-being tried as an adult
-a Victorian child with a cough
-the friends I buried along the way
-a doomsday bunker with an open floor plan
-a hitman with a loyalty card
-a town with one stoplight and nine murders
-the tooth fairy's basement
-the tears of a middle manager
-a ransom note in Comic Sans
-a trust fund and no friends
-smiling through a root canal and a breakup
-my emergency contact, who is also my enemy
-taking a bullet for a sandwich
-a bake sale for a war
-a slideshow of my failures, set to Coldplay
-a horse that knows it's going to the glue factory
-an autopsy with a fun fact
-wearing white to somebody else's wedding
-a church potluck that needed two ambulances
-whatever Grandma did during the war
-a nursing home fight club
-the one lifeboat, and who deserves it
-the hollow laughter of a flight attendant
-a guy who says "females"
-a pigeon eating another pigeon
-putting my parents in a home, then buying the home
-a moral compass that spins
-a wine mom with diplomatic immunity
-the crime scene, freshly vacuumed
-a spouse of convenience
-the ancient burial ground under the Applebee's
-a face only a mother could sue
-a cry for help, in cursive
-being replaced by a cardboard cutout and nobody noticing
-a toddler with a law degree and a grudge
-an unregistered submarine
-the bones we found while putting in the pool
-a tax write-off named Emily
-three hours of my nephew's magic
-a love triangle at the retirement home
-a man who calls himself an "ideas guy"
-a deathbed confession about the lasagna recipe
-a perfectly good kidney
-my last nerve
-a vengeful librarian
-the long, slow death of the shopping mall
-a dolphin who wants revenge
-the plot of land I'm slowly becoming part of
-a hearse in the drive-through
-an affair with the substitute organist
-teaching a parrot to testify
-an awkward hug from a dying relative
-moving back in with my parents, again, at 41
-a petty thief and his even pettier wife
-the kind of silence that follows karaoke
-a cursed amulet from Etsy
-the group project, in which everyone died
-a mall Santa with a manifesto
-a very small knife fight
-bringing a date to the exhumation
-an unmarked grave with a great view
-a horse-drawn carriage and a court date
-a "Live, Laugh, Love" sign in the interrogation room
-capitalism
-a wife who used to be a nun
-the ghost of Christmas past due
-the wolves who should have raised me
-a bitter old wizard on a fixed income
-the kids from my first marriage
-a landline that only rings when someone dies
-my father, a cloud of cigar smoke and a hat
-hush money
-a surprisingly upbeat obituary
-burying the lede, and also Gary
-a boat accident that wasn't
-the final boss of the PTA
-an inheritance of exactly one spoon
-a casual relationship with the truth
-raising the dead and immediately regretting it
-the witness, who is a parrot
-an emotional hostage situation called Thanksgiving
-nine dollars and a dream
-a sinkhole with impeccable timing
-letting the baby drive
-a heartfelt letter from a collection agency
-the devil, who wants to be paid in exposure
-an off-brand Jesus
-hiding behind the ficus until they leave
-seventeen missed calls from the school
-a sad little pizza for one
-a mob boss who's really into pottery
-the terrible secret of the all-you-can-eat shrimp
-a cardboard box labeled "Mom's Feelings"
-an ominous fortune from a gas station scale
-the part of the evening when everyone cries
+const Q_FAMILY = `
+Papa, come quickly! There, in the garden! Do you see ____? Tell me you see it, Papa!
+Attention students! Principal Butthead is at home recovering from ____. We hope he'll be back soon.
+I'm sorry, Jordan, but that's not an acceptable Science Fair project. That's just ____.
+The warm August air was filled with change. Things were different, for Kayla was now ____.
+This is gonna be the best sleepover ever. Once Mom goes to bed, it's time for ____!
+Coming soon! Batman vs. ____.
+Class, pay close attention. I will now demonstrate the physics of ____.
+Hey Riley, I'll give you five bucks if you try ____.
+When I look in the mirror, I see ____.
+My dad and I enjoy ____ together.
+Hey, kids. I'm Sensei Todd. Today, I'm gonna teach you how to defend yourself against ____.
+MY NAME CHUNGO. CHUNGO LOVE ____.
+Never fear, Captain ____ is here!
+Kids, Dad is trying something new this week. It's called "____."
+Oh, no thank you, Mrs. Lee. I've had plenty of ____ for now.
+Time to put on my favorite t-shirt, the one that says "I love ____."
+And over here is Picasso's most famous painting, "Portrait of ____."
+The aliens are here. They want ____.
+They call me "Mr. ____."
+CHUNGO FEEL SICK. CHUNGO NO LIKE ____ ANYMORE.
+Mom!? You have to come pick me up! There's ____ at this party!
+CNN breaking news! Over half of Americans are now ____.
+On the next episode of Dora the Explorer, Dora explores ____.
+Alright, which one of you little turds is responsible for ____?!
+Ladies and gentlemen, I have discovered something amazing. I have discovered ____.
+And in the blue corner, weighing in at 280 pounds, it's Tommy "____" Takahashi!
+Outback Steakhouse: No rules. Just ____.
+Ew. Grandpa smells like ____.
+Put on your helmet, strap on your goggles, and get ready for ____!
+Attention students! This is Principal Butthead reminding you that we do not allow ____ in the hallway. Thank you.
+What's about to take this school dance to the next level?
+Little Miss Muffet sat on a tuffet, eating her curds and ____.
+All I want for Christmas is ____.
+Me and my friends don't play with dolls anymore. We're into ____ now.
+We're not supposed to go in the attic. My parents keep ____ in there.
+Police! Arrest this man! He's ____.
+My favorite dinosaur is "____asaurus."
+When I pooped, what came out of my butt?
+I'm not like the other children. Toys bore me, and I don't care for sweets. I prefer ____.
+I'm sorry, Mrs. Sanchez, but I couldn't finish my homework because of ____.
+Oh Dark Lord, we show our devotion with a humble offering of ____!
+Thanks for watching! If you want to see more vids of ____, smash that subscribe.
+We're off to see the wizard, the wonderful wizard of ____!
+What's all fun and games until somebody gets hurt?
+Young lady, we do not allow ____ at the dinner table.
+Welcome! We're glad you're here. Now sit back, relax, and enjoy ____.
+My favorite book is The Amazing Adventures of ____.
+Well, look what we have here! A big fancy man walkin' in like he's ____.
+ENOUGH! I will not let ____ tear this family apart!
+Rub a dub dub, ____ in a tub!
+Madam President, we've run out of time. The only option is ____.
+I have invented a new sport. I call it "____ ball."
+Hey, check out my band! We're called "Rage Against ____."
+Moms love ____.
+Where do babies come from?
+CHUNGO ANGRY. CHUNGO DESTROY ____.
+At school, I'm just Mandy. But at summer camp, I'm "____ Mandy."
+Did you hear about the new Avenger? She's ____!
+It's BIG. It's SCARY. It's ____!
+Disney proudly presents: "____ on Ice."
+What really killed the dinosaurs?
+Beep beep! ____ coming through!
+New from McDonald's: it's the Mc____ Burger.
+You don't love me, Sam. All you care about is ____.
+Did you know that Benjamin Franklin invented ____?
+"On the 12th day of Christmas, my true love gave to me: ____."
+The easiest way to tell me and my twin apart is that I have a freckle on my cheek and she's ____.
+Hey guys. I just want to tell all my followers who are struggling with ____: it DOES get better.
+You're grounded, young lady! No ____ for a whole week.
+Princess Marigold, the kingdom is in danger! You must stop ____.
+Shut up, Becky! At least I'm not ____.
+I lost my arm in a ____ accident.
+Isn't this great, honey? Just you, me, the kids, and ____.
+Foolish child! Did you think you could escape from ____?
+Girls just wanna have ____.
+Run, run, as fast as you can. You can't catch me, I'm ____!
+New from Mattel, it's ____ Barbie!
+No fair! How come Chloe gets her own phone, and all I get is ____?
+Bow before me, for I am the Queen of ____!
+New from Hasbro! It's BUNGO: The Game of ____.
+I don't really know what my mom's job is, but I think it has something to do with ____.
+Our day at the water park was totally ruined by ____.
+Alright, kids. The votes are in, and the new school mascot will be ____!
+What killed Old Jim?
+What's keeping Dad so busy in the garage?
+Boys? No. ____? Yes!
+ME HUNGRY. ME WANT ____.
+Oh, that's my mom's friend Carl. He comes over and helps her with ____.
+Guys, stop it! There's nothing funny about ____.
+Huddle up, Wildcats! They may be bigger. They may be faster. But we've got a secret weapon: ____.
+Coming to theaters this holiday season, "Star Wars: The Rise of ____."
+I do not fight for wealth. I do not fight for glory. I fight for ____!
+Come on, Danny. All the cool kids are doin' it. Wanna try ____?
+My name is Peter Parker. I was bitten by a radioactive spider, and now I'm ____.
+Next from J.K. Rowling: Harry Potter and the Chamber of ____.
 `.trim().split('\n');
 
-const Q_SILLY = `
-My New Year's resolution is to finally give up ____.
-At the stroke of midnight, we all held hands and thought about ____.
-This year the ball drop has been replaced with ____.
-New year, new me, same old ____.
-We ran out of bubbly at nine, so everybody toasted with ____.
-2027 is officially the Year of ____.
-The party was going so well until somebody brought out ____.
-What's the real reason nobody knows the second verse of Auld Lang Syne?
-What will I still be apologizing for in March?
-The neighbors called to complain about ____.
-What did I find in my coat pocket on January 1st?
-The countdown had to be paused because of ____.
-I have a good feeling about 2027, mostly because of ____.
-What's the one thing I refuse to leave behind in 2026?
-Historians will remember 2026 for ____.
-What's the first thing I'll regret next year?
-I told myself I'd be in bed by ten. Then came ____.
-My gym membership lasted four days. It was defeated by ____.
-What is the host secretly hiding from everyone tonight?
-The fireworks were canceled, so the city is putting on ____ instead.
-My horoscope for 2027 just says: beware of ____.
-Nothing says "Happy New Year" like ____.
-What should we have put in the time capsule?
-This year I'm replacing all my bad habits with ____.
-What's the real secret to staying awake until midnight?
-The secret ingredient in Grandma's famous recipe is ____.
-Breaking news: local man defeated by ____.
-My therapist says I need to stop blaming everything on ____.
-What's the last thing you want to see on an airplane?
-I'm no expert, but I do know a lot about ____.
-The museum's newest exhibit is four whole rooms of ____.
-What does my dog think about all day?
-My autobiography will be called "Me, Myself and ____."
-The wedding was beautiful, apart from ____.
-What is the group chat arguing about now?
-For sale: ____. Barely used. No questions, please.
-Coming this summer: one woman, one dream, and ____.
-My superpower is useless. I can only summon ____.
-What brought the whole family to tears at dinner?
-Dad will not stop talking about ____.
-The job interview ended the moment I mentioned ____.
-What's hiding at the back of my fridge?
-Airport security opened my bag and slowly pulled out ____.
-I've been banned from the library because of ____.
-What really happened to the dinosaurs?
-Their dating profile seemed normal until the part about ____.
-In my defense, nobody warned me about ____.
-My smart speaker misheard me and ordered ____.
-What will the aliens ask about first?
-The kids are quiet. That can only mean ____.
-I would have been on time if it weren't for ____.
-Our team-building day was ruined by ____.
-Behind every great leader is ____.
-What is my neighbor doing out there at 6 a.m.?
-The school play took a strange turn with the arrival of ____.
-Step one: stay calm. Step two: ____.
-What's the least romantic gift ever given?
-The five stages of grief are denial, anger, bargaining, snacks and ____.
-One star. Lovely hotel, but the lobby was full of ____.
-What finally made the cat move out?
-My doctor told me to cut back on ____.
-I can't believe they made a three-hour documentary about ____.
-What did the wizard accidentally turn the prince into?
-Money can't buy happiness, but it can buy ____.
-The robot uprising was stopped by ____.
-What's my secret talent?
-Tonight's special is seared scallops on a bed of ____.
-What is Mom pretending not to notice?
-A short horror story: it was dark, and then I heard ____.
-I peaked in third grade, thanks to ____.
-What's under the bed?
-Ladies and gentlemen, please welcome to the stage: ____!
-The treasure map led straight to ____.
-My love language is ____.
-What do I bring to every potluck?
-Nobody told me adulthood would involve so much ____.
-What's the next big fitness trend?
-The Olympics just added a new event: ____.
-What's really powering the Wi-Fi?
-`.trim().split('\n');
-
-const A_SILLY = `
-a goose with a grudge
-a jazz recital in a dentist waiting room
-forty-seven unread emails from my mother
-a lasagna the size of a mattress
-clapping when the plane lands
-a very confident pigeon
-the last slice of pizza, and the war over it
-replying "you too" when the waiter says enjoy your meal
-a drawer full of mystery cables
-three raccoons in a trench coat
-somebody's uncle on the karaoke machine
-an unskippable 45-minute slideshow of vacation photos
-glitter, everywhere, forever
-a deeply emotional support cactus
-pretending to understand wine
-a llama in formalwear
-my browser history, performed as a musical
-one single wet sock
-a group hug that went on too long
-crying at a car commercial
-a haunted air fryer
-the good scissors
-Dad's "quick" shortcut
-an owl that knows what I did
-eating shredded cheese over the sink at 2 a.m.
-a strongly worded letter to the moon
-competitive napping
-a motivational speech from a toddler
-the unmistakable sound of a dropped lasagna
-waving back at someone who wasn't waving at me
-a suspicious amount of mayonnaise
-an interpretive dance about taxes
-leftover potato salad of unknown age
-a tiny horse with big opinions
-Grandma's poker face
-twelve open tabs about the Roman Empire
-a sword, for some reason
-hiding in the bathroom to eat snacks
-an accordion solo nobody asked for
-the family group chat
-a surprise appearance by my old gym teacher
-googling "is it normal if"
-one very judgmental cat
-being chased by a swan
-a coupon that expired in 2009
-a wizard on a scooter
-unsolicited advice about sourdough
-dropping my phone directly on my face
-a candle that smells like the dentist
-a PowerPoint titled "Why I Was Right"
-an entire wheel of brie
-reading the terms and conditions
-the ghost of my houseplants
-matching family pajamas
-an escape room we never escaped
-a bouncy castle for adults
-a dramatic exit through the wrong door
-Kevin from accounting
-the world's slowest high five
-a snowman with trust issues
-a karaoke duet with a total stranger
-instant noodles, served with confidence
-my evil twin, who is somehow more organized
-falling asleep in the first ten minutes of the movie
-a squirrel with a business plan
-an unreasonable number of throw pillows
-the thermostat war
-two left shoes
-a surprise kazoo orchestra
-assembling furniture without the instructions
-a hot dog eating contest at a funeral home
-the neighbor's inflatable dinosaur
-an extremely long handshake
-my third-grade art project, still on the fridge
-the one relative who films everything vertically
-a pineapple wearing sunglasses
-accidentally liking a photo from 2014
-walking into a glass door with full confidence
-an apology fruit basket
-a moth who just wants to talk
-a 14-step skincare routine
-a fanny pack full of cheese cubes
-telling the hairdresser I love it, then crying in the car
-a parrot that repeats only the bad parts
-the wrong Dave
-a time machine that only goes back ten minutes
-soup, but too much of it
-a spreadsheet of everyone who owes me five dollars
-a penguin in customer service
-screaming into a decorative pillow
-the smell of a new shower curtain
-an uninvited mariachi band
-the last working pen in the house
-a trampoline next to a rosebush
-a bath bomb shaped like my boss
-doing the robot at a serious moment
-a very small parade
-a 2 a.m. idea for a podcast
-Tupperware with no matching lid
-a bear who is just as scared as I am
-the mysterious third roommate
-six hours of whale sounds
-a fake mustache and a dream
-an all-you-can-eat buffet with no supervision
-a goldfish with a law degree
-the unspoken rules of the armrest
-an emergency banana
-running for a bus and then pretending I wasn't
-a hand-knitted sweater for a lizard
-saying "let's circle back" in a personal conversation
-a chandelier made of spoons
-my inner child, who is currently on a sugar high
-a deeply personal grudge against geese
-a magician who won't leave
-socks with sandals
-the loudest chip bag ever manufactured
-a scented marker addiction
-a man named Gary and his many ferrets
-turning it off and on again
-a beige casserole
-a hug from someone who just ate garlic bread
-a bell that somebody keeps ringing
-the wave at a very small sporting event
-Bigfoot's normal-sized brother
-missing the point entirely
-a grown man crying at a school recital
-a treadmill used only as a clothes rack
-an awkward silence, sponsored by a mattress company
-the forbidden pasta drawer
-a baby with a surprisingly firm handshake
-a cactus I accidentally hugged
-two hundred rubber ducks
-somebody whispering "it's happening"
-the free samples lady, my one true ally
-spilling a secret and then a drink
-a motivational poster of a wet cat
-the dance move I invented and must now live with
-a cheese board that cost more than my rent
-a slightly damp handshake
-the crumbs at the bottom of the toaster
-a possum named Deborah
-a five-star review of a parking lot
-putting the milk in before the cereal
-an octopus giving eight thumbs up
-the squeaky shopping cart
-a surprise quiz
-Grandpa's opinion on the new traffic circle
-a snail with somewhere to be
-singing the wrong lyrics with total conviction
-a hat for every mood
-a ransom note made of alphabet soup
-being "five minutes away" while still in the shower
-an unlicensed mermaid
-the emotional weight of a cancelled brunch
-a cardboard cutout of myself
-an elevator ride with my ex's parents
-the fancy napkins we're not allowed to use
-a vending machine that gave me two
-a fog machine with no off switch
-corporate karaoke
-sending a voice note that should have been a novel
-an alarm clock with abandonment issues
-the entire cast of a nature documentary
-a sudden and powerful urge to reorganize the pantry
-a chicken that refuses to cross the road
-a leaf blower at dawn
-one heroic avocado
-a pinata that fought back
-a rubber chicken in a tuxedo
-eye contact with the dentist
-a very pointed thank-you card
-my extremely online aunt
-an oddly specific curse
-cold fries and warm memories
-a fortune cookie that just says "yikes"
-losing an argument to a six-year-old
-a potato that looks like a celebrity
-a romantic getaway to the hardware store
-rehearsing an argument in the shower
-hot sauce on absolutely everything
-a retired pirate
-tripping up the stairs
-bubble wrap and no adult supervision
-the Bermuda Triangle of laundry
-the raw power of a mom with a wet wipe
-a gravy fountain
-a tambourine in the wrong hands
-an ostrich with a learner's permit
-aunties comparing notes
-a two-hour nap that ruined everything
-a bug I named and now can't evict
-finding a chair and never leaving it
-the office thermometer spy
-a dolphin with a side hustle
-an avalanche of plastic bags inside another plastic bag
-a very dramatic sneeze
-a handwritten map to the nearest snack
-the dog's unauthorized birthday party
-a synchronized swimming team in the bathtub
-a mysterious stain with a backstory
-my plan B, which is also a nap
-an unbreakable eye contact with a baby
-the soft tyranny of a sleeping cat
-a cape
-pickles straight from the jar
-an inspirational quote over a photo of a trash can
-bagpipes at close range
-trying to fold a fitted sheet
-a very polite ghost
-a frozen turkey rolling downhill
-explaining memes to my parents
-winning an argument three days later
-a disco ball in a minivan
-a beekeeper with nothing to lose
-a smoothie with too many ideas in it
-a llama drama
-an unplugged microphone and total commitment
-the wrong end of a glue stick
-a professional line-cutter
-putting a tiny hat on it
-a shrimp cocktail at a gas station
-a suspiciously cheap helicopter tour
-a goat on the roof again
-the chaos of splitting the bill
-whatever Steve is doing over there
-a life-size butter sculpture of my father-in-law
-an unreasonable fear of balloons
-a heartfelt toast that is mostly coughing
-a slow clap that never caught on
-a rock I found and love
-an ice cream truck at midnight
-a second dinner
-wearing sunglasses indoors
-a crab with a tiny knife
-an invisible dog, very well trained
-a jigsaw puzzle with one piece missing
-a haircut I gave myself
-the auto-correct that ended a friendship
-someone else's fries
-a full-body cringe from 2011
-a hedgehog with a briefcase
-a ukulele and way too much free time
-a stampede of toddlers
-an official certificate of participation
-being carried out on a cheese platter
-a conspiracy theory about birds
-the snooze button
-a bold new flavor of chip
-a marching band in a one-bedroom apartment
-walking around with spinach in my teeth all day
-a zipline to the kitchen
-a mime who won't stop talking
-the last person on earth who still says "epic"
-a noise the car has started making
-three wishes, all wasted on snacks
-an imaginary friend who got a better offer
-taking the "fun size" personally
-a moose in the living room, being weirdly chill
-a cake that is actually a shoe
-peer pressure from a yoga instructor
-hiding vegetables in the brownies
-the world's most apologetic bank robber
-a salad with a dark past
-a blanket fort with a strict dress code
-sixteen garlic breads
-an old man yelling at a cloud, and the cloud yelling back
-a trophy for "most improved"
-knowing all the words to one very old commercial
-a bread maker used exactly once
-a flash mob of accountants
-a high-stakes game of musical chairs
-the sweet, sweet sound of plans being cancelled
-a turtle on a skateboard
-the remote, which was in my hand the whole time
-an extremely niche tattoo
-a sloth with a deadline
-a robot vacuum that has seen too much
-a choir of car alarms
-a lemon wedge straight to the eye
-a decorative towel I have now ruined
-a deep philosophical talk with a taxi driver
-fourteen reusable water bottles
-a wedding speech written on a napkin
-the audacity
+const A_FAMILY = `
+a big wet kiss from Great Aunt Sharon
+a cloud that rains diarrhea
+a caveperson named Helen
+acting kinda sus
+all of your teeth falling out
+beautiful Grandma
+defecating on the neighbor's lawn
+eight hours of video games
+going night-night
+hanging out with Zendaya
+kissing Mom on the lips
+me, your dad
+playing trumpet for the Mayor
+Ratzilla
+teeny tiny turds
+that there tarantula
+the way Grandpa smells
+three glasses of red wine
+whatever Dad does at work
+getting shot out of a cannon
+Jesus
+eating pasta out of my pants
+a burrito smoothie
+a bear
+old people
+my sister's stupid boyfriend
+stuffing my underwear with pancakes
+Stinky Martha, the superhero that nobody likes
+my chainsaw
+diarrhea
+boogers
+the police
+sniffing a dog's butt
+horrible allergies
+your face
+a gerbil named "Gerbil."
+Fartus Magnimus, God of Beans
+rated-R stuff
+blowing up the Moon
+getting launched into space
+likes
+a bird pooping on the president's head
+Chungo, the talking gorilla
+the way I feel when I see Kyle
+hot gossip
+forgetting to put on underwear
+running full speed into a wall
+the Russians
+a black hole
+putting my butt on stuff
+racism, sexism, and homophobia
+making the bees angry
+my strong, terrifying daughter
+a Democrat
+TikTok
+Cheeto fingers
+a huge honkin' carrot
+the country of Bolivia
+my parents
+idiots
+filling my butt with spaghetti
+putting an apple in a little boy's mouth and roasting him for dinner
+taking a dump in the backyard and blaming it on the dog
+climbing into a cow's butt
+work
+mashing a banana into your belly button
+China
+Shrek
+cavities
+eating people
+butts of all shapes and sizes
+a 40-piece Chicken McNuggets
+climate change
+barf
+a poop as big as Mom
+a couch that eats children
+going to Hell
+the loose skin at the joint of the elbow known as "the weenus."
+a horse with no legs
+fat stacks of cash
+Dora the Explorer
+illegal drugs
+cold, wet garlic bread
+Dad's meatloaf
+extra-warm Pepsi
+the old man with the rake who lives down the dark and winding road
+calling 9-1-1
+spending my parents' hard-earned money
+toe jam
+hot lava
+butt surgery
+freeing all the animals from the zoo
+a bountiful harvest of squashes and corns
+bombs
+boobies
+respecting personal boundaries
+having no idea what's going on
+John Wilkes Booth
+getting married
+politics
+garbage
+naked people
+this stupid game
+biting a rich person
+screaming at birds
+getting stuck in the toilet
+getting crushed by a piano
+huge pants
+Mom's spaghetti
+an old, dirty cat with bad breath
+a corn dog
+hot wet garbage
+Principal Butthead
+a statue of a naked guy
+a chicken that has pickles as horns and a butt the size of a bus
+joining the army
+witchcraft
+taking out my eyeballs
+sacrificing Uncle Tim
+moving to Ohio
+a hundred screaming monkeys
+a dinosaur that is pooping but doesn't know it is pooping
+emotions
+ham
+clams
+Spider-Man
+drinking out of the toilet and eating garbage
+trying to catch that dang raccoon
+slapping my huge belly
+the doll that watches me sleep
+money
+LeBron James
+divorce
+me
+salmon
+screaming the F-word
+a whole thing of cottage cheese
+crab-walking from the toilet to get more toilet paper
+mayonnaise
+total world domination
+failure
+JoJo Siwa
+getting kicked in the nuts
+farting and walking away
+sharks with legs
+triangles
+ninjas
+the floor
+the whole family
+bench pressing a horse
+spiders
+Uranus
+a Republican
+giving wedgies to my haters
+"Baby Shark" on repeat forever
+Big Randy
+blasting my math teacher into the sun
+dreaming about boys
+taking a dump in the pool
+crying in the bathroom
+happiness
+poison
+hot, juicy broccoli farts
+a scoop of tuna
+doing karate
+eating bicycles to somehow become famous
+Lil Nas X
+Dad's famous poops
+squirty cheese
+my girlfriend, who goes to another school
+having too many fingers
+slapping that butt
+questioning authority
+chugging a gallon of milk and then vomiting a gallon of milk
+farting a lot today
+going bald
+germs
+nuclear war
+barfing into a popcorn bucket
+a cursed llama with no eyes
+the wettest fart you ever heard
+shaving Dad's back
+overthrowing the government
+murdering
+exploding
+bleeding
+the oppressive system of capitalism
+saying "I love you."
+a long, hot pee
+throwing up double peace signs with your besties at Starbucks
+a balloon filled with chili
+stealing dead bodies from the morgue
+the freedom of speech
+egg salad
+Mom's friend, Donna
+rich people
+pirate music
+being a dinosaur
+a fake kid made out of wood
+homework
+Batman
+a dead body
+drinking a whole bottle of ranch
+destroying the planet
+living in a pineapple under the sea
+lovingly placing two bagel bites over the eyes of my dead brother
+this pumpkin
+extremely tight underpants
+a nice, warm glass of pee
+magical corn that makes you fart rainbows
+complaining
+bursting into flames
+poop from the sky
+my whole body getting big and strong and beautiful
+big, juicy pimples
+the humble earthworm
+the garbage man
+a big, and I mean BIG turtle
+your mom!
+the octopus stuck to my face
+dying of old age
+pantaloons
+screaming into a can of Pringles
+Grandpa
+shutting up
+silence
+my annoying brother
+my future husband
+a hot air balloon powered by fart gas
+sitting on the toilet and going poop
+a screaming soccer dad
+cocktail weenies
+the British
+WAR!
+science
+picking my nose and eating it
+having a really big head
+a dead whale
+eating a burger while farting on a manatee
+the power of the Dark Side
+big butt cheeks filled with poop
+my friend Steve
+violence
+going live on Zoom without pants on
+eating toenail clippings
+using balloons as boobies
+my dang kids
+squeezing a lemon into my eye
+Tombus, the talking rhombus
+eating a rock, getting the rock stuck in your stomach, swallowing a second rock to push out the first rock, then getting that rock stuck, and then having to go to the emergency room
+Ellen
+Uncle Bob
+Outback Steakhouse
+Dwayne "The Rock" Johnson
+a baby with a full mustache
+getting hit in the face with a soccer ball
+eating a whole roll of toilet paper
+the bacon
+the first female president of the United States
+falling off a mountain
+person milk
+pink eye
+pork
+the government
+JOHN CENAAAA!
+nothing
+GOOOAAALLLL!!!
+Mom's new haircut
+happy daddies with happy sandals
+giggling and farting and slurping milkshakes
+ice pee
+Obama
+twerking
+reading my sister's diary
+the ice cream man
+love
+raisins
+living in the dumpster
+having a baby
+shoplifting
+my father, who is a walrus
+the dentist
+Aunt Linda
+one tough mama
+releasing the falcons!
+literally ruining my life
+flushing myself down the toilet
+fire farts
+lice
+a big, fat, wiggly, squishy, talking, screaming turd
+anti-vaxxers
+wiping my butt
+saying mean stuff and making people feel bad
+Beyoncé
+a truck
+only beans
+the beautiful potato
+legs
+the woman I'm going to marry one day
+unleashing a hell demon that will destroy our world
+feminism
+lighting stuff on fire
+turning 40
+getting a skull tattoo
+an invisible giant who takes giant, visible poops
+a cowboy who is half boy, half cow
+the longest tongue in the world
+Josh
+locking Mother in the pantry
+Ariana Grande
+puberty
+a glorious beard
+a dog that stares into eternal nothingness
+dumbness
+farting, barfing, and passing out
+Flamin' Hot Cheetos
+peeing in a glorious golden arc
+eating a ham and cheese sandwich on March 24, 2022
+Niagara Falls, but with diarrhea instead of water
+my ex-wife
+using my butt as a microwave
+Glen's fabulous body
+gluten
+who cares
+many wolves
+one long hair growing out of a mole
+a butt that eats underwear
+poo-poo
+mooing
+meat blindness
+punching everyone
+how much wood a woodchuck would chuck if a woodchuck could chuck wood
+swords
+Kevin's mom
+getting scalded in the face with hot beans
+chest hair
+my annoying sister
+getting slapped with a fish
+Harry Potter
+peeing sand
+being French, hoh-hoh-hoh!
+guacamole
+getting naked
+a super angry cat I found outside
+Slappy Spatchy, the game where you slap each other with spatulas. Learn more at www.SlappySpatchy.com
+a pregnant person
+a bunch of dead squirrels on a trampoline
+Grandma panties
+thick, nasty burps
+having no bones
+famous peanut scientist George Washington Carver
+saving up my boogers for ten years and then building the world's largest booger
+swallowing a bunch of popcorn kernels and shooting them out of my butt like a machine gun
+a hug
+the Dark Lord
+being super serious right now
+freeing a fart from its butt prison
+an order of mozzarella sticks
+fake news
+the baby
+like a million alligators
+big, slappy hands
+beer
+spit
+the fifth graders
+licking a goat
+a flamethrower
+drama!
+Old Jim's Steamy Butt Sauce
+going to the emergency room
+sitting atop a pile of tuna, like some kind of tuna queen
+girls
+a Pringle
+never showering
+hunky men
+the gym teacher
+coming back from the dead
+burning books
+deep-frying Dad's laptop
+violating the dress code
+building a ladder of hot dogs to the moon
+practicing kissing
+eating a lightning bug to gain its lightning powers
+slowly turning into cheese
+whispering secrets to my best friend, Turkey
+ear wax
+knives
+stuff
+taking a selfie
+dancing with my son
+punching a guy through a wall
+nipples
+cat pee
+cringe
+Billie Eilish
+really bad Dad jokes
+elegant party hats
+Santa Claus
+the gluteus maximus
+baby Yoda
+peeing in the cat's litter box
+a big sad dragon with no friends
+a big whiny cry-baby
+Seymour Butts
+the bus driver
+getting run over by a train
+spinning and barfing
+some freakin' privacy
+butt hair
+having many husbands
+making the bathroom smell
+coffee
+anime
+the sweet honking of Karen's bassoon
+pooping in a bag and lighting it on fire
+space lasers
+being dead
+pooping barf forever
+FOOOOD FIIIIIIIIIIIIIIIIIGHT!!!
+wearing high heels
+a long, long snake
+getting trampled by horses
+the babysitter
+the lunch lady
+peeing on my poopy
+not wearing pants
+meatballs, meatballs, meatballs!
+finding Waldo
+going around sniffing people's armpits
+stealing Mom's credit card
+diaper beans
+cigarettes
+getting my ponytail stuck in my butt
+looking into people's windows
+sucking at life
+covering my body with vaseline and sliding on the floor like a slug
+evil
+a big rock
+rubbing lotion on a hairless cat
+goblins
+Nasty Cousin Amber
+tongue kissing
+Abraham Lincoln
+covering myself with ketchup and mustard because I am hot dog
+hot, fresh doodies
+feet
+sadness
+going beast mode
+an owl that hates you
+a doll that pees real pee!
+a naked lady in a painting
+chunks
+some weird guy
+getting a girlfriend
+falling in love with a hot dog
+throwing stuff at other stuff
+hogs
+a turd that just won't flush
+the entire state of Texas
+showing everyone my butt
+my big donkey brother
+the huge, stupid moon
+math
+pee-pee
+dinner
+butthole
+smelling like onions
+being fake
+peer pressure
+peeing in my backpack
+bad parenting
+Mom's butt
+one weird lookin' toe
+you
+boys
+sitting on a cake
+teaching a chicken to kill
+the middle finger
+a bra
+being famous on YouTube
+cream
+balls
+having no friends
+peeing into everyone's mouth
+gluing my butt cheeks together
+how school slowly breaks your spirit and drains your will to live
+a Pokémon named "Jim."
+true love's kiss
+total crap
+cool sunglasses
+literally dying from the smell of a fart
+snot bubbles
+doing crimes and going to jail
+this goat, who is my friend
+aliens
+school
+a cow
+the terrible winter of 1609
+getting sucked into a jet engine
+not breathing
+licking a used band-aid
+braiding my armpit hair
+waking up inside of a spider web
+an eggy smell
+getting hit by an airplane
 `.trim().split('\n');
 </script>
 <script>
@@ -2597,7 +3322,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const card = s => cap(s) + (/[.?!]["”]?$/.test(s) ? '' : '.');          // as printed on a white card
-const picks = q => Math.max(1, (q.match(/____/g) || []).length);
+const picks = q => (q === FINAL ? 3 : Math.max(1, (q.match(/____/g) || []).length));
 const LOWER = /^(A|An|The|My|Your|Our|His|Her|Their|Some|Someone|Somebody|Being|Two|Three|One|That|This|When|Not) /;
 const tidy = (s, n = 90) => { s = String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, n).replace(/[.]+$/, ''); return LOWER.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; };
 const store = {
@@ -2625,15 +3350,18 @@ function newGame(cfg) {
   S = {
     code: Array.from(crypto.getRandomValues(new Uint8Array(5)), b => 'BCDFGHJKMNPQRTVWXZ2346789'[b % 25]).join(''),
     v: 1, made: Date.now(), cfg, phase: 'lobby', round: 0, turn: 0, players: [], gone: [], nextSeat: 1,
-    qs: front(myQ, questions(cfg.deck), 12), as: front(myA, answers(cfg.deck), cfg.seats * HAND), used: [],
+    qs: front(myQ, questions(cfg.cards), 12), as: front(myA, answers(cfg.cards), cfg.seats * HAND), used: [],
     q: '', subs: [], order: [], cur: -1, votes: {}, judge: null, lastJudge: 0, win: [], pot: 0, deadline: 0, final: false,
   };
   if (cfg.hostPlays) seat('host', cfg.hostName);
   if (cfg.nobody) seat('nobody', 'Nobody').bot = true;
 }
-const answers = d => shuffle([...(d !== 'silly' ? A_DARK : []), ...(d !== 'dark' ? A_SILLY : [])]);
+const part = (list, skip) => list.filter(x => x[0] !== skip).map(x => x.replace(/^[*^]/, ''));
+const once = list => [...new Map(list.map(x => [x.toLowerCase().replace(/[^a-z0-9]/g, ''), x])).values()];
+const deck = (main, family, d) => (d === 'family' ? family : d === 'adult' ? part(main, '^') : once([...part(main, '*'), ...family]));
+const answers = d => shuffle(deck(A_MAIN, A_FAMILY, d));
 function questions(d) {          // a Pick 2 turns up about every fourth round, never first
-  const one = shuffle([...(d !== 'silly' ? Q_DARK : []), ...(d !== 'dark' ? Q_SILLY : [])]), two = d !== 'silly' ? shuffle(Q_DARK2) : [], out = [];
+  const all = shuffle(deck(Q_MAIN, Q_FAMILY, d)), one = all.filter(q => picks(q) < 2), two = all.filter(q => picks(q) > 1), out = [];
   while (one.length) { out.push(...one.splice(0, 2 + Math.floor(Math.random() * 3))); if (two.length) out.push(two.pop()); }
   return out;
 }
@@ -2747,7 +3475,7 @@ function nextRound(redo) {
   if (redo) {                    // new question: everyone takes their cards back
     for (const x of S.subs) { const p = seatOf(x.s); if (!p) continue; p.hand.push(...x.back); p.wild += x.t.length - x.back.length; if (x.bet) p.score++; }
   } else { if (S.lastNext) { S.final = true; S.lastNext = false; } S.round++; S.used.push(...S.subs.flatMap(x => x.back)); }
-  if (!S.qs.length) S.qs = questions(S.cfg.deck);
+  if (!S.qs.length) S.qs = questions(S.cfg.cards);
   Object.assign(S, { phase: 'answer', q: S.final ? FINAL : S.qs.shift(), subs: [], order: [], cur: -1, votes: {}, win: [], pot: 0 });
   if (!redo) {
     S.judge = null;
@@ -2841,10 +3569,11 @@ function hostTick() {
 const nap = ms => new Promise(r => setTimeout(r, ms));
 const synth = window.speechSynthesis;
 let endSay = null;
-const spoken = q => q.replace(/_{2,}/g, 'blank') + (picks(q) > 1 ? ` Pick ${picks(q)}.` : '');
+const aloud = q => q.replace(/★☆+/, 'One star.');
+const spoken = q => aloud(q).replace(/_{2,}/g, 'blank') + (picks(q) > 1 ? ` Pick ${picks(q)}.` : '');
 function completed(q, a) {       // the question with the answers read into the blanks
   if (!q.includes('____')) return a.map(card).join(' ');
-  let i = 0; return q.replace(/____(\.?)/g, (m, dot, at) => { const t = a[i++] ?? ''; return (/(^|[.:?!"] |")$/.test(q.slice(0, at)) ? cap(t) : t) + (dot && /[.?!]$/.test(t) ? '' : dot); });
+  q = aloud(q); let i = 0; return q.replace(/____(\.?)/g, (m, dot, at) => { const t = a[i++] ?? ''; return (/(^|[.:?!"] |")$/.test(q.slice(0, at)) ? cap(t) : t) + (dot && /[.?!]["”]?$/.test(t) ? '' : dot); });
 }
 const voices = () => (synth?.getVoices() ?? []).filter(v => /^en/i.test(v.lang));
 function bestVoice() {
@@ -2877,11 +3606,11 @@ const mark = (onWhite = true) => `<span class="mark" style="--face:${onWhite ? '
 const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 function qText(q, fills = []) {           // the question, with chosen answers shown in its blanks
-  let i = 0; const out = esc(q).replace(/____(\.?)/g, (m, dot) => { const f = fills[i++]; return f == null ? `<span class="nb"><span class="blank" role="img" aria-label="blank"></span>${dot}</span>` : `<span class="fill">${esc(f)}</span>${dot}`; });
+  let i = 0; const out = esc(q).replace(/____(\.?)/g, (m, dot) => { const f = fills[i++]; return f == null ? `<span class="nb"><span class="blank" role="img" aria-label="blank"></span>${dot}</span>` : `<span class="fill">${esc(f)}</span>${/[.?!]["”]?$/.test(f) ? '' : dot}`; });
   return out;
 }
 const pickN = q => (picks(q) > 1 ? `<p class="pk">PICK <b>${picks(q)}</b></p>` : '');
-const white = (t, extra = '') => `<div class="c"><span>${esc(card(t))}</span>${extra || mark()}</div>`;
+const white = (t, extra = '') => `<div class="c ${t.length > 75 ? 'long' : ''}"><span>${esc(card(t))}</span>${extra || mark()}</div>`;
 const spread = (ts, flip) => `<div class="big n${ts.length} ${flip ? 'flip' : ''}">${ts.map(t => white(t)).join('')}</div>`;
 const lines = ts => ts.map(t => `<span>${esc(card(t))}</span>`).join('<hr>');
 function show(root, html, key) {          // redraw only when something changed; animate only a new screen
@@ -2905,20 +3634,21 @@ function tickTimers() {
 setInterval(tickTimers, 250);
 
 /* ---- start screen */
+const CREDIT = '<p class="credit">Cards by <a href="https://www.cardsagainsthumanity.com" target="_blank" rel="noopener">Cards Against Humanity</a>, used under <a href="https://creativecommons.org/licenses/by-nc-sa/2.0/" target="_blank" rel="noopener">CC BY-NC-SA 2.0</a>. An unofficial fan game they didn’t make or endorse.</p>';
 function landing(msg = '') {
   role = null; const old = store.get('ll2-host'), live = old && Date.now() - old.made < 432e5 && old.phase !== 'end';
   show(app, `<div class="land"><h1>Last Laugh</h1>
-    <div class="fan" aria-hidden="true"><div class="c"><span>My parents stayed together for <span class="nb"><span class="blank" style="width:62px;max-width:none"></span>.</span></span>${mark(false)}</div>${white('the HOA')}${white('a two-star funeral home')}</div>
+    <div class="fan" aria-hidden="true"><div class="c"><span>What are my parents hiding from me?</span>${mark(false)}</div>${white('a tiny horse')}${white('Spaghetti? Again?')}</div>
     <p class="lead">A party game for people who still have to see each other tomorrow.</p>
     <div class="row" style="max-width:430px">${live ? `<button class="btn" data-a="resume" style="flex-basis:100%">Back to game ${esc(old.code)}</button>` : ''}
       <button class="btn ${live ? 'soft' : ''}" data-a="setup" style="flex-basis:100%">Host a game</button>
       <form id="codeform" class="row" style="width:100%;flex-wrap:nowrap"><label for="code" style="position:absolute;left:-999px">Room code</label>
         <input id="code" class="field" placeholder="Room code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false" style="flex:1"><button class="btn soft" style="flex:none">Join</button></form>
-      ${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</div></div>`, 'land' + msg);
+      ${msg ? `<p class="note" role="alert">${esc(msg)}</p>` : ''}</div>${CREDIT}</div>`, 'land' + msg);
 }
 
 /* ---- host: set-up */
-const setup = Object.assign({ seats: 8, goal: 5, timer: 90, mode: 'judge', deck: 'dark', voice: true, voiceName: '', hostPlays: true, hostName: '', wild: 1, nobody: true, rules: true, myQ: '', myA: '' }, store.get('ll2-setup'));
+const setup = Object.assign({ seats: 8, goal: 5, timer: 90, mode: 'judge', cards: 'mix', voice: true, voiceName: '', hostPlays: true, hostName: '', wild: 1, nobody: true, rules: true, myQ: '', myA: '' }, store.get('ll2-setup'));
 const opts = (name, legend, list, hint = '') => `<fieldset><legend>${legend}</legend><div class="opts">${list.map(([v, t]) => `<label><input type="radio" name="${name}" value="${v}" ${String(setup[name]) === String(v) ? 'checked' : ''}><span>${t}</span></label>`).join('')}</div>${hint ? `<p class="hint">${hint}</p>` : ''}</fieldset>`;
 const flick = (id, label, hint = '') => `<label class="sw"><span>${label}${hint ? `<small>${hint}</small>` : ''}</span><input type="checkbox" id="${id}" ${setup[id] ? 'checked' : ''}></label>`;
 function setupScreen() {
@@ -2928,7 +3658,7 @@ function setupScreen() {
     <div><span class="lab" id="seatlab">How many people are playing?</span><div class="step" role="group" aria-labelledby="seatlab"><button type="button" data-a="seats" data-v="-1" aria-label="One fewer">–</button><b id="seats" aria-live="polite">${setup.seats}</b><button type="button" data-a="seats" data-v="1" aria-label="One more">+</button></div></div>
     <div>${flick('hostPlays', 'I’m playing too', 'You’ll pick your cards on this phone.')}
       <div id="hostNameBox" style="margin-top:10px" ${setup.hostPlays ? '' : 'hidden'}><label for="hostName" style="position:absolute;left:-999px">Your name</label><input id="hostName" class="field" maxlength="14" placeholder="Your name" autocomplete="given-name" value="${esc(setup.hostName)}"></div></div>
-    ${opts('deck', 'Cards', [['dark', 'Dark'], ['silly', 'Kid-safe'], ['both', 'Mixed']], 'Dark means death, debt and disappointing your parents. Nothing vulgar.')}
+    ${opts('cards', 'Cards', [['mix', 'Clean mix'], ['family', 'Family Edition'], ['adult', 'Uncensored']], 'Clean mix is the Family Edition plus the original game, minus the sex and swearing. Uncensored is the original, and it’s filthy. Adults only.')}
     ${opts('goal', 'First to', [[3, 3], [5, 5], [7, 7], [10, 10], [0, 'Until we’re bored']], 'One point per round. First to 3 is a quick game.')}
     ${opts('mode', 'Who picks the winner?', [['judge', 'A rotating Card Czar'], ['all', 'Everyone votes']])}
     ${opts('timer', 'Time to pick', [[45, '45 sec'], [90, '90 sec'], [150, '2½ min'], [0, 'No limit']], 'Too slow, and a random card gets played for you.')}
@@ -2952,7 +3682,7 @@ synth?.addEventListener?.('voiceschanged', fillVoices);
 function readSetup() {
   const f = $('#setup'); if (!f) return;
   for (const n of ['goal', 'timer', 'wild']) setup[n] = +f.elements[n].value;
-  for (const n of ['mode', 'deck']) setup[n] = f.elements[n].value;
+  for (const n of ['mode', 'cards']) setup[n] = f.elements[n].value;
   for (const n of ['hostPlays', 'voice', 'nobody', 'rules']) setup[n] = $('#' + n).checked;
   for (const n of ['voiceName', 'myQ', 'myA']) setup[n] = $('#' + n).value;
   setup.hostName = $('#hostName').value.trim();
@@ -3151,7 +3881,7 @@ const ACTS = {
   setup: setupScreen,
   resume() { S = store.get('ll2-host'); if (!S) return landing(); S.players.forEach(p => { p.told = ''; }); reading = false; openRoom(); say('We are back.'); },
   seats(v) { setup.seats = Math.min(20, Math.max(3, setup.seats + +v)); $('#seats').textContent = setup.seats; store.set('ll2-setup', setup); },
-  testvoice() { readSetup(); S = null; say('My parents stayed together for the H.O.A.'); },
+  testvoice() { readSetup(); S = null; say('What are my parents hiding from me? A tiny horse.'); },
   soundcheck() { say('Welcome to Last Laugh. If you can hear me at the back, I am so sorry.'); toast(S.cfg.voice ? 'Can’t hear it? Turn silent mode off and the volume up.' : 'Voice is off for this game'); },
   lobbyseats(v) { S.cfg.seats = Math.min(20, Math.max(3, people().length, S.cfg.seats + +v)); knock = null; changed(); },
   addseat() { if (S.cfg.seats >= 20) return toast('20 is the most this game can hold.'); S.cfg.seats++; knock = null; changed(); },
